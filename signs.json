@@ -1,0 +1,22 @@
+{
+    "ice-cream": {
+        "video": "videos/ice-cream.mp4",
+        "meaning": "آيس كريم",
+        "phrases": [
+            "بوظة",
+            "مثلجات",
+            "نفسي آكل إشي بارد",
+            "بدي آيس كريم"
+        ]
+    },
+    "airplane": {
+    "video": "videos/airplane.mp4",
+    "meaning": "طائرة",
+    "phrases": [
+        "طيارة",
+        "السفر بالطائرة",
+        "أريد السفر",
+        "ركوب الطائرة"
+    ]
+}
+}

@@ -1,0 +1,1246 @@
+{
+    "after": {
+    "canonical_name": "after",
+    "video": "videos/after.mp4",
+    "meaning": "بعد",
+"phrases": ["بعد ذلك"]
+},
+    "airplane": {
+        "canonical_name": "airplane",
+        "video": "videos/airplane.mp4",
+        "meaning": "طائرة",
+    "phrases": ["طيارة", "طائرة", "بالطائرة", "ركوب الطائرة", "السفر بالطائرة", "اسافر بالطائرة"]
+},
+    "all": {
+        "canonical_name": "all",
+        "video": "videos/all.mp4",
+        "meaning": "كل / الجميع",
+    "phrases": ["الكل", "الجميع", "كل الاشخاص","كل شيء", "كلهم"]
+    },
+    "alligator": {
+        "canonical_name": "alligator",
+        "video": "videos/alligator.mp4",
+        "meaning": "تمساح",
+    "phrases": ["تمساح", "التمساح", "حيوان التمساح"]
+    },
+    "animal": {
+        "canonical_name": "animal",
+        "video": "videos/animal.mp4",
+        "meaning": "حيوان",
+    "phrases": ["حيوان", "الحيوانات"]
+    },
+    "another": {
+        "canonical_name": "another",
+        "video": "videos/another.mp4",
+        "meaning": "اخر",
+    "phrases": ["واحد اخر", "شيء اخر", "كمان واحد", "واحد ثاني"]
+    },
+    "any": {
+        "canonical_name": "any",
+        "video": "videos/any.mp4",
+        "meaning": "اي",
+        "phrases": ["اي شيء", "اي واحد", "اي شخص"]
+    },
+    "apple": {
+        "canonical_name": "apple",
+        "video": "videos/apple.mp4",
+         "meaning": "تفاحة",
+    "phrases": ["تفاحة", "تفاح"]
+    },
+    "arm": {
+        "canonical_name": "arm",
+        "video": "videos/arm.mp4",
+        "meaning": "ذراع",
+    "phrases": ["ذراع", "الذراع", "ايدي"]
+
+    },
+    "aunt": {
+        "canonical_name": "aunt",
+        "video": "videos/aunt.mp4",
+        "meaning": "عمة او خالة",
+    "phrases": ["عمتي", "خالتي", "عمة", "خالة"]
+    },
+    "awake": {
+        "canonical_name": "awake",
+        "video": "videos/awake.mp4",
+        "meaning": "مستيقظ",
+    "phrases": ["صاحي", "صاحية", "مستيقظ", "مستيقظة"]
+    },
+    "backyard": {
+        "canonical_name": "backyard",
+        "video": "videos/backyard.mp4",
+        "meaning": "الفناء الخلفي",
+    "phrases": ["الحوش الخلفي", "الفناء الخلفي", "الساحة الخلفية"]
+    },
+    "bad": {
+        "canonical_name": "bad",
+        "video": "videos/bad.mp4",
+        "meaning": "سيئ",
+        "phrases": ["سيئ", "مش منيح", "سيئة", "امر سيئ"]
+    },
+    "balloon": {
+        "canonical_name": "balloon",
+        "video": "videos/balloon.mp4",
+        "meaning": "بالون",
+        "phrases": ["بالون", "بالونة", "بالونات"]
+    },
+    "bath": {
+        "canonical_name": "bath",
+        "video": "videos/bath.mp4",
+        "meaning": "استحمام",
+    "phrases": ["استحمام", "استحم", "اتحمم", "الاستحمام"]
+    },
+    "because": {
+        "canonical_name": "because",
+        "video": "videos/because.mp4",
+        "meaning": "لان",
+    "phrases": ["لان", "بسبب", "والسبب هو"]
+    },
+    "bed": {
+        "canonical_name": "bed",
+        "video": "videos/bed.mp4",
+        "meaning": "سرير",
+    "phrases": ["سرير", "السرير"]
+    },
+    "bedroom": {
+        "canonical_name": "bedroom",
+        "video": "videos/bedroom.mp4",
+        "meaning": "غرفة نوم",
+    "phrases": ["غرفة نوم", "غرفتي", "غرفة النوم"]
+    },
+    "bee": {
+        "canonical_name": "bee",
+        "video": "videos/bee.mp4",
+        "meaning": "نحلة",
+    "phrases": ["نحلة", "النحلة", "نحل"]
+    },
+    "before": {
+        "canonical_name": "before",
+        "video": "videos/before.mp4",
+        "meaning": "قبل",
+    "phrases": ["قبل", "قبل ذلك", "سابقاً", "من قبل"]},
+    "beside": {
+        "canonical_name": "beside",
+        "video": "videos/beside.mp4",
+        "meaning": "بجانب",
+    "phrases": ["بجانب", "جنب", "بمحاذاة", "الى جانب"]
+    },
+    "better": {
+        "canonical_name": "better",
+        "video": "videos/better.mp4",
+         "meaning": "افضل",
+    "phrases": ["افضل", "احسن", "احسن من", "صار افضل"]
+    },
+    "bird": {
+        "canonical_name": "bird",
+        "video": "videos/bird.mp4",
+        "meaning": "طائر",
+    "phrases": ["طائر", "عصفور", "طير", "الطيور"]
+    },
+    "black": {
+        "canonical_name": "black",
+        "video": "videos/black.mp4",
+        "meaning": "اسود",
+    "phrases": ["اسود", "اللون الاسود", "لون اسود"]
+    },
+    "blow": {
+        "canonical_name": "blow",
+        "video": "videos/blow.mp4",
+        "meaning": "ينفخ",
+    "phrases": ["ينفخ", "انفخ", "النفخ", "انفخ"]
+    },
+    "blue": {
+        "canonical_name": "blue",
+        "video": "videos/blue.mp4",
+        "meaning": "ازرق",
+    "phrases": ["ازرق", "اللون الازرق", "لون ازرق"]
+    },
+    "boat": {
+        "canonical_name": "boat",
+        "video": "videos/boat.mp4",
+        "meaning": "قارب",
+    "phrases": ["قارب", "زورق", "مركب", "القارب"]
+    },
+    "book": {
+        "canonical_name": "book",
+        "video": "videos/book.mp4",
+        "meaning": "كتاب",
+    "phrases": ["كتاب", "الكتاب", "كتابي"]
+    },
+    "boy": {
+        "canonical_name": "boy",
+        "video": "videos/boy.mp4",
+        "meaning": "ولد",
+    "phrases": ["ولد", "صبي", "الولد", "طفل ذكر"]
+    },
+    "brother": {
+        "canonical_name": "brother",
+        "video": "videos/brother.mp4",
+        "meaning": "اخ",
+    "phrases": ["اخي", "اخوي", "اخ", "شقيقي"]
+    },
+    "brown": {
+        "canonical_name": "brown",
+        "video": "videos/brown.mp4",
+        "meaning": "بني",
+    "phrases": ["بني", "اللون البني", "لون بني"]
+    },
+    "bug": {
+        "canonical_name": "bug",
+        "video": "videos/bug.mp4",
+        "meaning": "حشرة",
+    "phrases": ["حشرة", "حشرات", "حشرة صغيرة"]
+    },
+    "bye": {
+        "canonical_name": "bye",
+        "video": "videos/bye.mp4",
+        "meaning": "وداعاً",
+    "phrases": ["مع السلامة", "باي", "الى اللقاء"]
+    },
+    "call": {
+        "canonical_name": "call",
+        "video": "videos/call.mp4",
+        "meaning": "يتصل",
+    "phrases": ["يتصل", "اتصل", "الاتصال"]
+    },
+    "callonphone": {
+    "canonical_name": "callonphone",
+    "video": "videos/callonphone.mp4",
+    "meaning": "يتحدث عبر الهاتف",
+    "phrases": [
+        "يحكي بالتلفون",
+        "يتحدث بالهاتف",
+        "احكي مع شخص بالتلفون"
+    ]
+},
+    "can": {
+        "canonical_name": "can",
+        "video": "videos/can.mp4",
+        "meaning": "يستطيع",
+    "phrases": ["استطيع", "بقدر", "يمكنني", "بقدر اعمل"]
+    },
+    "car": {
+        "canonical_name": "car",
+        "video": "videos/car.mp4",
+        "meaning": "سيارة",
+    "phrases": ["سيارة", "سيارتي", "عربية"]
+    },
+    "carrot": {
+        "canonical_name": "carrot",
+        "video": "videos/carrot.mp4",
+        "meaning": "جزرة",
+    "phrases": ["جزرة", "جزر"]
+    },
+    "cat": {
+        "canonical_name": "cat",
+        "video": "videos/cat.mp4",
+        "meaning": "قطة",
+    "phrases": ["قطة", "بسة", "قط"]
+    },
+    "cereal": {
+        "canonical_name": "cereal",
+        "video": "videos/cereal.mp4",
+        "meaning": "حبوب الافطار",
+    "phrases": ["حبوب الافطار", "كورن فليكس", "سيريال"]
+    },
+    "chair": {
+        "canonical_name": "chair",
+        "video": "videos/chair.mp4",
+        "meaning": "كرسي",
+    "phrases": ["كرسي", "الكرسي", "اقعد على الكرسي"]
+    },
+    "cheek": {
+        "canonical_name": "cheek",
+        "video": "videos/cheek.mp4",
+        "meaning": "خد",
+    "phrases": ["خد", "خدي", "الخد"]
+    },
+    "child": {
+        "canonical_name": "child",
+        "video": "videos/child.mp4",
+        "meaning": "طفل",
+    "phrases": ["طفل", "طفلة", "ولد صغير", "بنت صغيرة"]
+    },
+    "chin": {
+        "canonical_name": "chin",
+        "video": "videos/chin.mp4",
+         "meaning": "ذقن",
+    "phrases": ["ذقن", "الذقن", "ذقني"]
+    },
+    "chocolate": {
+        "canonical_name": "chocolate",
+        "video": "videos/chocolate.mp4",
+        "meaning": "شوكولاتة",
+    "phrases": ["شوكولاتة", "شوكولاته"]
+    },
+    "clean": {
+        "canonical_name": "clean",
+        "video": "videos/clean.mp4",
+        "meaning": "ينظف",
+    "phrases": ["انظف", "تنظيف", "نظف"]
+    },
+    "close": {
+        "canonical_name": "close",
+        "video": "videos/close.mp4",
+        "meaning": "يغلق",
+    "phrases": ["اغلق", "سكر","اغلاق"]
+    },
+    "closet": {
+        "canonical_name": "closet",
+        "video": "videos/closet.mp4",
+        "meaning": "خزانة",
+    "phrases": ["خزانة", "خزانة الملابس", "دولاب"]
+    },
+    "cloud": {
+        "canonical_name": "cloud",
+        "video": "videos/cloud.mp4",
+        "meaning": "سحابة",
+    "phrases": ["سحابة", "غيمة", "غيوم", "السحاب"]
+    },
+    "clown": {
+        "canonical_name": "clown",
+        "video": "videos/clown.mp4",
+        "meaning": "مهرج",
+    "phrases": ["مهرج", "المهرج", "شخص مهرج"]
+    },
+    "cowboy": {
+        "canonical_name": "cowboy",
+        "video": "videos/cowboy.mp4",
+        "meaning": "راعي بقر",
+    "phrases": ["راعي بقر", "كاوبوي", "رجل الغرب الامريكي"]
+    },
+    "cry": {
+        "canonical_name": "cry",
+        "video": "videos/cry.mp4",
+        "meaning": "يبكي",
+    "phrases": ["ابكي", "ببكي", "يبكي", "بكاء"]
+    },
+    "cut": {
+        "canonical_name": "cut",
+        "video": "videos/cut.mp4",
+        "meaning": "يقطع",
+    "phrases": ["اقطع", "يقطع", "قص", "اقص"]
+    },
+    "cute": {
+        "canonical_name": "cute",
+        "video": "videos/cute.mp4",
+         "meaning": "لطيف",
+    "phrases": ["لطيف", "ظريف", "كيوت", "حلو"]
+    },
+    "dance": {
+        "canonical_name": "dance",
+        "video": "videos/dance.mp4",
+        "meaning": "يرقص",
+    "phrases": ["ارقص", "يرقص", "رقص"]
+    },
+    "dirty": {
+        "canonical_name": "dirty",
+        "video": "videos/dirty.mp4",
+        "meaning": "متسخ",
+    "phrases": ["وسخ", "متسخ", "مش نظيف", "متسخة"]
+    },
+    "dog-fs": {
+        "canonical_name": "dog-fs",
+        "video": "videos/dog-fs.mp4",
+        "meaning": "كلب",
+    "phrases": ["كلب", "الكلب", "كلبي"]
+    },
+    "doll": {
+        "canonical_name": "doll",
+        "video": "videos/doll.mp4",
+        "meaning": "دمية",
+    "phrases": ["دمية", "عروسة", "لعبة دمية"]
+    },
+    "donkey": {
+        "canonical_name": "donkey",
+        "video": "videos/donkey.mp4",
+        "meaning": "حمار",
+    "phrases": ["حمار", "الحمار"]
+    },
+    "down": {
+        "canonical_name": "down",
+        "video": "videos/down.mp4",
+        "meaning": "اسفل",
+    "phrases": ["تحت", "الى الاسفل", "انزل", "لتحت"]
+    },
+    "drawer": {
+        "canonical_name": "drawer",
+        "video": "videos/drawer.mp4",
+        "meaning": "جارور",
+"phrases": ["درج الخزانة", "افتح الدرج"]
+},
+    "drink2": {
+        "canonical_name": "drink",
+        "video": "videos/drink2.mp4",
+        "meaning": "يشرب",
+        "phrases": ["اشرب", "الشرب"]
+    },
+    "drop": {
+    "canonical_name": "drop",
+    "video": "videos/drop.mp4",
+    "meaning": "سقوط",
+    "phrases": [
+        "سقوط",
+        "يسقط",
+        "وقع",
+        "يقع",
+        "وقع على الأرض"
+    ]
+},
+    "dry": {
+        "canonical_name": "dry",
+        "video": "videos/dry.mp4",
+        "meaning": "جاف",
+    "phrases": ["ناشف", "جاف", "مش مبلول", "تجفيف"]
+    },
+    "dryer": {
+        "canonical_name": "dryer",
+        "video": "videos/dryer.mp4",
+        "meaning": "مجفف",
+    "phrases": ["مجفف", "نشافة", "نشافة الملابس", "مجفف الشعر"]
+    },
+    "duck": {
+        "canonical_name": "duck",
+        "video": "videos/duck.mp4",
+        "meaning": "بطة",
+    "phrases": ["بطة", "البطة", "بط"]
+    },
+    "ear": {
+        "canonical_name": "ear",
+        "video": "videos/ear.mp4",
+        "meaning": "اذن",
+    "phrases": ["اذن", "اذني", "الاذن"]
+    },
+    "elephant": {
+        "canonical_name": "elephant",
+        "video": "videos/elephant.mp4",
+        "meaning": "فيل",
+    "phrases": ["فيل", "الفيل"]
+    },
+    "empty-broke": {
+        "canonical_name": "empty-broke",
+        "video": "videos/empty-broke.mp4",
+        "meaning": "فارغ",
+"phrases": ["فارغ", "فاضي", "ما فيه شيء"]
+    },
+    "every": {
+        "canonical_name": "every",
+        "video": "videos/every.mp4",
+        "meaning": "كل",
+    "phrases": ["كل", "كل واحد", "كل يوم", "جميع"]
+    },
+    "eyes": {
+        "canonical_name": "eyes",
+        "video": "videos/eyes.mp4",
+        "meaning": "عيون",
+    "phrases": ["عيون", "عينان", "عيني", "العيون"]
+    },
+    "face": {
+        "canonical_name": "face",
+        "video": "videos/face.mp4",
+        "meaning": "وجه",
+    "phrases": ["وجه", "وجهي", "الوجه"]
+    },
+    "fall-down": {
+        "canonical_name": "fall-down",
+        "video": "videos/fall-down.mp4",
+        "meaning": "يسقط",
+    "phrases": ["يسقط", "اقع", "وقع على الارض", "الوقوع"]
+    },
+    "farm": {
+        "canonical_name": "farm",
+        "video": "videos/farm.mp4",
+        "meaning": "مزرعة",
+    "phrases": ["مزرعة", "المزرعة", "مزرعتنا"]
+    },
+    "fast-quick": {
+        "canonical_name": "fast-quick",
+        "video": "videos/fast-quick.mp4",
+        "meaning": "سريع",
+    "phrases": ["سريع", "بسرعة", "بشكل سريع", "مستعجل"]
+    },
+    "father-1_id99581610241213": {
+        "canonical_name": "father",
+        "video": "videos/father-1_id99581610241213.mp4",
+        "meaning": "اب",
+    "phrases": ["ابي", "بابا", "والدي", "ابوي"]
+    },
+    "feef": {
+        "canonical_name": "feef",
+        "video": "videos/feef.mp4",
+        "meaning": "",
+        "phrases": []
+    },
+    "find": {
+        "canonical_name": "find",
+        "video": "videos/find.mp4",
+        "meaning": "يجد",
+    "phrases": ["اجد", "لقيت", "ابحث عن"]
+    },
+    "fine": {
+        "canonical_name": "fine",
+        "video": "videos/fine.mp4",
+        "meaning": "بخير",
+    "phrases": ["انا بخير", "تمام", "منيح", "كل شيء بخير"]
+    },
+    "finger": {
+        "canonical_name": "finger",
+        "video": "videos/finger.mp4",
+        "meaning": "اصبع",
+    "phrases": ["اصبع", "صبعي", "اصابعي"]
+    },
+    "finish2": {
+        "canonical_name": "finish",
+        "video": "videos/finish2.mp4",
+        "meaning": "ينتهي",
+    "phrases": ["انتهى", "خلص", "خلصت", "انتهيت"]
+    },
+    "fire": {
+        "canonical_name": "fire",
+        "video": "videos/fire.mp4",
+        "meaning": "نار",
+    "phrases": ["نار", "النار", "حريق", "في حريق"]
+    },
+    "first": {
+        "canonical_name": "first",
+        "video": "videos/first.mp4",
+        "meaning": "الاول",
+    "phrases": ["الاول", "اولاً", "في البداية", "اول شيء"]
+    },
+    "fish": {
+        "canonical_name": "fish",
+        "video": "videos/fish.mp4",
+        "meaning": "سمكة",
+    "phrases": ["سمكة", "سمك", "السمكة"]
+    },
+    "flag": {
+        "canonical_name": "flag",
+        "video": "videos/flag.mp4",
+        "meaning": "علم",
+    "phrases": ["علم", "العلم", "علم الدولة", "راية"]
+    },
+    "flower": {
+        "canonical_name": "flower",
+        "video": "videos/flower.mp4",
+         "meaning": "زهرة",
+    "phrases": ["زهرة", "وردة", "زهور", "الورد"]
+    },
+    "food": {
+    "canonical_name": "food",
+    "video": "videos/food.mp4",
+    "meaning": "طعام",
+    "phrases": ["اكل", "وجبة", "الاكل", "اريد الطعام"]
+},
+    "for": {
+        "canonical_name": "for",
+        "video": "videos/for.mp4",
+        "meaning": "من اجل",
+    "phrases": ["لاجل", "عشان", "من اجل", "هذا لك"]
+    },
+    "frog": {
+        "canonical_name": "frog",
+        "video": "videos/frog.mp4",
+        "meaning": "ضفدع",
+    "phrases": ["ضفدع", "الضفدع", "بدي اشوف ضفدع"]
+    },
+    "garbage": {
+        "canonical_name": "garbage",
+        "video": "videos/garbage.mp4",
+        "meaning": "قمامة",
+    "phrases": ["زبالة", "قمامة", "نفايات", "ارمي الزبالة"]},
+    "gift": {
+        "canonical_name": "gift",
+        "video": "videos/gift.mp4",
+         "meaning": "هدية",
+    "phrases": ["هدية", "هديتي", "الهدية"]
+    },
+    "giraffe": {
+        "canonical_name": "giraffe",
+        "video": "videos/giraffe.mp4",
+         "meaning": "زرافة",
+    "phrases": ["زرافة", "الزرافة"]
+    },
+    "girl": {
+        "canonical_name": "girl",
+        "video": "videos/girl.mp4",
+        "meaning": "بنت",
+    "phrases": ["بنت", "فتاة", "صبية", "البنت"]
+    },
+    "give": {
+        "canonical_name": "give",
+        "video": "videos/give.mp4",
+        "meaning": "يعطي",
+    "phrases": ["اعطي", "يعطيني", "اعطيني"]}
+    ,
+    "glass": {
+        "canonical_name": "glass",
+        "video": "videos/glass.mp4",
+        "meaning": "كوب",
+    "phrases": ["كوب", "كاسة","الكوب", "الكاسة"]
+    },
+    "go": {
+        "canonical_name": "go",
+        "video": "videos/go.mp4",
+        "meaning": "يذهب",
+    "phrases": ["اذهب", "روح", "خلينا نروح"]
+    },
+    "goose": {
+        "canonical_name": "goose",
+        "video": "videos/goose.mp4",
+        "meaning": "وزة",
+    "phrases": ["اوزة", "وزة", "الاوز"]
+    },
+    "grandma": {
+        "canonical_name": "grandma",
+        "video": "videos/grandma.mp4",
+        "meaning": "جدة",
+    "phrases": ["جدتي", "ستي", "الجدة"]
+    },
+    "grandpa": {
+        "canonical_name": "grandpa",
+        "video": "videos/grandpa.mp4",
+        "meaning": "جد",
+    "phrases": ["جدي", "سيدي", "الجد"]
+    },
+    "grass": {
+        "canonical_name": "grass",
+        "video": "videos/grass.mp4",
+        "meaning": "عشب",
+    "phrases": ["عشب", "حشيش", "نجيلة", "العشب الاخضر"]
+    },
+    "green": {
+        "canonical_name": "green",
+        "video": "videos/green.mp4",
+         "meaning": "اخضر",
+    "phrases": ["اخضر", "خضراء", "اللون الاخضر"]
+    },
+    "gum": {
+        "canonical_name": "gum",
+        "video": "videos/gum.mp4",
+        "meaning": "علكة",
+    "phrases": ["علكة", "لبان", "مضغ العلكة"]
+    },
+    "hair": {
+        "canonical_name": "hair",
+        "video": "videos/hair.mp4",
+        "meaning": "شعر",
+    "phrases": ["شعر", "شعري", "شعر الراس"]
+    },
+    "happy": {
+        "canonical_name": "happy",
+        "video": "videos/happy.mp4",
+        "meaning": "سعيد",
+    "phrases": ["سعيد", "سعيدة", "مبسوط", "مبسوطة", "فرحان"]
+    },
+    "hat": {
+        "canonical_name": "hat",
+        "video": "videos/hat.mp4",
+        "meaning": "قبعة",
+    "phrases": ["قبعة", "طاقية", "كاب"]
+    },
+    "hate": {
+        "canonical_name": "hate",
+        "video": "videos/hate.mp4",
+         "meaning": "يكره",
+    "phrases": ["اكره", "بكره", "لا احب", "ما بحب"]
+    },
+    "have": {
+        "canonical_name": "have",
+        "video": "videos/have.mp4",
+        "meaning": "يملك",
+    "phrases": ["عندي", "املك", "معي", "عنده"]
+    },
+    "he": {
+        "canonical_name": "he",
+        "video": "videos/he.mp4",
+        "meaning": "هو",
+    "phrases": ["هو", "هذا الرجل", "هو شخص"]
+    },
+    "head": {
+        "canonical_name": "head",
+        "video": "videos/head.mp4",
+        "meaning": "راس",
+    "phrases": ["راس", "راسي", "الراس"]
+    },
+    "hear-sound": {
+    "canonical_name": "hear-sound",
+    "video": "videos/hear-sound.mp4",
+    "meaning": "يسمع",
+    "phrases": ["يسمع", "سامع صوت", "اسمع صوت"]
+},
+    "helicopter": {
+        "canonical_name": "helicopter",
+        "video": "videos/helicopter.mp4",
+        "meaning": "مروحية",
+    "phrases": ["مروحية", "هليكوبتر", "الطائرة العمودية"]
+    },
+    "hello": {
+        "canonical_name": "hello",
+        "video": "videos/hello.mp4",
+        "meaning": "مرحبا",
+    "phrases": ["مرحبا", "اهلا", "السلام عليكم", "هاي"]
+    },
+    "hen": {
+        "canonical_name": "hen",
+        "video": "videos/hen.mp4",
+        "meaning": "دجاجة",
+    "phrases": ["دجاجة", "الدجاجة", "دجاج"]
+    },
+    "heye-news": {
+    "canonical_name": "heye-news",
+    "video": "videos/heye-news.mp4",
+    "meaning": "يرى",
+    "phrases": [
+        "يرى",
+        "أرى",
+        "أشوف",
+        "شفت",
+        "شاهد",
+        "شاهدت"
+    ]
+},
+    "hide": {
+        "canonical_name": "hide",
+        "video": "videos/hide.mp4",
+        "meaning": "يختبئ",
+    "phrases": ["اختبئ", "يختبئ", "اختبئ", "استخبى"]
+    },
+    "high": {
+        "canonical_name": "high",
+        "video": "videos/high.mp4",
+        "meaning": "مرتفع",
+    "phrases": ["مرتفع", "عالي", "عالٍ", "مكان مرتفع"]
+    },
+    "home": {
+        "canonical_name": "home",
+        "video": "videos/home.mp4",
+        "meaning": "منزل",
+    "phrases": ["بيت", "منزل", "بيتي", "البيت"]
+    },
+    "horse": {
+        "canonical_name": "horse",
+        "video": "videos/horse.mp4",
+        "meaning": "حصان",
+    "phrases": ["حصان", "الحصان", "خيول"]
+    },
+    "hot2": {
+        "canonical_name": "hot",
+        "video": "videos/hot2.mp4",
+        "meaning": "حار",
+    "phrases": ["حار", "ساخن", "الجو حار", "الاكل ساخن"]
+    },
+    "hungry": {
+        "canonical_name": "hungry",
+        "video": "videos/hungry.mp4",
+        "meaning": "جائع", 
+        "phrases": ["جوعان", "جوعانة", "اشعر بالجوع"]
+    },
+    "ice-cream": {
+    "canonical_name": "ice-cream",
+    "video": "videos/ice-cream.mp4",
+    "meaning": "ايس كريم",
+    "phrases": ["بوظة", "مثلجات", "نفسي اكل ايس كريم"]
+},
+    "if-fs": {
+        "canonical_name": "if-fs",
+        "video": "videos/if-fs.mp4",
+        "meaning": "اذا",
+    "phrases": ["اذا", "لو", "في حال"]
+    },
+    "into-enter": {
+        "canonical_name": "into-enter",
+        "video": "videos/into-enter.mp4",
+        "meaning": "يدخل الى",
+    "phrases": ["يدخل", "ادخل الى", "يفوت الى", "يدخل للداخل"]
+    },
+    "it-fs": {
+        "canonical_name": "it-fs",
+        "video": "videos/it-fs.mp4",
+        "meaning": "هو",
+    "phrases": ["انه", "هذا الشيء", "هو هذا"]
+    },
+    "jacket": {
+        "canonical_name": "jacket",
+        "video": "videos/jacket.mp4",
+        "meaning": "سترة",
+    "phrases": ["جاكيت", "سترة", "معطف خفيف"]
+    },
+    "jeans-davis": {
+        "canonical_name": "jeans-davis",
+        "video": "videos/jeans-davis.mp4",
+         "meaning": "بنطال جينز",
+    "phrases": ["جينز", "بنطلون جينز", "بنطال جينز"]
+    },
+    "jump": {
+        "canonical_name": "jump",
+        "video": "videos/jump.mp4",
+         "meaning": "يقفز",
+    "phrases": ["اقفز", "يقفز", "نط", "انط"]
+    },
+    "kiss": {
+        "canonical_name": "kiss",
+        "video": "videos/kiss.mp4",
+         "meaning": "قبلة",
+    "phrases": ["قبلة", "بوسة", "اقبل", "ابوس"]
+    },
+    "lamp": {
+        "canonical_name": "lamp",
+        "video": "videos/lamp.mp4",
+        "meaning": "مصباح",
+    "phrases": ["مصباح", "لمبة", "ضوء"]
+    },
+    "later": {
+        "canonical_name": "later",
+        "video": "videos/later.mp4",
+        "meaning": "لاحقاً",
+    "phrases": ["لاحقاً", "بعدين", "فيما بعد", "بشوفك بعدين"]
+    },
+    "like": {
+        "canonical_name": "like",
+        "video": "videos/like.mp4",
+        "meaning": "يحب",
+    "phrases": ["احب", "بحب", "يعجبني", "احب هذا"]
+    },
+    "lion": {
+        "canonical_name": "lion",
+        "video": "videos/lion.mp4",
+        "meaning": "اسد",
+    "phrases": ["اسد", "الاسد"]
+    },
+    "lips": {
+        "canonical_name": "lips",
+        "video": "videos/lips.mp4",
+        "meaning": "شفاه",
+    "phrases": ["شفاه", "شفتي", "الشفتين"]
+    },
+    "listen": {
+        "canonical_name": "listen",
+        "video": "videos/listen.mp4",
+        "meaning": "يستمع",
+    "phrases": ["استمع", "اسمع", "بسمع", "استمع الي"]
+    },
+    "look": {
+    "canonical_name": "look",
+    "video": "videos/look.mp4",
+    "meaning": "ينظر",
+    "phrases": ["انظر", "شوف", "شوفي", "بتطلع", "أنظر"]
+},
+    "loud": {
+        "canonical_name": "loud",
+        "video": "videos/loud.mp4",
+         "meaning": "مرتفع الصوت",
+    "phrases": ["صوته عالي", "صاخب", "بصوت مرتفع", "عالي الصوت"]
+    },
+    "mad": {
+        "canonical_name": "mad",
+        "video": "videos/mad.mp4",
+        "meaning": "غاضب",
+    "phrases": ["غاضب", "معصب", "زعلان", "معصبة"]
+    },
+    "make": {
+        "canonical_name": "make",
+        "video": "videos/make.mp4",
+        "meaning": "يصنع",
+    "phrases": ["اصنع", "اعمل", "اجهز"]
+    },
+    "man": {
+        "canonical_name": "man",
+        "video": "videos/man.mp4",
+        "meaning": "رجل",
+    "phrases": ["رجل", "الرجال", "زلمة"]
+    },
+    "many": {
+        "canonical_name": "many",
+        "video": "videos/many.mp4",
+        "meaning": "كثير",
+    "phrases": ["كثير", "عدد كبير", "كتير", "اشياء كثيرة"]
+    },
+    "milk": {
+        "canonical_name": "milk",
+        "video": "videos/milk.mp4",
+        "meaning": "حليب",
+    "phrases": ["حليب", "لبن", "الحليب"]
+    },
+    "mine": {
+        "canonical_name": "mine",
+        "video": "videos/mine.mp4",
+        "meaning": "لي / ملكي",
+    "phrases": ["لي", "ملكي", "هذا الي", "هذا الشيء لي"]
+    },
+    "mitten": {
+        "canonical_name": "mitten",
+        "video": "videos/mitten.mp4",
+        "meaning": "قفاز",
+    "phrases": ["قفاز", "كفوف", "قفازات شتوية"]
+    },
+    "mom": {
+    "canonical_name": "mom",
+    "video": "videos/mom.mp4",
+    "meaning": "ام",
+    "phrases": ["امي","ماما","والدتي"]
+},
+    "moon": {
+        "canonical_name": "moon",
+        "video": "videos/moon.mp4",
+        "meaning": "قمر",
+    "phrases": ["قمر", "القمر", "ضوء القمر"]
+    },
+    "morning": {
+        "canonical_name": "morning",
+        "video": "videos/morning.mp4",
+        "meaning": "صباح",
+    "phrases": ["صباح", "الصبح", "هذا الصباح", "صباح الخير"]
+    },
+    "mouse": {
+        "canonical_name": "mouse",
+        "video": "videos/mouse.mp4",
+        "meaning": "فار",
+    "phrases": ["فار", "الفار", "فار"]
+    },
+    "mouth": {
+        "canonical_name": "mouth",
+        "video": "videos/mouth.mp4",
+        "meaning": "فم",
+    "phrases": ["فم", "فمي", "تم"]
+    },
+    "nap-fs": {
+        "canonical_name": "nap-fs",
+        "video": "videos/nap-fs.mp4",
+       "meaning": "قيلولة",
+    "phrases": ["قيلولة", "غفوة"]
+    },
+    "phone": {
+        "canonical_name": "phone",
+        "video": "videos/phone.mp4",
+        "meaning": "هاتف",
+    "phrases": ["هاتف", "تلفون", "موبايل", "هاتفي"]
+    },
+    "she": {
+        "canonical_name": "she",
+        "video": "videos/she.mp4",
+        "meaning": "هي",
+    "phrases": ["هي", "هذه المراة", "هي فتاة"]
+    },
+    "sleepy": {
+        "canonical_name": "sleepy",
+        "video": "videos/sleepy.mp4",
+        "meaning": "نعسان",
+    "phrases": ["انام", "أنام", "نوم", "النوم","نعسان", "النعس"]
+    },
+    "smile": {
+        "canonical_name": "smile",
+        "video": "videos/smile.mp4",
+        "meaning": "يبتسم",
+    "phrases": ["ابتسم", "يبتسم", "ابتسامة", "بضحك ابتسامة"]
+    },
+    "snack": {
+        "canonical_name": "snack",
+        "video": "videos/snack.mp4",
+        "meaning": "وجبة خفيفة",
+    "phrases": ["وجبة خفيفة", "سناك", "تصبيرة", "اكل اشي خفيف"]
+    },
+    "snow": {
+        "canonical_name": "snow",
+        "video": "videos/snow.mp4",
+        "meaning": "ثلج",
+    "phrases": ["ثلج", "تساقط الثلج", "الدنيا بتثلج"]
+    },
+    "stairs": {
+        "canonical_name": "stairs",
+        "video": "videos/stairs.mp4",
+        "meaning": "السلالم",
+    "phrases": ["السلالم", "اطلع الدرج", "انزل الدرج"]
+    },
+    "stay": {
+        "canonical_name": "stay",
+        "video": "videos/stay.mp4",
+        "meaning": "يبقى",
+    "phrases": ["ابقَ", "ابقى", "خليك", "اظل هون"]
+    },
+    "sticky": {
+        "canonical_name": "sticky",
+        "video": "videos/sticky.mp4",
+         "meaning": "لزج",
+    "phrases": ["لزج", "ملتصق", "اشي بلزق", "ملزقة"]
+    },
+    "store": {
+        "canonical_name": "store",
+        "video": "videos/store.mp4",
+        "meaning": "متجر",
+    "phrases": ["متجر", "محل", "دكان"]},
+        "story": {
+        "canonical_name": "story",
+        "video": "videos/story.mp4",
+        "meaning": "قصة",
+    "phrases": ["قصة", "حكاية", "احكيلي قصة", "اسمع قصة"]
+    },
+    "stuck": {
+        "canonical_name": "stuck",
+        "video": "videos/stuck.mp4",
+        "meaning": "عالق",
+    "phrases": ["عالق", "معلق", "مش قادر اطلع", "الشيء علق"]
+    },
+    "sun": {
+        "canonical_name": "sun",
+        "video": "videos/sun.mp4",
+        "meaning": "شمس",
+    "phrases": ["شمس", "الشمس", "ضوء الشمس"]
+    },
+    "table": {
+        "canonical_name": "table",
+        "video": "videos/table.mp4",
+        "meaning": "طاولة",
+    "phrases": ["طاولة", "الطاولة", "ترابيزة"]
+    },
+    "talk": {
+        "canonical_name": "talk",
+        "video": "videos/talk.mp4",
+        "meaning": "يتحدث",
+    "phrases": ["اتحدث", "احكي", "نتكلم", "احكي معك"]
+    },
+    "taste": {
+        "canonical_name": "taste",
+        "video": "videos/taste.mp4",
+        "meaning": "يتذوق",
+    "phrases": ["اتذوق", "تذوق", "طعم", "كيف الطعم؟"]
+},
+    
+    "thankyou": {
+        "canonical_name": "thankyou",
+        "video": "videos/thankyou.mp4",
+        "meaning": "شكراً",
+    "phrases": ["شكراً", "يسلمو", "مشكور", "يعطيك العافية"]
+    },
+    "that": {
+        "canonical_name": "that",
+        "video": "videos/that.mp4",
+        "meaning": "ذلك",
+    "phrases": ["ذلك", "تلك", "هذاك", "هاي الاشياء"]
+    },
+    "there": {
+        "canonical_name": "there",
+        "video": "videos/there.mp4",
+        "meaning": "هناك",
+    "phrases": ["هناك", "هُناك", "بهذا المكان", "هناك بعيد"]
+    },
+    "think": {
+        "canonical_name": "think",
+        "video": "videos/think.mp4",
+        "meaning": "يفكر",
+    "phrases": ["افكر", "بفكر", "اعتقد", "افكر"]
+    },
+    "thirsty": {
+        "canonical_name": "thirsty",
+        "video": "videos/thirsty.mp4",
+        "meaning": "عطشان",
+    "phrases": [
+    "عطشان",
+    "عطشانة",
+    "العطش",
+    "حلقي ناشف"
+]
+    },
+    "tiger": {
+        "canonical_name": "tiger",
+        "video": "videos/tiger.mp4",
+        "meaning": "نمر",
+    "phrases": ["نمر", "النمر"]
+    },
+    "time": {
+        "canonical_name": "time",
+        "video": "videos/time.mp4",
+        "meaning": "وقت",
+    "phrases": ["وقت", "الوقت", "كم الساعة؟", "ما عندي وقت"]
+    },
+    "tomorrow": {
+        "canonical_name": "tomorrow",
+        "video": "videos/tomorrow.mp4",
+        "meaning": "غداً",
+    "phrases": ["بكرة", "غداً", "اليوم القادم"]
+    },
+    "tongue": {
+        "canonical_name": "tongue",
+        "video": "videos/tongue.mp4",
+        "meaning": "لسان",
+    "phrases": ["لسان", "لساني", "اللسان"]
+    },
+    "tooth": {
+        "canonical_name": "tooth",
+        "video": "videos/tooth.mp4",
+        "meaning": "سن",
+    "phrases": ["سن", "سني", "اسنان", "وجع اسنان"]
+    },
+    "toothbrush": {
+        "canonical_name": "toothbrush",
+        "video": "videos/toothbrush.mp4",
+        "meaning": "فرشاة اسنان",
+    "phrases": ["فرشاة اسنان", "فرشاية اسنان", "افرشي اسناني"]
+    },
+    "touch": {
+        "canonical_name": "touch",
+        "video": "videos/touch.mp4",
+        "meaning": "يلمس",
+    "phrases": ["المس", "المس", "يلمس", "لا تلمس"]
+    },
+    "toy": {
+        "canonical_name": "toy",
+        "video": "videos/toy.mp4",
+        "meaning": "لعبة",
+    "phrases": ["لعبة", "العاب", "لعبتي", "لعبة"]
+    },
+    "tree": {
+        "canonical_name": "tree",
+        "video": "videos/tree.mp4",
+        "meaning": "شجرة",
+    "phrases": ["شجرة", "الشجرة", "اشجار"]
+    },
+    "TV": {
+        "canonical_name": "TV",
+        "video": "videos/TV.mp4",
+        "meaning": "تلفاز",
+    "phrases": ["تلفاز", "تلفزيون", "التلفزيون", "احضر التلفزيون"]
+    },
+    "uncle": {
+        "canonical_name": "uncle",
+        "video": "videos/uncle.mp4",
+        "meaning": "عم او خال",
+    "phrases": ["عمي", "خالي", "عم", "خال"]
+    },
+    "underwear": {
+        "canonical_name": "underwear",
+        "video": "videos/underwear.mp4",
+        "meaning": "ملابس داخلية",
+    "phrases": ["ملابس داخلية", "ملابس تحتية"]
+    },
+    "up": {
+        "canonical_name": "up",
+        "video": "videos/up.mp4",
+        "meaning": "فوق",
+    "phrases": ["فوق", "الى الاعلى", "ارفع", "اطلع لفوق"]
+    },
+    "vacuum": {
+        "canonical_name": "vacuum",
+        "video": "videos/vacuum.mp4",
+        "meaning": "مكنسة كهربائية",
+    "phrases": ["مكنسة كهربائية", "شفاط الغبار", "انظف بالمكنسة"]
+    },
+    "wait": {
+        "canonical_name": "wait",
+        "video": "videos/wait.mp4",
+        "meaning": "ينتظر",
+    "phrases": ["انتظر", "استنى", "انتظر", "استنى شوي"]
+    },
+    "wake": {
+        "canonical_name": "wake",
+        "video": "videos/wake.mp4",
+         "meaning": "يستيقظ",
+    "phrases": ["استيقظ", "اصحى", "صحيت"]
+    },
+    "water": {
+    "canonical_name": "water",
+    "video": "videos/water.mp4",
+    "meaning": "ماء",
+    "phrases": ["ماء", "مي", "بدي مي"]
+},
+    "wet": {
+        "canonical_name": "wet",
+        "video": "videos/wet.mp4",
+        "meaning": "مبلل",
+    "phrases": ["مبلل", "مبلولة", "مبلول بالماء", "مش ناشف"]
+    },
+    "weus": {
+        "canonical_name": "weus",
+        "video": "videos/weus.mp4",
+        "meaning": "أنا",
+        "phrases": [
+        "أنا",
+        "اني",
+        "إني",
+        "أنا نفسي"
+    ]
+    },
+    "where": {
+        "canonical_name": "where",
+        "video": "videos/where.mp4",
+        "meaning": "اين",
+    "phrases": ["اين", "وين", "وين المكان؟", "اين هو؟"]
+    },
+    "white": {
+        "canonical_name": "white",
+        "video": "videos/white.mp4",
+        "meaning": "ابيض",
+    "phrases": ["ابيض", "بيضاء", "اللون الابيض"]
+    },
+    "who": {
+        "canonical_name": "who",
+        "video": "videos/who.mp4",
+        "meaning": "من",
+    "phrases": ["من", "مين", "مين هذا؟", "من الشخص؟"]
+    },
+    "why": {
+        "canonical_name": "why",
+        "video": "videos/why.mp4",
+        "meaning": "لماذا",
+    "phrases": ["لماذا", "ليش", "شو السبب؟"]
+    },
+    "will": {
+        "canonical_name": "will",
+        "video": "videos/will.mp4",
+        "meaning": "سوف",
+    "phrases": ["سوف", "رح", "راح", "سافعل"]
+    },
+    "window": {
+        "canonical_name": "window",
+        "video": "videos/window.mp4",
+        "meaning": "نافذة",
+    "phrases": ["نافذة", "شباك", "الشباك", "افتح الشباك"]
+    },
+    "wolf": {
+        "canonical_name": "wolf",
+        "video": "videos/wolf.mp4",
+        "meaning": "ذئب",
+    "phrases": ["ذئب", "الذئب"]
+    },
+    "yellow": {
+        "canonical_name": "yellow",
+        "video": "videos/yellow.mp4",
+        "meaning": "اصفر",
+    "phrases": ["اصفر", "صفراء", "اللون الاصفر"]
+    },
+    "yes": {
+        "canonical_name": "yes",
+        "video": "videos/yes.mp4",
+        "meaning": "نعم",
+    "phrases": ["نعم", "اه", "ايوه", "اكيد"]
+    },
+    "yesterday": {
+        "canonical_name": "yesterday",
+        "video": "videos/yesterday.mp4",
+        "meaning": "امس",
+    "phrases": ["امس", "مبارح", "البارحة"]
+    },
+    "yourself": {
+        "canonical_name": "yourself",
+        "video": "videos/yourself.mp4",
+        "meaning": "نفسك",
+    "phrases": ["نفسك", "بنفسك", "انت بنفسك", "اعملها بنفسك"]
+    },
+    "yucky": {
+        "canonical_name": "yucky",
+        "video": "videos/yucky.mp4",
+        "meaning": "مقرف",
+    "phrases": ["مقرف", "مقزّز", "يع", "اشي بقرف"]
+    },
+    "zebra": {
+        "canonical_name": "zebra",
+        "video": "videos/zebra.mp4",
+        "meaning": "حمار وحشي",
+    "phrases": ["حمار وحشي", "الزيبرا"]
+    },
+    "zipper": {
+        "canonical_name": "zipper",
+        "video": "videos/zipper.mp4",
+        "meaning": "سحّاب",
+    "phrases": ["سحاب", "سوستة", "سحاب الجاكيت", "افتح السحاب"]
+    }
+}
