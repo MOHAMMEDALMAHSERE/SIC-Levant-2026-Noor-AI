@@ -1,74 +1,51 @@
 # -*- coding: utf-8 -*-
 """
 ==========================================================================
- Blind Assistant — STT & Intent Classification Pipeline (Real-Time, Local)
- النسخة v2: Encoder مجمّد + SVM هو الطبقة الوحيدة المتدرَّبة
+ Blind Assistant — الموديل الأول: كلام المستخدم -> الجملة الموحّدة (Canonical)
 ==========================================================================
+المسار:
+    Mic -> Silero VAD -> Faster-Whisper -> تطبيع عربي -> Emergency Fast-Path
+        -> Frozen E5 Encoder -> SVM -> بوابات الرفض -> الجملة الموحّدة
 
-المسار الكامل:
-    Mic (sounddevice) -> Silero VAD -> Faster-Whisper (ar, int8, two-pass)
-        -> Arabic normalization -> Emergency Fast-Path (Regex محكوم بالسياق)
-        -> Frozen Sentence-Encoder (E5) -> SVM (RBF/Linear, مُعايَر)
-        -> بوابات الرفض (Probability + Margin + Similarity) -> IntentResult
+المخرج النهائي (ما يهمّك):
+    result.canonical   : الجملة الثابتة من قائمتنا   (مثال: "ما هذا الذي أمامي")
+    result.command_id  : نوع الأمر                    (مثال: "identify_object")
+    result.needs_confirmation / result.suggested_canonical : "هل تقصد ...؟"
 
---------------------------------------------------------------------------
- فلسفة التصميم (Frozen Encoder + SVM Head)
---------------------------------------------------------------------------
-    * الـ Encoder (multilingual-e5) مجمَّد بالكامل: eval() + requires_grad=False.
-      لا يُدرَّب ولا يتغير؛ يعمل فقط كمستخرج ميزات (Feature Extractor).
-    * الطبقة الأخيرة الوحيدة المتدرِّبة هي SVM (Linear Probing بنواة SVM).
-    * لرفع الدقة دون لمس الـ Encoder:
-        1) Data Augmentation يحاكي أخطاء Whisper واللهجات
-        2) Grouped Cross-Validation (بدون تسرّب بين الأصل ونسخه المعدّلة)
-        3) Grid-Search على C/gamma/kernel بمقياس Macro-F1
-        4) معايرة العتبة من نتائج الـ CV بدل رقم ثابت (0.75) — هدف Precision
-        5) بوابات رفض: الاحتمال + الهامش بين أعلى صنفين + تشابه مع عينات التدريب
-        6) Hard negatives في صنف unknown (جمل فيها كلمات مثل كرسي/باب بدون أمر)
+    "شو هذا" / "ايش هذا" / "إيه ده" / "احا شو هذا الي قدامي"  =>  "ما هذا الذي أمامي"
 
 --------------------------------------------------------------------
- التثبيت (Installation)
+ التثبيت
 --------------------------------------------------------------------
     pip install numpy scipy sounddevice faster-whisper silero-vad torch \
                 sentence-transformers scikit-learn joblib
-
-    * Linux:   sudo apt install libportaudio2
-    * أول تشغيل يحتاج إنترنت لتحميل النماذج مرة واحدة (ثم تعمل بدون إنترنت).
+    * Linux: sudo apt install libportaudio2
+    * أول تشغيل يحتاج إنترنت لتحميل النماذج مرة واحدة.
 
 --------------------------------------------------------------------
- الاستخدام (Usage)
+ الاستخدام
 --------------------------------------------------------------------
+    python blind_assistant_pipeline.py                       # مايك مباشر: يطبع الجملة الموحّدة
+    python blind_assistant_pipeline.py --text "احا شو هذا الي قدامي"
+    python blind_assistant_pipeline.py --train               # تدريب + تقرير CV + حفظ
+    python blind_assistant_pipeline.py --eval                # تقرير فقط
+    python blind_assistant_pipeline.py --add "جملة" --label identify_object
     python blind_assistant_pipeline.py --list-devices
-    python blind_assistant_pipeline.py                      # تشغيل مباشر
-    python blind_assistant_pipeline.py --train              # تدريب + تقرير + حفظ
-    python blind_assistant_pipeline.py --eval               # تقرير فقط بدون حفظ
-    python blind_assistant_pipeline.py --text "شو قدامي"     # اختبار NLU بدون مايك
-    python blind_assistant_pipeline.py --add "وين المصعد" --label find_object
-    python blind_assistant_pipeline.py --model-size large-v3-turbo --device 1
-    python blind_assistant_pipeline.py --selftest           # جمل الاختبار + مخرجات Whisper من اللوج
-    python blind_assistant_pipeline.py --record describe_scene --phrase "شو قدامي" --n 3
-    python blind_assistant_pipeline.py --eval-audio models/audio_eval   # دقة STT+NLU على صوت حقيقي
-
- حلقة التحسين المستمر (Active Learning):
-    1) النظام يسجّل الجمل غير المؤكدة في models/feedback.jsonl
-    2) صحّح التصنيف بـ  --add "الجملة" --label النية
-    3) أعد  --train  فتدخل العينات الجديدة في التدريب
+    python blind_assistant_pipeline.py --device 1 --offline
 
  كمكتبة:
     from blind_assistant_pipeline import BlindAssistantPipeline, PipelineConfig
-
-    def on_result(r):  print(r.intent, r.confidence, r.entities)
-    def on_emergency(r): stop_motors_now()
-
-    with BlindAssistantPipeline(PipelineConfig(), on_result, on_emergency) as p:
-        for result in p.results():
-            if result.needs_confirmation:      # اسأل المستخدم: "هل تقصد ...؟"
-                ...
+    def on_result(r):
+        if r.canonical: send_to_next_stage(r.canonical, r.command_id)
+    with BlindAssistantPipeline(PipelineConfig(), on_result) as p:
+        for _ in p.results(): pass
 """
 
 from __future__ import annotations
 
 import argparse
 import difflib
+import hashlib
 import importlib
 import inspect
 import json
@@ -81,15 +58,13 @@ import re
 import threading
 import time
 import unicodedata
-import wave
 import warnings
-import hashlib
 from collections import Counter, deque
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Callable, Dict, Iterator, List, Optional, Tuple
 
-# يمنع تحذيرات/تضارب الخيوط من tokenizers (يجب ضبطه قبل تحميل المكتبة)
+# يمنع تحذيرات/تضارب الخيوط من tokenizers (قبل تحميل المكتبة)
 os.environ.setdefault("TOKENIZERS_PARALLELISM", "false")
 
 try:
@@ -101,29 +76,22 @@ try:
 except ImportError as exc:  # pragma: no cover
     raise SystemExit(
         f"مكتبة ناقصة: {exc.name}\n"
-        "ثبّت المتطلبات:\n"
         "pip install numpy scipy sounddevice faster-whisper silero-vad torch "
         "sentence-transformers scikit-learn joblib"
     ) from exc
 
 logger = logging.getLogger("blind_assistant")
-# sklearn>=1.9 يحذّر من SVC(probability=True) (سيُزال في 1.11). نثبّت scikit-learn<1.11 أو
-# نستبدله لاحقاً بـ CalibratedClassifierCV؛ التحذير غير مؤثر على النتائج الآن.
 warnings.filterwarnings("ignore", message=".*probability.*deprecated.*", category=FutureWarning)
 
-TARGET_SR = 16_000      # Silero VAD و Whisper يعملان على 16kHz Mono
-VAD_FRAME = 512         # Silero VAD يقبل 512 عينة لكل إطار عند 16kHz (32ms)
+TARGET_SR = 16_000      # Silero VAD و Whisper: 16kHz Mono
+VAD_FRAME = 512         # إطار Silero = 512 عينة (32ms)
 UNKNOWN = "unknown"
 EMERGENCY = "emergency_stop"
-MODEL_VERSION = 2       # يرتفع عند تغيّر صيغة الملف المحفوظ (يُجبر إعادة التدريب)
+MODEL_VERSION = 3       # يرتفع عند تغيّر صيغة الملف المحفوظ
 
 
 def _add_nvidia_dll_dirs() -> None:
-    """
-    ويندوز: CTranslate2 يحتاج cublas64_12.dll و cudnn*.dll. عند تثبيتهما بـ
-        pip install nvidia-cublas-cu12 nvidia-cudnn-cu12
-    تُوضع الـ DLL داخل site-packages/nvidia/*/bin ولا يجدها النظام تلقائياً، فنضيفها هنا.
-    """
+    """ويندوز: يضيف مسارات cuBLAS/cuDNN المثبتة عبر pip كي يجدها CTranslate2."""
     if os.name != "nt":
         return
     try:
@@ -135,7 +103,6 @@ def _add_nvidia_dll_dirs() -> None:
             for d in Path(root, "nvidia").glob("*/bin"):
                 os.add_dll_directory(str(d))
                 os.environ["PATH"] = str(d) + os.pathsep + os.environ.get("PATH", "")
-                logger.debug("DLL dir added: %s", d)
     except Exception:
         logger.debug("nvidia dll dirs setup failed", exc_info=True)
 
@@ -144,19 +111,16 @@ _add_nvidia_dll_dirs()
 
 
 def _is_cuda_lib_error(exc: Exception) -> bool:
-    """خطأ مكتبات CUDA ناقصة (لا فائدة من تجربة موديل بديل على نفس الـ GPU)."""
     msg = str(exc).lower()
     return any(k in msg for k in ("cublas", "cudnn", "cuda", ".dll", "libcu"))
 
 
 def _lazy_import(module: str, pip_name: Optional[str] = None):
-    """استيراد كسول للمكتبات الثقيلة (torch/whisper/...) كي لا تُحمَّل إلا عند الحاجة."""
+    """استيراد كسول للمكتبات الثقيلة."""
     try:
         return importlib.import_module(module)
     except ImportError as exc:
-        raise RuntimeError(
-            f"مكتبة ناقصة: {module}. ثبّتها بالأمر: pip install {pip_name or module}"
-        ) from exc
+        raise RuntimeError(f"مكتبة ناقصة: {module}. pip install {pip_name or module}") from exc
 
 
 # ==========================================================================
@@ -165,71 +129,58 @@ def _lazy_import(module: str, pip_name: Optional[str] = None):
 @dataclass
 class PipelineConfig:
     # --- الصوت و VAD ---
-    input_device: Optional[int] = None      # None = المايك الافتراضي
-    vad_threshold: float = 0.5              # حساسية Silero (أعلى = أقل حساسية للضجيج)
-    vad_min_silence_ms: int = 350           # صمت يُنهي الجملة (أقل = استجابة أسرع)
-    vad_speech_pad_ms: int = 100            # حشوة حول الكلام كي لا تُقص الحروف الأولى/الأخيرة
-    preroll_ms: int = 300                   # صوت قبل بداية الكلام
-    min_utterance_ms: int = 250             # تجاهل الفرقعات القصيرة جداً
-    max_utterance_s: float = 12.0           # قص إجباري للجملة الطويلة
-    min_rms: float = 0.004                  # أي مقطع أهدأ من هذا يُعتبر صمتاً/ضجيجاً ولا يُرسل لـ Whisper
+    input_device: Optional[int] = None
+    vad_threshold: float = 0.5
+    vad_min_silence_ms: int = 350
+    vad_speech_pad_ms: int = 100
+    preroll_ms: int = 300
+    min_utterance_ms: int = 250
+    max_utterance_s: float = 12.0
+    min_rms: float = 0.004
     mic_max_retries: int = 5
 
     # --- Whisper ---
-    # "auto" = اختيار تلقائي حسب العتاد (الأسرع مع أعلى دقة ممكنة):
-    #   GPU: large-v3-turbo + float16 + beam=5 (مرور واحد يكفي)
-    #   CPU: small + int8 + greedy، ومرور ثانٍ (beam=5) فقط عند الشك
-    whisper_size: str = "auto"
-    whisper_device: str = "auto"            # auto | cuda | cpu
-    whisper_compute_type: str = "auto"      # auto | float16 | int8 | int8_float16
+    whisper_size: str = "auto"              # GPU: large-v3-turbo | CPU: small
+    whisper_device: str = "auto"
+    whisper_compute_type: str = "auto"
     whisper_cpu_threads: int = max(4, min(8, (os.cpu_count() or 8) // 2))
-    whisper_beam_size: Optional[int] = None         # None = تلقائي (GPU: 5، CPU: 1)
-    whisper_retry_beam_size: Optional[int] = None   # None = تلقائي (GPU: معطّل، CPU: 5)؛ 0 = تعطيل
-    whisper_retry_below: float = 0.40       # ثقة STT أقل من هذا => مرور ثانٍ
+    whisper_beam_size: Optional[int] = None
+    whisper_retry_beam_size: Optional[int] = None
+    whisper_retry_below: float = 0.40
     whisper_language: str = "ar"
-    # initial_prompt و hotwords فارغان عمداً: ظهرت حلقة تكرار ("للللل...") ويُحتمل أن
-    # التحفيز يزيدها. فعّلهما بـ --hotwords بعد قياس الفرق عبر --eval-audio.
     initial_prompt: str = ""
     hotwords: str = ""
-    # حماية من حلقات التكرار (تُبطئ وتُنتج نصاً عشوائياً)
-    max_tokens_per_sec: float = 8.0         # سقف الرموز المولَّدة = مدة الصوت × هذا + 12
+    max_tokens_per_sec: float = 8.0
     repetition_penalty: float = 1.05
     no_repeat_ngram_size: int = 4
 
     # --- NLU (Encoder مجمّد + SVM) ---
-    # E5 متعدد اللغات: أدق بكثير من MiniLM في العربية/اللهجات. بدائل:
-    #   "intfloat/multilingual-e5-small"  (أخف)   |  "BAAI/bge-m3" (أثقل وأدق)
-    #   "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2" (النسخة القديمة)
     embed_model: str = "intfloat/multilingual-e5-base"
-    embed_prefix: Optional[str] = None      # None = تلقائي ("query: " لعائلة E5، فارغ لغيرها)
-    embed_max_seq_len: int = 64             # الأوامر قصيرة: تسريع دون خسارة
+    embed_prefix: Optional[str] = None
+    embed_max_seq_len: int = 64
 
-    confidence_threshold: Optional[float] = None   # None = تُحسب تلقائياً من الـ CV
-    default_threshold: float = 0.75         # احتياطي إن لم تُحسب العتبة
-    min_margin: float = 0.10                # أدنى فرق بين أعلى صنفين (يمنع التخمين المتقارب)
-    confirm_floor: float = 0.45             # بين هذا والعتبة => needs_confirmation (اسأل المستخدم)
-    target_precision: float = 0.97          # الدقة المطلوبة للأوامر المقبولة (تُحدِّد العتبة)
-    sim_percentile: float = 2.0             # حد التشابه الأدنى = هذا المئين من عينات صحيحة (CV)
+    confidence_threshold: Optional[float] = None
+    default_threshold: float = 0.75
+    min_margin: float = 0.10
+    confirm_floor: float = 0.45
+    target_precision: float = 0.97
+    sim_percentile: float = 2.0
 
     # --- التدريب ---
-    augment_copies: int = 4                 # عدد النسخ المعدّلة لكل جملة (0 = بدون Augmentation)
+    augment_copies: int = 4
     cv_splits: int = 5
     random_seed: int = 42
     model_dir: Path = Path("models")
     intent_model_file: str = "intent_svm.joblib"
-    extra_data_file: str = "extra_samples.json"    # عينات صحّحتها بنفسك (--add)
-    feedback_file: str = "feedback.jsonl"          # جمل غير مؤكدة لمراجعتها لاحقاً
-    log_uncertain: bool = True                     # تنبيه: يخزّن نصوص الكلام محلياً فقط
-    save_failed_audio: bool = True                 # يحفظ صوت الجمل غير المؤكدة (محلياً) لتحليلها
-    failed_audio_keep: int = 200                   # أقصى عدد ملفات unlabeled__ محفوظة
-    failed_audio_dir_name: str = "failed_audio"
-    audio_eval_dir_name: str = "audio_eval"
+    extra_data_file: str = "extra_samples.json"
+    feedback_file: str = "feedback.jsonl"
+    log_uncertain: bool = True              # يخزّن الجمل غير المؤكدة محلياً فقط
     torch_threads: int = 2
 
-    # --- الطوابير والمعالجة ---
+    # --- الطوابير ---
     raw_queue_size: int = 256
-    utterance_queue_size: int = 8           # عند الامتلاء يُحذف الأقدم
-    max_utterance_age_s: float = 15.0       # جملة أقدم من هذا لا معنى للرد عليها
+    utterance_queue_size: int = 8
+    max_utterance_age_s: float = 15.0
     results_queue_size: int = 100
 
     @property
@@ -244,37 +195,29 @@ class PipelineConfig:
     def feedback_path(self) -> Path:
         return Path(self.model_dir) / self.feedback_file
 
-    @property
-    def failed_audio_dir(self) -> Path:
-        return Path(self.model_dir) / self.failed_audio_dir_name
-
-    @property
-    def audio_eval_dir(self) -> Path:
-        return Path(self.model_dir) / self.audio_eval_dir_name
-
 
 @dataclass
 class IntentResult:
     text: str                       # نص Whisper الخام
-    normalized: str                 # بعد التطبيع
+    normalized: str
     intent: str                     # النية النهائية (قد تكون "unknown")
     confidence: float
     source: str                     # "fast_path" | "svm"
     is_emergency: bool = False
     matched_keyword: Optional[str] = None
-    raw_intent: Optional[str] = None        # أعلى تصنيف قبل تطبيق بوابات الرفض
-    needs_confirmation: bool = False        # مرشّح معقول لكن غير مؤكد => اسأل "هل تقصد ...؟"
-    alternatives: List[Tuple[str, float]] = field(default_factory=list)  # أفضل 3 تصنيفات
-    margin: float = 0.0                     # الفرق بين أعلى صنفين
-    max_similarity: float = 0.0             # أعلى تشابه مع عينات التدريب
-    stt_confidence: float = 0.0             # exp(avg_logprob) من Whisper
-    retried: bool = False                   # هل استُخدم مرور Whisper الثاني
-    # --- الأمر الثابت (Closed-set) الذي يُرسل لنظام الإجابة/TTS ---
-    command_id: Optional[str] = None        # = اسم النية عند القبول
-    canonical: Optional[str] = None         # الجملة الموحّدة مثل "ماذا أمامي"
+    raw_intent: Optional[str] = None
+    needs_confirmation: bool = False
+    alternatives: List[Tuple[str, float]] = field(default_factory=list)
+    margin: float = 0.0
+    max_similarity: float = 0.0
+    stt_confidence: float = 0.0
+    retried: bool = False
+    # --- المخرج النهائي ---
+    command_id: Optional[str] = None            # نوع الأمر = اسم النية
+    canonical: Optional[str] = None             # الجملة الموحّدة من قائمتنا
     suggested_canonical: Optional[str] = None   # عند needs_confirmation: "هل تقصد ...؟"
-    answers: List[str] = field(default_factory=list)   # قوالب الإجابة لهذا الأمر
-    total_ms: float = 0.0                   # انتظار + STT + NLU
+    answers: List[str] = field(default_factory=list)
+    total_ms: float = 0.0
     entities: Dict[str, str] = field(default_factory=dict)
     audio_s: float = 0.0
     queue_wait_ms: float = 0.0
@@ -287,30 +230,24 @@ class IntentResult:
 
 
 # ==========================================================================
-# 2) تطبيع النص العربي
+# 2) تطبيع النص العربي (نفسه في التدريب والاستدلال)
 # ==========================================================================
 class ArabicTextNormalizer:
-    """تطبيع موحّد يُستخدم في التدريب والاستدلال معاً (مهم جداً أن يتطابقا)."""
-
-    _TASHKEEL = re.compile(r"[ؐ-ًؚ-ٰٟۖ-ۭ]")
-    _BIDI = re.compile(r"[​-‏‪-‮⁦-⁩﻿]")  # علامات الاتجاه الخفية
+    _TASHKEEL = re.compile("[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED]")
+    _BIDI = re.compile("[\u200B-\u200F\u202A-\u202E\u2066-\u2069\uFEFF]")
     _PUNCT = re.compile(r"[^\w\s]", re.UNICODE)
-    _DIGITS = str.maketrans(
-        "٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹", "01234567890123456789"
-    )
+    _DIGITS = str.maketrans("٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹", "01234567890123456789")
 
     def __call__(self, text: str) -> str:
         if not text:
             return ""
         text = unicodedata.normalize("NFKC", text)
         text = self._BIDI.sub("", text)
-        text = self._TASHKEEL.sub("", text).replace("ـ", "")   # تشكيل + تطويل
+        text = self._TASHKEEL.sub("", text).replace("\u0640", "")   # تشكيل + تطويل
         text = re.sub("[إأآٱ]", "ا", text)
-        text = (
-            text.replace("ى", "ي").replace("ة", "ه")
-            .replace("ؤ", "و").replace("ئ", "ي")
-            .replace("ک", "ك").replace("ی", "ي")      # أشكال فارسية/أردية يُخرجها Whisper أحياناً
-        )
+        text = (text.replace("ى", "ي").replace("ة", "ه")
+                .replace("ؤ", "و").replace("ئ", "ي")
+                .replace("ک", "ك").replace("ی", "ي"))
         text = text.translate(self._DIGITS)
         text = self._PUNCT.sub(" ", text)
         text = re.sub(r"(.)\1{2,}", r"\1", text)    # "قففف" -> "قف"
@@ -318,32 +255,18 @@ class ArabicTextNormalizer:
 
 
 # ==========================================================================
-# 3) مسار الاستجابة الفورية للأوامر الحرجة
+# 3) مسار الطوارئ الفوري (Regex محكوم بطول الجملة)
 # ==========================================================================
 class EmergencyFastPath:
-    """
-    فحص Regex سريع جداً على النص المطبَّع قبل أي تضمين أو تصنيف.
-
-    إصلاح مهم: النسخة القديمة كانت تلتقط "خطر" و"قف" في أي مكان من الجملة، فجملة مثل
-    "في خطر قدامي" (سؤال عوائق) كانت تُعتبر طوارئ. الآن كل نمط له حد أقصى لعدد
-    الكلمات: أمر الطوارئ الحقيقي قصير، أما الجمل الطويلة فتذهب للمصنّف.
-    الأنماط تُكتب بصيغتها المطبَّعة (بدون همزات/تاء مربوطة).
-    """
-
-    # كائنات الخطر المتحرك/الأرضي (بعد التطبيع؛ الألف واللام اختيارية)
     _HAZARD = r"(?:ال)?(?:سيار\w*|دراج\w*|موتور\w*|حفر\w*|درج|سلم|عربي\w*)"
 
-    # (النمط، أقصى عدد كلمات في الجملة كي يُعتبر طوارئ)
     DEFAULT_PATTERNS: List[Tuple[str, int]] = [
         (r"(?<!\S)(قف|قفي|قفوا|توقف|توقفي|وقف|وقفي|اوقف|ستوب)(?!\S)", 4),
         (r"(?<!\S)(احذر|حاذر|انتبه)\s+فورا(?!\S)", 4),
         (r"(?<!\S)لا\s+تتحرك(?!\S)", 4),
         (r"(?<!\S)خطر(?!\S)", 2),
-        # تحذير قصير مفرد: "انتبه" / "احذر" / "حاسب"
         (r"(?<!\S)(انتبه|احذر|حاذر|حاسب)(?!\S)", 2),
-        # "انتبه في سيارة" / "دير بالك حفرة" (بدون "من" كي لا تتعارض مع "احذر من العوائق")
         (r"(?<!\S)(انتبه|احذر|حاذر|حاسب|دير\s+بالك)\s+(?:في\s+|فيه\s+)?" + _HAZARD + r"(?!\S)", 6),
-        # "سيارة جاي/جاية/جايع(خطأ ASR لـ جاي)/قادمة"
         (r"(?<!\S)(?:ال)?(?:سيار\w*|دراج\w*|موتور\w*)\s+(?:جاي\w*|قادم\w*|جا)(?!\S)", 5),
     ]
 
@@ -362,7 +285,7 @@ class EmergencyFastPath:
 
 
 # ==========================================================================
-# 4) استخراج الكيانات (أسماء الأشياء) — قاموس + مطابقة تقريبية لأخطاء Whisper
+# 4) استخراج الكيانات (أسماء الأشياء)
 # ==========================================================================
 class EntityExtractor:
     _RAW = {
@@ -377,12 +300,11 @@ class EntityExtractor:
         "ثلاجة": "fridge", "شاشة": "screen", "حاسوب": "computer", "لابتوب": "computer",
         "زجاجة": "bottle", "قنينة": "bottle", "عتبة": "threshold", "حفرة": "hole",
     }
-    # سوابق نحوية تُزال لمطابقة الكلمة المجرّدة (وال/بال/كال/فال/لل/ال/و/ب/ل/ف)
     _PREFIXES = ("وال", "بال", "كال", "فال", "لل", "ال", "و", "ب", "ل", "ف")
 
     @classmethod
     def arabic_name(cls, obj: str) -> str:
-        """اسم عربي معرّف للكيان (chair -> الكرسي) لبناء الجملة الموحّدة."""
+        """chair -> الكرسي (لبناء الجملة الموحّدة)."""
         for ar, en in cls._RAW.items():
             if en == obj:
                 return ar if ar.startswith("ال") else "ال" + ar
@@ -401,13 +323,11 @@ class EntityExtractor:
 
     def extract(self, normalized_text: str) -> Dict[str, str]:
         tokens = normalized_text.split()
-        # 1) مطابقة تامة أولاً
-        for token in tokens:
+        for token in tokens:                              # مطابقة تامة
             for cand in self._candidates(token):
                 if cand in self._lex:
                     return {"object": self._lex[cand], "surface": token}
-        # 2) مطابقة تقريبية لأخطاء الإملاء/الصوت (كلمات 4 أحرف فأكثر فقط)
-        for token in tokens:
+        for token in tokens:                              # مطابقة تقريبية
             for cand in self._candidates(token):
                 if len(cand) < 4:
                     continue
@@ -418,10 +338,33 @@ class EntityExtractor:
 
 
 # ==========================================================================
-# 5) بيانات تدريب النوايا (فصحى + أردني/شامي + مصري + خليجي + مغاربي/عراقي)
-#    وسّعها بجمل حقيقية من مستخدمين عبر --add؛ كلما زادت اللهجات زادت الدقة.
+# 5) بيانات التدريب: مجموعة الأوامر المحددة (فصحى + شامي + مصري + خليجي + مغاربي/عراقي)
+#    وسّعها بجمل حقيقية عبر --add؛ كلما زادت اللهجات زادت الدقة.
 # ==========================================================================
 INTENT_TRAINING_DATA: Dict[str, List[str]] = {
+    # ما هذا؟ — التعرّف على الشيء الذي أمام الكاميرا/في اليد
+    "identify_object": [
+        "ما هذا", "ما هذا الشيء", "ما هذا الذي أمامي", "ما هو هذا", "ماذا يكون هذا",
+        "ما اسم هذا الشيء", "عرفني على هذا", "أخبرني ما هذا", "ما هذا الذي بيدي",
+        "ما هذا الشيء الذي أحمله", "ما هذا الجسم",
+        "شو هذا", "شو هاد", "شو هاي", "شو هاد الشي", "شو هاد الشي اللي قدامي",
+        "شو هاد اللي بإيدي", "شو اللي بإيدي", "شو هاي القطعة", "شو هذا الشي",
+        "ايش هذا", "ايش هذي", "ايش هذا الشي", "ايش هذا اللي قدامي", "ايش اللي بيدي",
+        "إيه ده", "إيه دي", "ده إيه", "دي إيه", "إيه الحاجة دي", "إيه اللي في إيدي",
+        "وش هذا", "وش هذي", "وش هذا الشي", "وش هذا اللي قدامي", "وش اللي في يدي",
+        "شنو هذا", "شنو هاي", "شنو هذا الشي", "شنو هاد", "واش هذا", "اشنو هذا",
+        "هاد شو", "هاي شو", "هذا شو", "هذا ايش", "هذا وش", "ده ايه",
+        "قلي شو هاد", "قولي إيه ده", "عرفني شو هاد", "حدد لي هذا الشي",
+        "عرّفني على اللي قدامي", "اللي بإيدي شو", "شو الشي اللي ماسكو",
+        # كلمات حشو/تعجب قبل السؤال
+        "احا شو هذا", "احا شو هذا الي قدامي", "احا شو هاد اللي قدامي", "يا زلمة شو هاد",
+        "يا اخي ايش هذا", "يا رجل ما هذا", "يعني شو هاد", "طيب شو هذا", "هلا شو هاد الشي",
+        "والله شو هاد", "يا عمي إيه ده", "يا اخي وش هذا الشي", "شو هذا الي قدامي",
+        "شو هاد الي قدامي", "ايش هذا الي قدامي", "شو هاد الي بإيدي", "ما هذا الي قدامي",
+        "هاي شو الي قدامي", "شو هاد الشي الي قدامي بالضبط",
+        # أخطاء Whisper المحتملة
+        "شوهاد", "ايشهذا", "شو هذ", "ماهذا",
+    ],
     "describe_scene": [
         "ماذا يوجد أمامي", "ماذا أمامي", "صف لي المكان", "صف لي ما حولي",
         "ماذا ترى", "أخبرني عما يوجد حولي", "صف لي المشهد", "ماذا يوجد في هذا المكان",
@@ -434,7 +377,6 @@ INTENT_TRAINING_DATA: Dict[str, List[str]] = {
         "قولي اللي قدامي", "صف لي ما تراه", "اوصف لي المحيط", "وش الموجود حولي",
         "شنو اكو قدامي", "شو في هون",
         "شو عم يصير هون", "شو الي عم بصير حواليي", "شو صاير حولي", "شو في بهالمكان",
-        # أخطاء Whisper الفعلية (من لوج التشغيل)
         "وبصير حولي", "وبصير حولي في هذا المكان",
     ],
     "check_color": [
@@ -449,7 +391,6 @@ INTENT_TRAINING_DATA: Dict[str, List[str]] = {
         "لونه شو", "إيه لون الكرسي ده", "ايش لون القميص", "اللون ايش",
         "شو لون الكنبة", "ما لون الكنبة",
         "شو لون هاي البلوزة", "شو لون البنطلون", "شو لونها", "شو لون الجاكيت اللي معي",
-        # أخطاء Whisper الفعلية (شولون ملتصقة)
         "شولون", "شولون هاد", "لبلوس المسيكة شولون",
     ],
     "read_text": [
@@ -478,7 +419,6 @@ INTENT_TRAINING_DATA: Dict[str, List[str]] = {
         "كم المسافة للدرج", "هل الباب قريب", "شكد باقي للباب",
         "قديش بيفصلني عن الباب", "كم بيفصلني عن الباب", "شو بيفصلني عن الحيط",
         "قديش بعد الحيط عني", "كم يبعد الحيط اللي قدامي",
-        # أخطاء Whisper الفعلية (قديش -> كيف، الحيط -> الحياطة)
         "كيف يفصلني عن الحيطة", "كيف يفصلني عن الحياطة اللي بوجهة",
     ],
     "find_object": [
@@ -508,6 +448,42 @@ INTENT_TRAINING_DATA: Dict[str, List[str]] = {
         "هل الطريق خالي من العوائق", "في شي بيعيق طريقي", "هل في شي ممكن اتعثر فيه",
         "هل أقدر امشي لقدام",
     ],
+    # قراءة العملات الورقية
+    "read_money": [
+        "كم قيمة هذه الورقة", "ما فئة هذه الورقة النقدية", "كم هذه العملة",
+        "ما قيمة هذا المال", "أخبرني بفئة الورقة", "كم قيمة النقود التي بيدي",
+        "قديش هاي الورقة", "شو فئة هاي العملة", "كم هاي الورقة", "قديش قيمة هاد المصاري",
+        "هاي كم دينار", "هاي كم ورقة", "هاي الورقة بكم", "شو فئة هاد الدينار",
+        "كام الورقة دي", "الورقة دي بكام", "فئة الفلوس دي كام", "دي كام جنيه",
+        "كم هذي الورقة", "وش فئة هذي الورقة", "هذي كم ريال", "شكد هذي الورقة",
+        "كم الورقة النقدية", "شو الورقة اللي بإيدي كم", "قديش الفلوس اللي بإيدي",
+    ],
+    # إشارة المرور
+    "traffic_light": [
+        "ما لون إشارة المرور", "هل الإشارة خضراء", "هل أستطيع العبور", "هل الإشارة حمراء",
+        "هل يمكنني عبور الشارع", "ما حالة إشارة المرور", "هل الضوء أخضر",
+        "شو لون الإشارة", "الإشارة خضرا", "الإشارة حمرا", "بقدر اعبر الشارع", "بقدر اقطع",
+        "هل أقدر أعبر", "شو لون الاشارة اللي قدامي", "شو لون الضو", "الضو اخضر",
+        "الإشارة لونها إيه", "أقدر أعدي الشارع", "هل أعدي دلوقتي", "الاشارة خضرا ولا حمرا",
+        "وش لون الاشارة", "اقدر اعبر الشارع", "الاشارة مفتوحة", "اشارة المرور شو لونها",
+        "هل الاشارة مفتوحة", "اقدر اقطع الشارع", "هل الشارع سالك للعبور",
+    ],
+    # عدّ الأشخاص
+    "count_people": [
+        "كم شخص أمامي", "كم عدد الأشخاص حولي", "هل يوجد أحد أمامي", "هل أنا وحدي",
+        "كم شخصا هنا", "كم إنسان قريب مني", "هل هناك أشخاص قريبون",
+        "كم شخص قدامي", "كم واحد حولي", "في حدا قدامي", "في ناس حواليي", "قديش في ناس هون",
+        "كام شخص قدامي", "فيه حد قدامي", "في كام واحد هنا", "هل في حد جنبي",
+        "فيه ناس حولي", "كم واحد قدامي", "وش عدد الناس هنا",
+        "في أحد قدامي", "هل في حدا جنبي", "حدا موجود هون", "كم عدد الناس هون",
+    ],
+    # إعادة آخر إجابة
+    "repeat_last": [
+        "أعد", "أعد ما قلت", "كرر", "كرر الإجابة", "ماذا قلت", "لم أسمع", "أعد الجواب",
+        "عيد", "عيد اللي قلته", "شو قلت", "ما سمعت", "عيدها", "عيد الجواب", "شو قلتلي",
+        "قول تاني", "كرر تاني", "قلت إيه", "مسمعتش", "عيد تاني", "قول كمان مرة",
+        "وش قلت", "عد الجواب", "ما سمعت وش قلت", "عيدها مرة ثانية", "كرر لي",
+    ],
     EMERGENCY: [
         "قف", "توقف", "وقف", "قف مكانك", "توقف فورا", "احذر فورا", "ستوب",
         "قف قف", "وقفني", "لا تتحرك", "خطر", "يلا وقف", "وقفوا",
@@ -515,7 +491,6 @@ INTENT_TRAINING_DATA: Dict[str, List[str]] = {
         "قف الان", "توقف الان", "اوقف", "وقف وقف",
         "انتبه", "احذر", "انتبه سيارة", "حاسب سيارة", "دير بالك سيارة جاية",
         "في سيارة جاية", "سيارة جاي", "انتبه في سيارة",
-        # خطأ Whisper الفعلي (جاي -> جائع)
         "انتبه في سيار جائع",
     ],
     UNKNOWN: [
@@ -528,7 +503,7 @@ INTENT_TRAINING_DATA: Dict[str, List[str]] = {
         "شو الطقس بكرا", "شغللي اغنية", "كم عمرك", "من صنعك", "ما هي اخبار اليوم",
         "نسيت مفاتيح السيارة في البيت", "حلو الجو", "لا شي", "تمام", "اوكي شكرا",
         "اه", "نعم", "لا", "ايوه", "اه فهمت", "ممتاز", "لا اريد شيئا",
-        # --- Hard negatives: تحتوي كلمات (كرسي/باب/لون/مسافة/قرأ) لكنها ليست أوامر ---
+        # Hard negatives: كلمات قريبة من الأوامر لكنها ليست أوامر
         "الكرسي مريح جدا", "اشتريت طاولة جديدة", "الباب مفتوح", "لون السماء جميل",
         "قرأت كتابا امس", "كم المسافة بين عمان والعقبة", "اين تقع باريس",
         "كم سعر الكرسي", "الطاولة في المطبخ جديدة", "فتحت الباب وخرجت",
@@ -539,17 +514,22 @@ INTENT_TRAINING_DATA: Dict[str, List[str]] = {
         "انا لابس بلوزة سودا", "التاريخ اليوم الجمعة", "العلبة فاضية",
         "السيارة اللي اشتريتها جديدة", "الحيط اللي بالبيت مدهون جديد",
         "شو بدنا ناكل اليوم", "بدي قهوة", "تعال لهون", "ما فهمت عليك", "شو بتقدر تعمل",
-        # خطأ Whisper الفعلي لجملة ليست أمراً
         "لون الجميس اللي اشتريتهم بارح كهلي",
+        "شو هاد الكلام", "ما هذا الجمال", "ايش هالحكي", "إيه الجمال ده", "وش هذا الازعاج",
+        "هذا شيء غريب", "ما هذا الكلام", "شو هالسؤال", "هاد الشي حلو", "الورقة على الطاولة",
+        "الاشارة بعيدة عن البيت", "الناس كلها راحت", "كرر الكلمة بعد المعلم",
+        "اعطني ورقة وقلم", "الشارع طويل", "في ناس كتير بالسوق امبارح", "قلت لك امس",
+        "شو هالبرد", "ما هذه الحياة", "ايش هالطقس", "اشتريت ورقة جديدة",
     ],
 }
 
 
 # ==========================================================================
-# 5.1) الأوامر الثابتة (Closed-set): كل نية = أمر واحد + قوالب إجابة لنظام الـ TTS
-#      عدّل الجمل والقوالب كما تريد؛ {…} أماكن تعبئة يملؤها نظام الرؤية عندك.
+# 5.1) الأوامر الثابتة (Closed-set): النية -> الجملة الموحّدة (هي المخرج النهائي)
 # ==========================================================================
 COMMANDS: Dict[str, dict] = {
+    "identify_object": {"canonical": "ما هذا الذي أمامي",
+                        "answers": ["هذا {object}.", "لم أتعرّف على هذا الشيء بوضوح."]},
     "describe_scene": {"canonical": "ماذا أمامي",
                        "answers": ["أمامك {objects}.", "أرى {objects} حولك."]},
     "check_color": {"canonical": "ما لون هذا", "canonical_obj": "ما لون {obj}",
@@ -562,12 +542,21 @@ COMMANDS: Dict[str, dict] = {
                     "answers": ["{obj} {direction} على بعد {meters} متر.", "لا أرى {obj} حالياً."]},
     "check_obstacles": {"canonical": "هل الطريق آمن",
                         "answers": ["الطريق آمن.", "انتبه، يوجد {obstacle} أمامك."]},
+    "read_money": {"canonical": "كم قيمة هذه الورقة النقدية",
+                   "answers": ["الفئة {amount}."]},
+    "traffic_light": {"canonical": "ما لون إشارة المرور",
+                      "answers": ["الإشارة {color}.", "لا أرى إشارة مرور."]},
+    "count_people": {"canonical": "كم شخصاً أمامي",
+                     "answers": ["يوجد {count} أشخاص أمامك.", "لا يوجد أحد أمامك."]},
+    "repeat_last": {"canonical": "أعد آخر إجابة", "answers": []},
     EMERGENCY: {"canonical": "قف", "answers": ["قف! خطر."]},
 }
 
+# كيانات تُستخرج لهذه النوايا فقط (لبناء canonical_obj مثل "ما لون الكرسي")
+ENTITY_INTENTS = ("find_object", "check_distance", "check_color", "check_obstacles")
+
 
 def build_canonical(intent: str, entities: Dict[str, str]) -> Optional[str]:
-    """يبني الجملة الموحّدة للنية (مع اسم الغرض إن وُجد)."""
     spec = COMMANDS.get(intent)
     if not spec:
         return None
@@ -578,7 +567,6 @@ def build_canonical(intent: str, entities: Dict[str, str]) -> Optional[str]:
 
 
 def load_extra_samples(path: Path) -> Dict[str, List[str]]:
-    """عينات صحّحتها بنفسك عبر --add (JSON: {intent: [جمل]})."""
     path = Path(path)
     if not path.exists():
         return {}
@@ -603,17 +591,11 @@ def add_extra_sample(cfg: PipelineConfig, text: str, label: str) -> None:
 
 
 # ==========================================================================
-# 6) Data Augmentation — يحاكي أخطاء Whisper وتنويعات الكلام (للتدريب فقط)
+# 6) Data Augmentation (للتدريب فقط)
 # ==========================================================================
 class TextAugmenter:
-    """
-    كل التعديلات تُطبَّق على نص مطبَّع مسبقاً ثم يُعاد تطبيعها.
-    الهدف: SVM يتعلم أن "وين الكرسي لو سمحت" و"وين الكرسى" و"وين الكرصي" نفس النية.
-    """
-
     _PREFIXES = ["لو سمحت", "من فضلك", "يا مساعد", "ممكن", "طيب", "يعني", "هلا"]
     _SUFFIXES = ["لو سمحت", "من فضلك", "الان", "بسرعه"]
-    # التباسات صوتية شائعة في مخرجات ASR العربي
     _CONFUSIONS = {
         "ض": "ظ", "ظ": "ض", "ذ": "ز", "ز": "ذ", "ث": "س", "ص": "س", "س": "ص",
         "ق": "ك", "ك": "ق", "ط": "ت", "ت": "ط", "ح": "ه", "ه": "ح", "غ": "خ", "خ": "غ",
@@ -645,9 +627,9 @@ class TextAugmenter:
 
     def _drop(self, t: str) -> str:
         words = t.split()
-        if len(words) < 5:               # لا نحذف من الجمل القصيرة كي لا يتغير المعنى
+        if len(words) < 5:
             return t
-        del words[self.rng.randrange(1, len(words))]   # لا نحذف الكلمة الأولى
+        del words[self.rng.randrange(1, len(words))]
         return " ".join(words)
 
     def variants(self, text: str, n: int) -> List[str]:
@@ -665,13 +647,13 @@ class TextAugmenter:
 
 
 # ==========================================================================
-# 7) مصنّف النوايا: Frozen Sentence-Encoder + SVM (الطبقة الأخيرة فقط تتدرب)
+# 7) مصنّف النوايا: Frozen Encoder + SVM
 # ==========================================================================
 @dataclass
 class Prediction:
-    intent: str                 # النية النهائية بعد البوابات
-    confidence: float           # احتمال أعلى صنف
-    raw_intent: str             # أعلى صنف قبل البوابات
+    intent: str
+    confidence: float
+    raw_intent: str
     margin: float
     max_similarity: float
     needs_confirmation: bool
@@ -679,12 +661,10 @@ class Prediction:
 
 
 def _auto_prefix(model_name: str) -> str:
-    # نماذج E5 تتطلب بادئة "query: " وإلا تنخفض الدقة بشكل ملحوظ
     return "query: " if "e5" in model_name.lower() else ""
 
 
 class IntentClassifier:
-    # شبكة بحث صغيرة لـ SVM (تُقيَّم بـ Grouped-CV على Macro-F1)
     _GRID: List[dict] = (
         [{"kernel": "rbf", "C": c, "gamma": g}
          for c in (1.0, 10.0, 100.0) for g in ("scale", 4.0, 16.0)]
@@ -698,11 +678,10 @@ class IntentClassifier:
         self.embedder = None
         self.prefix = cfg.embed_prefix if cfg.embed_prefix is not None else _auto_prefix(cfg.embed_model)
         self.clf: Optional[SVC] = None
-        # معاملات تُحسب في التدريب وتُحفظ مع النموذج
         self.params: dict = dict(self._DEFAULT_PARAMS)
         self.tuned_threshold: Optional[float] = None
         self.sim_floor: float = 0.0
-        self.ref_X: Optional[np.ndarray] = None     # تضمينات عينات التدريب الأصلية (لبوابة التشابه)
+        self.ref_X: Optional[np.ndarray] = None
         self.metrics: Dict[str, object] = {}
 
     # ----- التضمين (Encoder مجمّد) -----
@@ -713,7 +692,6 @@ class IntentClassifier:
         st = _lazy_import("sentence_transformers", "sentence-transformers")
         self.embedder = st.SentenceTransformer(self.cfg.embed_model, device="cpu")
         self.embedder.max_seq_length = self.cfg.embed_max_seq_len
-        # تجميد كامل: وضع التقييم (يعطّل dropout) + منع أي تدرّج
         self.embedder.eval()
         for p in self.embedder.parameters():
             p.requires_grad_(False)
@@ -729,7 +707,7 @@ class IntentClassifier:
     # ----- تجهيز البيانات -----
     def _merged_data(self, data: Optional[Dict[str, List[str]]]) -> Dict[str, List[str]]:
         base = {k: list(v) for k, v in (data or INTENT_TRAINING_DATA).items()}
-        if data is None:                                  # ندمج عينات المستخدم فقط مع البيانات الافتراضية
+        if data is None:
             for label, samples in load_extra_samples(self.cfg.extra_data_path).items():
                 if label in base:
                     base[label].extend(samples)
@@ -746,7 +724,7 @@ class IntentClassifier:
                 if not norm:
                     continue
                 if norm in seen and seen[norm] != label:
-                    conflicts.add(norm)           # نفس الجملة بنيتين = ضجيج في التدريب
+                    conflicts.add(norm)
                 seen.setdefault(norm, label)
         if conflicts:
             logger.warning("حذف %d جملة متعارضة التصنيف: %s", len(conflicts), sorted(conflicts)[:5])
@@ -754,7 +732,6 @@ class IntentClassifier:
         return [t for t, _ in pairs], [l for _, l in pairs]
 
     def _new_svm(self, params: dict, probability: bool) -> SVC:
-        # class_weight="balanced" لأن أصناف النوايا غير متساوية العدد
         return SVC(probability=probability, class_weight="balanced",
                    random_state=self.cfg.random_seed, **params)
 
@@ -767,22 +744,21 @@ class IntentClassifier:
         if len(counts) < 2:
             raise ValueError("يلزم صنفان على الأقل للتدريب.")
         if min(counts.values()) < 5:
-            raise ValueError(f"كل صنف يحتاج 5 عينات على الأقل (معايرة الاحتمالات): {dict(counts)}")
+            raise ValueError(f"كل صنف يحتاج 5 عينات على الأقل: {dict(counts)}")
 
-        # --- Augmentation: النسخ المعدّلة تحمل نفس group id لعينتها الأصلية ---
         rng = random.Random(cfg.random_seed)
         aug = TextAugmenter(self.normalizer, rng)
         all_texts: List[str] = []
         all_labels: List[str] = []
         groups: List[int] = []
         orig_rows: List[int] = []
-        taken = set(texts)                       # يمنع تكرار نص أو تصادمه مع صنف آخر
+        taken = set(texts)
         for i, (t, l) in enumerate(zip(texts, labels)):
             orig_rows.append(len(all_texts))
             all_texts.append(t); all_labels.append(l); groups.append(i)
         if cfg.augment_copies > 0:
             for i, (t, l) in enumerate(zip(texts, labels)):
-                if l == EMERGENCY:               # أوامر الطوارئ قصيرة جداً: لا تُعدَّل
+                if l == EMERGENCY:               # أوامر الطوارئ قصيرة: لا تُعدَّل
                     continue
                 for v in aug.variants(t, cfg.augment_copies):
                     if v in taken:
@@ -808,13 +784,12 @@ class IntentClassifier:
         if evaluate:
             k = min(cfg.cv_splits, min(counts.values()))
             skf = StratifiedKFold(n_splits=k, shuffle=True, random_state=cfg.random_seed)
-            # التقسيم على الجمل الأصلية؛ نسخها المعدّلة تتبعها (لا تسرّب بين train/test)
             folds = list(skf.split(np.zeros(len(texts)), y_orig))
 
             def train_rows(tr_i):
                 return np.where(np.isin(g_all, tr_i))[0]
 
-            # 1) Grid-Search بمقياس Macro-F1 على الجمل الأصلية فقط
+            # 1) Grid-Search بمقياس Macro-F1
             best_f1, best_params = -1.0, params
             for p in self._GRID:
                 pred = np.empty(len(texts), dtype=object)
@@ -829,7 +804,7 @@ class IntentClassifier:
             params = dict(best_params)
             logger.info("Best SVM params: %s (macro-F1=%.4f)", params, best_f1)
 
-            # 2) احتمالات Out-of-Fold + تشابه كل عينة مع عينات تدريب الطيّة
+            # 2) احتمالات Out-of-Fold + تشابه
             oof = np.zeros((len(texts), len(classes)), dtype=np.float64)
             sims = np.zeros(len(texts), dtype=np.float64)
             for tr_i, te_i in folds:
@@ -846,12 +821,10 @@ class IntentClassifier:
             p2 = oof[np.arange(len(texts)), order[:, -2]]
             raw_pred = classes[order[:, -1]]
 
-            # 3) حد التشابه الأدنى: مئين منخفض من العينات الصحيحة (غير unknown)
             ok = (raw_pred == y_orig) & (y_orig != UNKNOWN)
             if ok.sum() >= 10:
                 sim_floor = float(np.percentile(sims[ok], cfg.sim_percentile))
 
-            # 4) أدنى عتبة تحقق Precision المطلوبة => أعلى تغطية ممكنة
             thr = self._tune_threshold(raw_pred, y_orig, p1, p2, sims, sim_floor)
             accepted = self._accept_mask(raw_pred, p1, p2, sims, thr, cfg.min_margin, sim_floor)
             final_pred = np.where(accepted, raw_pred, UNKNOWN)
@@ -864,9 +837,7 @@ class IntentClassifier:
                 "macro_f1_raw": float(f1_score(y_orig, raw_pred, average="macro", zero_division=0)),
                 "threshold": thr, "sim_floor": sim_floor, "margin": cfg.min_margin,
                 "precision_accepted": prec,
-                # الأوامر الصحيحة التي قُبلت بصحة / الأوامر الحقيقية الكلية
                 "coverage": float(((final_pred == y_orig) & cmd).sum() / max(1, cmd.sum())),
-                # أخطر مقياس: جمل ليست أوامر لكن النظام نفّذها كأمر
                 "false_accept_unknown": float(accepted[y_orig == UNKNOWN].mean())
                 if (y_orig == UNKNOWN).any() else 0.0,
                 "report": classification_report(y_orig, final_pred, labels=list(classes),
@@ -874,7 +845,6 @@ class IntentClassifier:
                 "confusion_labels": list(classes),
                 "confusion": confusion_matrix(y_orig, final_pred, labels=list(classes)).tolist(),
             })
-            # أخطاء الـ CV بالتفصيل: أهم مصدر لتحسين البيانات
             wrong = np.where(final_pred != y_orig)[0]
             metrics["errors"] = [
                 (texts[i], str(y_orig[i]), str(final_pred[i]), round(float(p1[i]), 2))
@@ -898,22 +868,19 @@ class IntentClassifier:
         return (pred != UNKNOWN) & (p1 >= thr) & ((p1 - p2) >= margin) & (sims >= sim_floor)
 
     def _accept_mask(self, pred, p1, p2, sims, thr, margin, sim_floor) -> np.ndarray:
-        # الطوارئ الحقيقية تُلتقط في EmergencyFastPath (Regex) قبل SVM، لذا لا نخفّف
-        # البوابات هنا: التخفيف رفع قبول الجمل العادية كأوامر في الاختبار.
         return self._strict_mask(pred, p1, p2, sims, thr, margin, sim_floor)
 
     def _tune_threshold(self, raw_pred, y_true, p1, p2, sims, sim_floor) -> float:
         cfg = self.cfg
         best_fallback = (-1.0, float(cfg.default_threshold))
         for t in np.arange(0.40, 0.96, 0.01):
-            # المعايرة على الأوامر العادية فقط؛ الطوارئ لها بوابتها المستقلة
             acc = self._strict_mask(raw_pred, p1, p2, sims, t, cfg.min_margin, sim_floor) \
                 & (raw_pred != EMERGENCY)
             if not acc.any():
                 continue
             precision = float((raw_pred[acc] == y_true[acc]).mean())
             if precision >= cfg.target_precision:
-                return float(np.clip(t, 0.55, 0.90))       # أصغر عتبة تحقق الهدف
+                return float(np.clip(t, 0.55, 0.90))
             if precision > best_fallback[0]:
                 best_fallback = (precision, float(t))
         logger.warning("لم يتحقق هدف الدقة %.2f؛ أفضل دقة ممكنة %.3f — زِد البيانات.",
@@ -922,7 +889,6 @@ class IntentClassifier:
 
     # ----- الحفظ والتحميل -----
     def _data_signature(self) -> str:
-        """بصمة بيانات التدريب + إعدادات الـ Augmentation: تتغير بتغيّر أي عينة."""
         texts, labels = self._dedupe(self._merged_data(None))
         blob = json.dumps([sorted(zip(texts, labels)), self.cfg.augment_copies,
                            self.cfg.random_seed], ensure_ascii=False)
@@ -955,9 +921,7 @@ class IntentClassifier:
         if payload.get("data_sig") != self._data_signature():
             raise ValueError("بيانات التدريب تغيّرت منذ آخر تدريب. سيُعاد التدريب.")
         if payload.get("embed_model") != self.cfg.embed_model or payload.get("embed_prefix") != self.prefix:
-            raise ValueError(
-                f"النموذج المحفوظ مدرَّب بتضمين مختلف ({payload.get('embed_model')}) "
-                f"عن الحالي ({self.cfg.embed_model}). أعد التدريب.")
+            raise ValueError("النموذج المحفوظ مدرَّب بتضمين مختلف. أعد التدريب.")
         self.clf = payload["clf"]
         self.params = payload.get("params", self.params)
         self.tuned_threshold = payload.get("threshold")
@@ -969,7 +933,7 @@ class IntentClassifier:
     # ----- الاستدلال -----
     @property
     def threshold(self) -> float:
-        if self.cfg.confidence_threshold is not None:      # تجاوز يدوي (--threshold)
+        if self.cfg.confidence_threshold is not None:
             return float(self.cfg.confidence_threshold)
         return float(self.tuned_threshold if self.tuned_threshold is not None
                      else self.cfg.default_threshold)
@@ -981,7 +945,8 @@ class IntentClassifier:
         proba = self.clf.predict_proba(vec)[0]
         order = np.argsort(proba)[::-1]
         classes = self.clf.classes_
-        p1, p2 = float(proba[order[0]]), float(proba[order[1]]) if len(order) > 1 else 0.0
+        p1 = float(proba[order[0]])
+        p2 = float(proba[order[1]]) if len(order) > 1 else 0.0
         raw = str(classes[order[0]])
         sim = float((self.ref_X @ vec[0]).max()) if self.ref_X is not None else 1.0
         margin = p1 - p2
@@ -990,7 +955,7 @@ class IntentClassifier:
             np.array([raw]), np.array([p1]), np.array([p2]), np.array([sim]),
             self.threshold, self.cfg.min_margin, self.sim_floor)[0])
         final = raw if accepted else UNKNOWN
-        # مرشّح معقول لكنه لم يجتز البوابات => اسأل المستخدم بدل التجاهل الصامت
+        # مرشّح معقول لم يجتز البوابات => اسأل المستخدم بدل التجاهل الصامت
         needs_conf = (not accepted) and raw != UNKNOWN and p1 >= self.cfg.confirm_floor
         alts = [(str(classes[i]), round(float(proba[i]), 4)) for i in order[:3]]
         return Prediction(final, p1, raw, margin, sim, needs_conf, alts)
@@ -1002,15 +967,15 @@ class IntentClassifier:
 @dataclass
 class STTResult:
     text: str
-    confidence: float           # exp(avg_logprob) في [0,1]
-    degenerate: bool = False    # حلقة تكرار/هلوسة (النص مرفوض)
+    confidence: float
+    degenerate: bool = False
 
 
-_REPEAT_CHAR = re.compile(r"(.)\1{4,}")    # نفس الحرف 5 مرات متتالية فأكثر (على النص الخام)
+_REPEAT_CHAR = re.compile(r"(.)\1{4,}")
 
 
 def _is_degenerate(text: str) -> bool:
-    """يكشف حلقات التكرار ("للللل..." أو نفس الكلمة 5+ مرات) قبل أن تصل للمصنّف."""
+    """يكشف حلقات التكرار قبل أن تصل للمصنّف."""
     if _REPEAT_CHAR.search(text):
         return True
     toks = text.split()
@@ -1018,7 +983,6 @@ def _is_degenerate(text: str) -> bool:
 
 
 class WhisperTranscriber:
-    # عبارات هلوسة معروفة يولّدها Whisper على الضجيج بالعربية
     _HALLUCINATIONS = {
         "اشتركوا في القناة", "اشترك في القناة", "شكرا للمشاهدة", "شكرا على المشاهدة",
         "ترجمة نانسي قنقر", "نانسي قنقر", "لا تنسوا الاشتراك في القناة",
@@ -1030,13 +994,12 @@ class WhisperTranscriber:
         self.normalizer = normalizer
         self.model = None
         self.device = "cpu"
-        self.beam = 1               # تُحدَّد عند التحميل حسب العتاد
+        self.beam = 1
         self.retry_beam = 0
-        self._params: set = set()   # معاملات transcribe المدعومة في إصدارك من faster-whisper
+        self._params: set = set()
         self._norm_prompt = normalizer(cfg.initial_prompt)
         self._norm_halluc = {normalizer(h) for h in self._HALLUCINATIONS}
 
-    # ----- اختيار الإعدادات حسب العتاد -----
     @staticmethod
     def _cuda_available() -> bool:
         try:
@@ -1045,7 +1008,6 @@ class WhisperTranscriber:
             return False
 
     def _plan(self) -> List[Tuple[str, str, str]]:
-        """قائمة محاولات التحميل بالترتيب: الأفضل أولاً ثم بدائل آمنة."""
         cfg = self.cfg
         device = cfg.whisper_device
         if device == "auto":
@@ -1057,9 +1019,9 @@ class WhisperTranscriber:
         if comp == "auto":
             comp = "float16" if device == "cuda" else "int8"
         plans = [(size, device, comp)]
-        if size == "large-v3-turbo":     # إصدارات faster-whisper القديمة لا تعرف الاسم المختصر
+        if size == "large-v3-turbo":
             plans.append(("deepdml/faster-whisper-large-v3-turbo-ct2", device, comp))
-        if device == "cuda":             # مكتبات CUDA ناقصة (cuBLAS/cuDNN) => لا نفشل، نعود للمعالج
+        if device == "cuda":
             plans.append(("small", "cpu", "int8"))
         return plans
 
@@ -1076,7 +1038,7 @@ class WhisperTranscriber:
         cuda_broken = False
         for size, device, comp in self._plan():
             if cuda_broken and device == "cuda":
-                continue            # مكتبات CUDA ناقصة: لا نحمّل موديلات إضافية على الـ GPU
+                continue
             try:
                 logger.info("Loading Faster-Whisper '%s' (%s/%s)", size, device, comp)
                 self.model = fw.WhisperModel(size, device=device, compute_type=comp,
@@ -1084,8 +1046,7 @@ class WhisperTranscriber:
                 self.device = device
                 self._params = set(inspect.signature(self.model.transcribe).parameters)
                 self._set_beams()
-                # فحص تشغيل حقيقي: أخطاء CUDA الناقصة تظهر هنا لا عند التحميل
-                self.transcribe(np.zeros(TARGET_SR, dtype=np.float32))
+                self.transcribe(np.zeros(TARGET_SR, dtype=np.float32))   # فحص تشغيل حقيقي
                 logger.info("Whisper ready: %s on %s | beam=%d retry_beam=%d",
                             size, device, self.beam, self.retry_beam)
                 return
@@ -1095,15 +1056,11 @@ class WhisperTranscriber:
                 if device == "cuda" and _is_cuda_lib_error(exc):
                     cuda_broken = True
                     logger.warning(
-                        "مكتبات CUDA ناقصة (%s). للتسريع على GPU نفّذ:\n"
-                        "    pip install nvidia-cublas-cu12 nvidia-cudnn-cu12\n"
-                        "الآن سيُستخدم المعالج (CPU) مؤقتاً.", exc)
+                        "مكتبات CUDA ناقصة (%s). للتسريع: pip install nvidia-cublas-cu12 "
+                        "nvidia-cudnn-cu12 — سيُستخدم المعالج مؤقتاً.", exc)
                 else:
                     logger.warning("فشل Whisper '%s' على %s: %s — تجربة بديل", size, device, exc)
         raise RuntimeError(f"تعذّر تحميل Whisper: {last_exc}")
-
-    def warmup(self) -> None:
-        self.transcribe(np.zeros(TARGET_SR, dtype=np.float32))
 
     def transcribe(self, audio: np.ndarray, beam_size: Optional[int] = None) -> STTResult:
         if self.model is None:
@@ -1111,19 +1068,12 @@ class WhisperTranscriber:
         cfg = self.cfg
         dur = len(audio) / TARGET_SR
         kwargs = dict(
-            language=cfg.whisper_language,
-            task="transcribe",
-            beam_size=beam_size or self.beam,
-            temperature=0.0,                    # حتمي وأسرع؛ المرور الثاني (beam أكبر) هو شبكة الأمان
+            language=cfg.whisper_language, task="transcribe",
+            beam_size=beam_size or self.beam, temperature=0.0,
             initial_prompt=cfg.initial_prompt or None,
-            condition_on_previous_text=False,   # يمنع تسرب الجمل السابقة
-            vad_filter=False,                   # VAD تم مسبقاً عبر Silero
-            without_timestamps=True,
-            no_speech_threshold=0.6,
-            log_prob_threshold=-1.0,
-            compression_ratio_threshold=2.4,
+            condition_on_previous_text=False, vad_filter=False, without_timestamps=True,
+            no_speech_threshold=0.6, log_prob_threshold=-1.0, compression_ratio_threshold=2.4,
         )
-        # حماية من حلقة التكرار: سقف رموز متناسب مع مدة الصوت (الأوامر قصيرة)
         if "max_new_tokens" in self._params:
             kwargs["max_new_tokens"] = int(min(224, dur * cfg.max_tokens_per_sec + 12))
         if "repetition_penalty" in self._params:
@@ -1137,31 +1087,24 @@ class WhisperTranscriber:
         parts, logprobs = [], []
         for seg in segments:
             if seg.no_speech_prob > 0.6 and seg.avg_logprob < -1.0:
-                continue    # على الأغلب ضجيج
+                continue
             parts.append(seg.text.strip())
             logprobs.append(seg.avg_logprob)
         text = " ".join(p for p in parts if p).strip()
 
         if _is_degenerate(text):
-            logger.debug("حلقة تكرار مرفوضة: %.40s...", text)
             return STTResult("", 0.0, degenerate=True)
         norm = self.normalizer(text)
         if not norm or norm in self._norm_halluc or (self._norm_prompt and norm == self._norm_prompt):
-            return STTResult("", 0.0)       # هلوسة أو تسرّب للـ initial_prompt
+            return STTResult("", 0.0)
         conf = float(math.exp(np.mean(logprobs))) if logprobs else 0.0
         return STTResult(text, max(0.0, min(1.0, conf)))
 
 
 # ==========================================================================
-# 9) تحويل معدل العيّنة (Streaming) بدون قطع بين الكتل
+# 9) تحويل معدل العيّنة (Streaming)
 # ==========================================================================
 class StreamResampler:
-    """
-    تحويل إلى 16kHz لتيار مستمر: فلتر Low-pass (حالة محفوظة بين الكتل) ثم استيفاء
-    خطي مع حفظ الموضع الكسري. أدق من np.interp لكل كتلة منفصلة (التي تُحدث aliasing
-    وقفزات عند حدود الكتل وتُضعف دقة Whisper).
-    """
-
     def __init__(self, in_sr: int, out_sr: int = TARGET_SR):
         self.in_sr, self.out_sr = in_sr, out_sr
         self.step = in_sr / out_sr
@@ -1206,20 +1149,16 @@ def _load_silero():
     except ImportError:
         logger.warning("حزمة silero-vad غير مثبتة، المحاولة عبر torch.hub")
         model, utils = torch.hub.load("snakers4/silero-vad", "silero_vad", trust_repo=True)
-        return model, utils[3]      # utils[3] = VADIterator
+        return model, utils[3]
 
 
 class VADSegmenter:
-    """يستقبل إطارات 512 عينة ويعيد جملة كاملة (np.float32) عند انتهاء الكلام."""
-
     def __init__(self, cfg: PipelineConfig):
         self.cfg = cfg
         self._torch = _lazy_import("torch")
         model, vad_iterator_cls = _load_silero()
         self._iterator = vad_iterator_cls(
-            model,
-            threshold=cfg.vad_threshold,
-            sampling_rate=TARGET_SR,
+            model, threshold=cfg.vad_threshold, sampling_rate=TARGET_SR,
             min_silence_duration_ms=cfg.vad_min_silence_ms,
             speech_pad_ms=cfg.vad_speech_pad_ms,
         )
@@ -1245,7 +1184,7 @@ class VADSegmenter:
             if event and "start" in event:
                 self._in_speech = True
                 started_now = True
-                self._buffer = list(self._preroll)   # يتضمن الإطار الحالي
+                self._buffer = list(self._preroll)
                 self._preroll.clear()
 
         if self._in_speech:
@@ -1273,10 +1212,8 @@ ResultCallback = Callable[[IntentResult], None]
 
 class BlindAssistantPipeline:
     """
-    الخيوط:
-      [Capture callback]  -> raw_q  -> [VAD thread] -> utt_q -> [Worker thread]
-                                                                (STT -> Fast-Path -> NLU)
-    الاستماع لا يتوقف أبداً أثناء المعالجة: الجمل الجديدة تُخزَّن في utt_q.
+    [Capture] -> raw_q -> [VAD thread] -> utt_q -> [Worker: STT -> Fast-Path -> NLU] -> callback
+    الاستماع لا يتوقف أثناء المعالجة.
     """
 
     def __init__(self, cfg: Optional[PipelineConfig] = None,
@@ -1309,11 +1246,8 @@ class BlindAssistantPipeline:
         self._fatal_error: Optional[str] = None
         self._feedback_lock = threading.Lock()
 
-    # ------------------------------------------------------------------
-    # تحميل النماذج
-    # ------------------------------------------------------------------
+    # ----- تحميل النماذج -----
     def load_nlu(self, force_retrain: bool = False) -> None:
-        """يحمّل الـ Encoder المجمّد + SVM فقط (بدون Whisper/VAD)."""
         if self._nlu_loaded and not force_retrain:
             return
         _lazy_import("torch").set_num_threads(self.cfg.torch_threads)
@@ -1343,19 +1277,14 @@ class BlindAssistantPipeline:
         self.load_nlu(force_retrain)
         self.load_stt()
         self.segmenter = VADSegmenter(self.cfg)
-
-        # تسخين المصنّف لتفادي بطء أول استدعاء (Whisper سُخّن أثناء التحميل)
         try:
             self.intent.predict(self.normalizer("تسخين"))
         except Exception:
             logger.exception("Warm-up failed (غير حرج)")
-
         self._models_loaded = True
         logger.info("All models ready.")
 
-    # ------------------------------------------------------------------
-    # تحليل النص (يُستخدم داخلياً ويصلح للاختبار بدون مايك)
-    # ------------------------------------------------------------------
+    # ----- تحليل النص (يصلح للاختبار بدون مايك) -----
     def analyze_text(self, text: str, stt_conf: float = 0.0) -> Optional[IntentResult]:
         t0 = time.perf_counter()
         norm = self.normalizer(text)
@@ -1374,15 +1303,12 @@ class BlindAssistantPipeline:
             return result
 
         pred = self.intent.predict(norm)
-        # الكيانات للنية المقبولة، وللمرشّح المقترح عند طلب التأكيد
         target = pred.intent if pred.intent != UNKNOWN else (
             pred.raw_intent if pred.needs_confirmation else UNKNOWN)
-        ents = self.entities.extract(norm) if target in (
-            "find_object", "check_distance", "check_color", "check_obstacles") else {}
+        ents = self.entities.extract(norm) if target in ENTITY_INTENTS else {}
         result = IntentResult(
             text=text, normalized=norm, intent=pred.intent, confidence=round(pred.confidence, 4),
             source="svm", raw_intent=pred.raw_intent, entities=ents,
-            # إصلاح: النسخة القديمة لم تعتبر emergency_stop القادمة من SVM حالة طوارئ
             is_emergency=(pred.intent == EMERGENCY),
             needs_confirmation=pred.needs_confirmation, alternatives=pred.alternatives,
             margin=round(pred.margin, 4), max_similarity=round(pred.max_similarity, 4),
@@ -1394,7 +1320,7 @@ class BlindAssistantPipeline:
 
     @staticmethod
     def _attach_command(r: IntentResult) -> None:
-        """يربط النتيجة بالأمر الثابت: هذا ما يُرسل لنظام الإجابة/TTS بدل النص الخام."""
+        """يربط النتيجة بالأمر الثابت: هذا هو المخرج النهائي (الجملة الموحّدة)."""
         spec = COMMANDS.get(r.intent) if r.intent != UNKNOWN else None
         if spec:
             r.command_id = r.intent
@@ -1403,9 +1329,7 @@ class BlindAssistantPipeline:
         if r.needs_confirmation and r.raw_intent in COMMANDS:
             r.suggested_canonical = build_canonical(r.raw_intent, r.entities)
 
-    # ------------------------------------------------------------------
-    # التقاط الصوت
-    # ------------------------------------------------------------------
+    # ----- التقاط الصوت -----
     def _audio_callback(self, indata, frames, time_info, status) -> None:
         if status:
             logger.debug("Audio status: %s", status)
@@ -1453,9 +1377,7 @@ class BlindAssistantPipeline:
                     return
                 self._stop.wait(1.0)
 
-    # ------------------------------------------------------------------
-    # خيط VAD
-    # ------------------------------------------------------------------
+    # ----- خيط VAD -----
     def _vad_loop(self) -> None:
         carry = np.zeros(0, dtype=np.float32)
         while not self._stop.is_set():
@@ -1501,28 +1423,21 @@ class BlindAssistantPipeline:
                 except queue.Empty:
                     pass
 
-    # ------------------------------------------------------------------
-    # خيط المعالجة (STT -> Fast-Path -> NLU) مع مرور Whisper ثانٍ عند الشك
-    # ------------------------------------------------------------------
+    # ----- خيط المعالجة -----
     @staticmethod
     def _score(r: IntentResult) -> Tuple[bool, bool, float]:
-        # الأفضلية: طوارئ، ثم نية مفهومة، ثم أعلى ثقة
         return (r.is_emergency, r.intent != UNKNOWN, r.confidence)
 
     def _should_retry(self, r: IntentResult, stt: STTResult) -> bool:
         if r.is_emergency or self.stt.retry_beam <= self.stt.beam:
-            return False        # الطوارئ لا تنتظر مروراً ثانياً أبداً؛ وعلى GPU المرور الأول كافٍ
+            return False
         return r.needs_confirmation or stt.confidence < self.cfg.whisper_retry_below
 
     def process_audio(self, audio: np.ndarray) -> Optional[IntentResult]:
-        """
-        STT -> Fast-Path/NLU مع مرور Whisper ثانٍ عند الشك.
-        مشتركة بين الوقت الحقيقي و --eval-audio كي يقيس التقييم نفس ما يعمل فعلاً.
-        """
+        """STT -> Fast-Path/NLU مع مرور Whisper ثانٍ عند الشك."""
         t0 = time.perf_counter()
         retried = False
         stt = self.stt.transcribe(audio, self.stt.beam)
-        # حلقة تكرار: جرّب beam أكبر بدل ضياع الأمر (إن كان المرور الثاني مفعّلاً)
         if not stt.text and stt.degenerate and self.stt.retry_beam > self.stt.beam:
             retried = True
             stt = self.stt.transcribe(audio, self.stt.retry_beam)
@@ -1544,24 +1459,6 @@ class BlindAssistantPipeline:
         result.nlu_ms = round(result.nlu_ms, 1)
         return result
 
-    def _save_audio(self, audio: np.ndarray, r: IntentResult) -> None:
-        """يحفظ صوت الجملة غير المؤكدة. صحّح اسمه (unlabeled__ -> النية__) ثم استعمل --eval-audio."""
-        try:
-            d = self.cfg.failed_audio_dir
-            d.mkdir(parents=True, exist_ok=True)
-            stem = f"unlabeled__{time.strftime('%Y%m%d_%H%M%S')}_{int(time.time() * 1000) % 1000:03d}"
-            write_wav_16k(d / f"{stem}.wav", audio)
-            (d / f"{stem}.json").write_text(json.dumps(
-                {"whisper_text": r.text, "intent": r.intent, "raw_intent": r.raw_intent,
-                 "confidence": r.confidence, "stt_confidence": r.stt_confidence},
-                ensure_ascii=False), encoding="utf-8")
-            old = sorted(d.glob("unlabeled__*.wav"))[:-max(1, self.cfg.failed_audio_keep)]
-            for f in old:                       # تنظيف الأقدم فقط (ملفاتك المصحّحة لا تُمَس)
-                f.unlink(missing_ok=True)
-                f.with_suffix(".json").unlink(missing_ok=True)
-        except OSError:
-            logger.debug("save_audio failed", exc_info=True)
-
     def _worker_loop(self) -> None:
         while not self._stop.is_set():
             try:
@@ -1573,7 +1470,6 @@ class BlindAssistantPipeline:
             if wait_s > self.cfg.max_utterance_age_s:
                 logger.warning("تجاهل جملة قديمة (%.1fs في الطابور).", wait_s)
                 continue
-            # بوابة الطاقة: مقاطع شبه صامتة تُنتج هلوسة في Whisper
             if float(np.sqrt(np.mean(np.square(audio)))) < self.cfg.min_rms:
                 continue
 
@@ -1587,10 +1483,7 @@ class BlindAssistantPipeline:
 
             result.queue_wait_ms = round(wait_s * 1000, 1)
             result.total_ms = round(result.queue_wait_ms + result.stt_ms + result.nlu_ms, 1)
-            self._emit(result)      # الطوارئ والنتائج أولاً؛ الحفظ بعدها كي لا يؤخّر شيئاً
-            if (self.cfg.save_failed_audio and not result.is_emergency
-                    and (result.intent == UNKNOWN or result.needs_confirmation)):
-                self._save_audio(audio, result)
+            self._emit(result)
 
     def _log_uncertain(self, r: IntentResult) -> None:
         """يسجّل الجمل غير المؤكدة محلياً لمراجعتها وإضافتها للتدريب (--add)."""
@@ -1607,8 +1500,7 @@ class BlindAssistantPipeline:
             logger.debug("feedback logging failed", exc_info=True)
 
     def _emit(self, result: IntentResult) -> None:
-        # الطوارئ أولاً وبدون أي تأخير
-        if result.is_emergency and self.on_emergency:
+        if result.is_emergency and self.on_emergency:        # الطوارئ أولاً بدون تأخير
             self._safe_call(self.on_emergency, result)
         if self.on_result:
             self._safe_call(self.on_result, result)
@@ -1632,9 +1524,7 @@ class BlindAssistantPipeline:
         except Exception:
             logger.exception("Callback raised an exception")
 
-    # ------------------------------------------------------------------
-    # واجهة التحكم
-    # ------------------------------------------------------------------
+    # ----- واجهة التحكم -----
     def start(self) -> None:
         if self._threads:
             return
@@ -1657,7 +1547,7 @@ class BlindAssistantPipeline:
         logger.info("Pipeline stopped.")
 
     def pause(self) -> None:
-        """أوقف الاستماع مؤقتاً (مثلاً أثناء نطق النظام بالـ TTS كي لا يسمع نفسه)."""
+        """أوقف الاستماع مؤقتاً (مثلاً أثناء نطق النظام بالـ TTS)."""
         self._paused.set()
         self._vad_reset.set()
 
@@ -1666,7 +1556,6 @@ class BlindAssistantPipeline:
         self._paused.clear()
 
     def results(self) -> Iterator[IntentResult]:
-        """مولّد يعيد النتائج أولاً بأول. ينتهي عند stop() أو خطأ مايك قاتل."""
         while not self._stop.is_set():
             try:
                 yield self._results_q.get(timeout=0.2)
@@ -1684,191 +1573,25 @@ class BlindAssistantPipeline:
 
 
 # ==========================================================================
-# 12) تشغيل تجريبي (CLI)
+# 12) CLI: يطبع الجملة الموحّدة فقط
 # ==========================================================================
-# --------------------------------------------------------------------------
-# WAV + WER (بدون مكتبات إضافية)
-# --------------------------------------------------------------------------
-def write_wav_16k(path: Path, audio: np.ndarray) -> None:
-    pcm = (np.clip(audio, -1.0, 1.0) * 32767.0).astype(np.int16)
-    with wave.open(str(path), "wb") as w:
-        w.setnchannels(1)
-        w.setsampwidth(2)
-        w.setframerate(TARGET_SR)
-        w.writeframes(pcm.tobytes())
+_last_canonical: Optional[str] = None     # آخر جملة موحّدة (لأمر repeat_last)
 
 
-def read_wav_16k(path: Path) -> np.ndarray:
-    """يقرأ WAV (PCM 16-bit) ويحوّله إلى 16kHz Mono float32."""
-    with wave.open(str(path), "rb") as w:
-        ch, sw, sr, n = w.getnchannels(), w.getsampwidth(), w.getframerate(), w.getnframes()
-        raw = w.readframes(n)
-    if sw != 2:
-        raise ValueError(f"{path.name}: يدعم PCM 16-bit فقط")
-    x = np.frombuffer(raw, dtype=np.int16).astype(np.float32) / 32768.0
-    if ch > 1:
-        x = x.reshape(-1, ch)[:, 0]
-    if sr != TARGET_SR:
-        x = StreamResampler(sr, TARGET_SR).process(x)
-    return x
-
-
-def word_error_rate(ref: str, hyp: str) -> float:
-    """WER على مستوى الكلمات (مسافة Levenshtein) بين نصين مطبَّعين."""
-    r, h = ref.split(), hyp.split()
-    if not r:
-        return 0.0 if not h else 1.0
-    d = list(range(len(h) + 1))
-    for i, rw in enumerate(r, 1):
-        prev, d[0] = d[0], i
-        for j, hw in enumerate(h, 1):
-            cur = min(d[j] + 1, d[j - 1] + 1, prev + (rw != hw))
-            prev, d[j] = d[j], cur
-    return d[len(h)] / len(r)
-
-
-# --------------------------------------------------------------------------
-# اختبار ذاتي على النص (بدون مايك)
-# --------------------------------------------------------------------------
-# جمل الاختبار الأصلية: لا تُضاف للتدريب (held-out). يتحقق --selftest من عدم تسرّبها.
-SELFTEST_PROMPTS: List[Tuple[str, str]] = [
-    ("شو عم بيصير حولي بهالمكان؟", "describe_scene"),
-    ("البلوزة اللي ماسكها شو لونها؟", "check_color"),
-    ("اقرأ لي التاريخ اللي على العلبة", "read_text"),
-    ("قديش بيفصلني عن الحيط اللي بوجهي؟", "check_distance"),
-    ("انتبه في سيارة جاي!", EMERGENCY),
-    ("لون القميص اللي اشتريته امبارح كان كحلي", UNKNOWN),
-]
-# مخرجات Whisper الفعلية لنفس الجمل من لوج التشغيل (أُضيفت لبيانات التدريب => اختبار انحدار فقط)
-SELFTEST_REAL_STT: List[Tuple[str, str]] = [
-    ("وبصير حولي في هذا المكان", "describe_scene"),
-    ("لبلوس المسيكة شولون", "check_color"),
-    ("اقرأ للتاريخ", "read_text"),
-    ("كيف يفصلني عن الحياطة اللي بوجهة؟", "check_distance"),
-    ("انتبه في سيار جائع", EMERGENCY),
-    ("لون الجميس اللي اشتريتهم بارح كهلي", UNKNOWN),
-]
-
-
-def run_selftest(pipe: "BlindAssistantPipeline") -> Tuple[int, int]:
-    """يعيد (عدد النجاحات، الإجمالي). الجمل غير المؤكدة لا تُحسب نجاحاً إلا إن كان المتوقع unknown."""
-    train = {pipe.normalizer(t) for v in INTENT_TRAINING_DATA.values() for t in v}
-    for v in load_extra_samples(pipe.cfg.extra_data_path).values():
-        train |= {pipe.normalizer(t) for t in v}
-    passed = total = 0
-    for title, cases in (("جمل الاختبار الأصلية (held-out)", SELFTEST_PROMPTS),
-                         ("مخرجات Whisper الفعلية من اللوج (انحدار)", SELFTEST_REAL_STT)):
-        print(f"\n== {title} ==")
-        for text, expected in cases:
-            r = pipe.analyze_text(text)
-            leak = pipe.normalizer(text) in train
-            if expected == EMERGENCY:
-                ok = r.is_emergency
-            else:
-                ok = r.intent == expected
-            soft = (not ok and r.needs_confirmation and r.raw_intent == expected)
-            mark = "✅" if ok else ("🤔" if soft else "❌")
-            got = EMERGENCY if r.is_emergency else r.intent
-            print(f"{mark} {text!r:48} متوقع={expected:15} حصل={got:15} "
-                  f"p={r.confidence:.2f} [{r.source}]"
-                  + (" | تأكيد: " + str(r.suggested_canonical) if soft else "")
-                  + ("  ⚠ الجملة موجودة في التدريب!" if leak and cases is SELFTEST_PROMPTS else ""))
-            passed += ok
-            total += 1
-    print(f"\nالنتيجة: {passed}/{total}  (🤔 = لم تُنفَّذ لكن سيُسأل المستخدم عنها)")
-    return passed, total
-
-
-# --------------------------------------------------------------------------
-# تقييم على صوت حقيقي: يفصل خطأ STT عن خطأ NLU
-# --------------------------------------------------------------------------
-def evaluate_audio_dir(pipe: "BlindAssistantPipeline", folder: Path) -> None:
-    """
-    ملفات المجلد: <النية>__أي_اسم.wav  (مثال describe_scene__01.wav)
-    اختيارياً بجانب كل ملف <نفس_الاسم>.txt فيه النص الصحيح لحساب WER.
-    """
-    folder = Path(folder)
-    files = sorted(folder.glob("*.wav"))
-    if not files:
-        print(f"لا توجد ملفات wav في {folder}")
-        return
-    per_intent: Dict[str, List[bool]] = {}
-    wers: List[float] = []
-    lats: List[float] = []
-    fails: List[str] = []
-    for f in files:
-        expected = f.stem.split("__")[0]
-        if expected not in INTENT_TRAINING_DATA:
-            print(f"تخطي {f.name}: اسم الملف يجب أن يبدأ بالنية ثم __ (مثال describe_scene__01.wav)")
-            continue
-        r = pipe.process_audio(read_wav_16k(f))
-        if r is None:
-            got, text, ok = "(بدون نص)", "", expected == UNKNOWN
-        else:
-            got = EMERGENCY if r.is_emergency else r.intent
-            text, ok = r.text, got == expected
-            lats.append(r.stt_ms + r.nlu_ms)
-        txt = f.with_suffix(".txt")
-        if txt.exists():
-            wers.append(word_error_rate(pipe.normalizer(txt.read_text(encoding="utf-8")),
-                                        pipe.normalizer(text)))
-        per_intent.setdefault(expected, []).append(ok)
-        if not ok:
-            fails.append(f"  {f.name}: متوقع={expected} حصل={got} | Whisper: {text!r}")
-
-    allv = [v for vs in per_intent.values() for v in vs]
-    print("\n" + "=" * 66)
-    print(f" دقة النية على الصوت الحقيقي: {sum(allv)}/{len(allv)} = {np.mean(allv):.1%}")
-    for k, vs in sorted(per_intent.items()):
-        print(f"   {k:16} {sum(vs)}/{len(vs)}")
-    if wers:
-        print(f" WER (كلمات، بعد التطبيع): متوسط {np.mean(wers):.1%} على {len(wers)} ملف")
-    if lats:
-        print(f" الكمون STT+NLU: متوسط {np.mean(lats):.0f}ms | p95 {np.percentile(lats, 95):.0f}ms")
-    print(f" Whisper: device={pipe.stt.device} beam={pipe.stt.beam} retry={pipe.stt.retry_beam}")
-    print("=" * 66)
-    if fails:
-        print("الفاشلة:")
-        print("\n".join(fails))
-
-
-def record_samples(cfg: PipelineConfig, intent: str, phrase: str, n: int,
-                   out_dir: Optional[Path] = None, seconds: float = 3.0) -> None:
-    """يسجّل n مقطع لجملة ما ويحفظها بصيغة جاهزة لـ --eval-audio (wav + txt بالنص الصحيح)."""
-    if intent not in INTENT_TRAINING_DATA:
-        raise ValueError(f"نية غير معروفة: {intent}. المتاح: {list(INTENT_TRAINING_DATA)}")
-    sd = _lazy_import("sounddevice")
-    out = Path(out_dir or cfg.audio_eval_dir)
-    out.mkdir(parents=True, exist_ok=True)
-    slug = hashlib.md5(phrase.encode("utf-8")).hexdigest()[:6]
-    for _ in range(n):
-        k = len(list(out.glob(f"{intent}__{slug}_*.wav"))) + 1
-        input(f"[{k}] اضغط Enter ثم قل خلال {seconds:.0f} ثوانٍ: «{phrase}» ")
-        rec = sd.rec(int(seconds * TARGET_SR), samplerate=TARGET_SR, channels=1,
-                     dtype="float32", device=cfg.input_device)
-        sd.wait()
-        base = out / f"{intent}__{slug}_{k:02d}"
-        write_wav_16k(base.with_suffix(".wav"), rec[:, 0])
-        base.with_suffix(".txt").write_text(phrase, encoding="utf-8")
-        print(f"   حُفظ: {base.name}.wav")
-
-
-# --------------------------------------------------------------------------
-# الطباعة و CLI
-# --------------------------------------------------------------------------
-def _print_result(r: IntentResult) -> None:
-    tag = "🛑 EMERGENCY" if r.is_emergency else (
-        "🤔 confirm?" if r.needs_confirmation else ("❓ unknown" if r.intent == UNKNOWN else "✅"))
-    ents = f" {r.entities}" if r.entities else ""
-    raw = f" | raw={r.raw_intent}" if r.intent == UNKNOWN and r.raw_intent and not r.needs_confirmation else ""
-    print(f"\n{tag} | \"{r.text}\" -> {r.intent} ({r.confidence:.2f}) [{r.source}]{ents}\n"
-          f"   audio={r.audio_s}s wait={r.queue_wait_ms}ms stt={r.stt_ms}ms"
-          f"(conf={r.stt_confidence:.2f}{',2-pass' if r.retried else ''}) nlu={r.nlu_ms}ms "
-          f"total={r.total_ms}ms margin={r.margin:.2f} sim={r.max_similarity:.2f}{raw}")
-    if r.canonical:
-        print(f"   ⇒ command={r.command_id} | \"{r.canonical}\"")
+def print_canonical(r: IntentResult) -> None:
+    """الطباعة النهائية: الجملة الموحّدة + نوع الأمر (+ ما سمعه Whisper للمراجعة)."""
+    global _last_canonical
+    if r.is_emergency:
+        print(f"\n🛑 {r.canonical}      [{EMERGENCY}]   (سمعت: {r.text})")
+    elif r.command_id == "repeat_last":
+        print(f"\n🔁 {_last_canonical or 'لا يوجد أمر سابق'}      [repeat_last]   (سمعت: {r.text})")
+    elif r.canonical:
+        _last_canonical = r.canonical
+        print(f"\n📤 {r.canonical}      [{r.command_id}]   (سمعت: {r.text})")
     elif r.needs_confirmation and r.suggested_canonical:
-        print(f"   ⇒ هل تقصد: \"{r.suggested_canonical}\"؟")
+        print(f"\n🤔 هل تقصد: «{r.suggested_canonical}»؟   (سمعت: {r.text})")
+    else:
+        print(f"\n❓ غير مفهوم / ليس أمراً   (سمعت: {r.text})")
 
 
 def _print_metrics(m: Dict[str, object]) -> None:
@@ -1880,7 +1603,7 @@ def _print_metrics(m: Dict[str, object]) -> None:
     print(f" raw accuracy={m['accuracy_raw']:.3f}  raw macro-F1={m['macro_f1_raw']:.3f}")
     print(f" threshold={m['threshold']:.2f}  margin={m['margin']:.2f}  sim_floor={m['sim_floor']:.3f}")
     print(f" precision(accepted)={m['precision_accepted']:.3f}  coverage={m['coverage']:.3f}")
-    print(f" false-accept(unknown->command)={m['false_accept_unknown']:.3f}   <- أهم رقم للنتائج الغلط")
+    print(f" false-accept(unknown->command)={m['false_accept_unknown']:.3f}   <- أهم رقم")
     print("=" * 70)
     print(m["report"])
     labels = m["confusion_labels"]
@@ -1889,52 +1612,33 @@ def _print_metrics(m: Dict[str, object]) -> None:
     for l, row in zip(labels, m["confusion"]):
         print(f"{l[:8]:>8} " + " ".join(f"{v:>8}" for v in row))
     if m.get("errors"):
-        print("\nأخطاء الـ CV (النص، الحقيقي، المتوقع، الثقة) — راجعها وأضف عينات مشابهة:")
+        print("\nأخطاء الـ CV (النص، الحقيقي، المتوقع، الثقة) — أضف عينات مشابهة:")
         for t, y, p, c in m["errors"]:
             print(f"  '{t}'  true={y}  pred={p}  p={c}")
 
 
-def _on_emergency_demo(r: IntentResult) -> None:
-    # استبدلها بإيقاف الحركة/تنبيه صوتي فوري عند فريقك
-    print(f"\n!!! EMERGENCY TRIGGERED by '{r.matched_keyword or r.intent}' !!!")
-
-
 def main() -> None:
-    ap = argparse.ArgumentParser(description="Blind assistant STT & intent pipeline")
+    ap = argparse.ArgumentParser(description="Blind assistant: speech -> canonical command")
     ap.add_argument("--list-devices", action="store_true")
     ap.add_argument("--device", type=int, default=None, help="رقم جهاز الإدخال (المايك)")
-    ap.add_argument("--model-size", default=None,
-                    help="auto/tiny/base/small/medium/large-v3/large-v3-turbo")
+    ap.add_argument("--model-size", default=None, help="auto/tiny/base/small/medium/large-v3/large-v3-turbo")
     ap.add_argument("--whisper-device", default=None, choices=["auto", "cuda", "cpu"])
-    ap.add_argument("--hotwords", default=None, help="كلمات تحفيز لـ Whisper (قِس تأثيرها أولاً)")
-    ap.add_argument("--embed-model", default=None, help="اسم نموذج التضمين المجمّد")
+    ap.add_argument("--embed-model", default=None)
     ap.add_argument("--threshold", type=float, default=None, help="تجاوز يدوي للعتبة المعايرة")
-    ap.add_argument("--train", action="store_true", help="درّب SVM مع تقرير CV واحفظه ثم اخرج")
+    ap.add_argument("--train", action="store_true", help="درّب SVM مع تقرير CV واحفظه")
     ap.add_argument("--eval", action="store_true", help="تقرير CV فقط بدون حفظ")
     ap.add_argument("--add", type=str, default=None, help="أضف جملة للتدريب (مع --label)")
-    ap.add_argument("--label", type=str, default=None, help="النية الصحيحة للجملة في --add")
-    ap.add_argument("--text", type=str, default=None, help="اختبار NLU على نص بدون مايك")
-    ap.add_argument("--selftest", action="store_true", help="جمل الاختبار + مخرجات Whisper من اللوج")
-    ap.add_argument("--eval-audio", type=str, default=None, metavar="DIR",
-                    help="قيّم STT+NLU على ملفات wav (اسم الملف: النية__اسم.wav)")
-    ap.add_argument("--record", type=str, default=None, metavar="INTENT",
-                    help="سجّل عينات صوتية لنية (مع --phrase و --n)")
-    ap.add_argument("--phrase", type=str, default=None, help="الجملة التي ستنطقها في --record")
-    ap.add_argument("--n", type=int, default=3, help="عدد التسجيلات في --record")
-    ap.add_argument("--offline", action="store_true",
-                    help="يمنع أي اتصال بـ HuggingFace (استعمله بعد تنزيل النماذج مرة واحدة)")
+    ap.add_argument("--label", type=str, default=None)
+    ap.add_argument("--text", type=str, default=None, help="اختبار على نص بدون مايك")
+    ap.add_argument("--offline", action="store_true", help="يمنع اتصال HuggingFace بعد أول تحميل")
     ap.add_argument("--debug", action="store_true")
     args = ap.parse_args()
 
     logging.basicConfig(
-        level=logging.DEBUG if args.debug else logging.INFO,
+        level=logging.DEBUG if args.debug else logging.WARNING,
         format="%(asctime)s %(levelname)-7s %(name)s: %(message)s",
     )
-    if not args.debug:      # يخفي ضجيج المكتبات (Processing audio / طلبات HuggingFace)
-        for noisy in ("faster_whisper", "httpx", "httpx2", "httpcore",
-                      "huggingface_hub", "sentence_transformers"):
-            logging.getLogger(noisy).setLevel(logging.WARNING)
-    if args.offline:        # بعد أول تحميل: لا اتصال بالإنترنت إطلاقاً (أسرع إقلاعاً)
+    if args.offline:
         os.environ["HF_HUB_OFFLINE"] = "1"
 
     if args.list_devices:
@@ -1946,8 +1650,6 @@ def main() -> None:
         cfg.whisper_size = args.model_size
     if args.whisper_device:
         cfg.whisper_device = args.whisper_device
-    if args.hotwords is not None:
-        cfg.hotwords = args.hotwords
     if args.embed_model:
         cfg.embed_model = args.embed_model
     if args.threshold is not None:
@@ -1960,39 +1662,31 @@ def main() -> None:
         print(f"تمت الإضافة: '{args.add}' -> {args.label}. شغّل --train لإعادة التدريب.")
         return
 
-    if args.record:
-        if not args.phrase:
-            ap.error("--record يتطلب --phrase")
-        record_samples(cfg, args.record, args.phrase, args.n)
-        return
-
     if args.train or args.eval:
+        logging.getLogger().setLevel(logging.INFO)
         clf = IntentClassifier(cfg, ArabicTextNormalizer())
         _print_metrics(clf.train())
         if args.train:
             clf.save()
         return
 
-    if args.text or args.selftest or args.eval_audio:
-        # بدون مايك/VAD: NLU فقط، ومعه Whisper فقط عند تقييم الصوت
+    if args.text:
         pipe = BlindAssistantPipeline(cfg)
         pipe.load_nlu()
-        if args.text:
-            res = pipe.analyze_text(args.text)
-            print(res.to_dict() if res else "نص فارغ")
-        if args.selftest:
-            run_selftest(pipe)
-        if args.eval_audio:
-            pipe.load_stt()
-            evaluate_audio_dir(pipe, Path(args.eval_audio))
+        r = pipe.analyze_text(args.text)
+        if r is None:
+            print("نص فارغ")
+        else:
+            print_canonical(r)
+            print(f"   intent={r.intent} conf={r.confidence:.2f} margin={r.margin:.2f} "
+                  f"sim={r.max_similarity:.2f} entities={r.entities}")
         return
 
-    pipe = BlindAssistantPipeline(cfg, on_result=_print_result,
-                                  on_emergency=_on_emergency_demo)
+    pipe = BlindAssistantPipeline(cfg, on_result=print_canonical)
     try:
         pipe.start()
         print("\n🎙️  جاهز. تحدّث (Ctrl+C للخروج)...\n")
-        for _ in pipe.results():     # النتائج تُطبع عبر الـ callbacks
+        for _ in pipe.results():
             pass
     except KeyboardInterrupt:
         print("\nإيقاف...")
