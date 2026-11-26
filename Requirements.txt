@@ -1,0 +1,11 @@
+numpy
+scipy
+sounddevice
+faster-whisper
+silero-vad
+ctranslate2
+torch
+sentence-transformers
+transformers
+scikit-learn
+joblib
