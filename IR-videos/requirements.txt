@@ -1,0 +1,12 @@
+torch
+sentence-transformers
+transformers
+huggingface-hub
+tokenizers
+nltk
+scikit-learn
+numpy
+scipy
+opencv-python
+tqdm
+streamlit>=1.45,<2
