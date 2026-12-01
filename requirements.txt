@@ -1,0 +1,25 @@
+# Python 3.12 recommended (3.14 warns: torch.jit.load, and PaddlePaddle may not support it)
+# PyTorch: on an NVIDIA GPU install the CUDA build first from https://pytorch.org (e.g. --index-url .../whl/cu124)
+torch
+torchvision
+ultralytics==8.4.208
+transformers>=4.45
+easyocr
+opencv-python
+numpy
+pillow
+fastapi
+uvicorn
+python-multipart
+# speech + NLU (stt_model.py)
+faster-whisper
+silero-vad
+sounddevice
+sentence-transformers
+scikit-learn
+joblib
+scipy
+# speaking the replies (optional)
+pyttsx3
+# optional: PaddleOCR engine for read_text  ->  pip install paddlepaddle paddleocr
+# optional: LLM for small talk in hybrid_responder -> install Ollama (ollama.com) then: ollama pull qwen3:1.7b
