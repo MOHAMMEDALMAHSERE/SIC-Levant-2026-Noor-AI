@@ -32,6 +32,7 @@ import numpy as np
 
 import hybrid_responder as hr
 from noor_vision import VISION_INTENTS, VisionConfig, VisionProcessor
+from frame_tracker import FrameTracker
 
 logger = logging.getLogger("noor_app")
 
@@ -128,10 +129,11 @@ class Speaker:
 # ----------------------------------------------------------------------------------------------
 class NoorAssistant:
     def __init__(self, vision: VisionProcessor, responder: hr.HybridResponder, source, speaker: Speaker,
-                 stt_pipe=None, history: int = 5):
+                 stt_pipe=None, history: int = 8):
         self.vision, self.responder, self.source, self.speaker, self.stt = vision, responder, source, speaker, stt_pipe
         self._vision_lock = threading.Lock()             # one model, two callers (commands + monitor)
         self._history: Deque[dict] = deque(maxlen=history)
+        self.tracker = FrameTracker(history_len=history)  # multi-frame tracks + alert cooldown
         self._stop = threading.Event()
         self._cmds: "queue.Queue[dict]" = queue.Queue(maxsize=4)
         threading.Thread(target=self._dispatch_loop, daemon=True, name="commands").start()
@@ -167,6 +169,10 @@ class NoorAssistant:
         return hr.needs_vision(stt) or (stt.get("needs_confirmation") and stt.get("raw_intent") in VISION_INTENTS)
 
     def see(self, stt: Optional[dict] = None) -> Optional[dict]:
+        """Grab latest camera frame, run vision, then stabilize across frames.
+
+        Pipeline: raw detect -> FrameTracker (tracks + drop flashes) -> smooth_vision (median).
+        """
         frame = self.source.frame()
         if frame is None:
             return None
@@ -175,8 +181,11 @@ class NoorAssistant:
         if v.get("status") == "error":
             logger.warning("vision error: %s", v.get("error"))
             return None
-        smoothed = hr.smooth_vision(list(self._history), v)    # median distance over the last frames
-        self._history.append(v)
+        # 1) multi-object tracks: IoU match, require >=2 hits, drop one-frame flashes
+        tracked = self.tracker.update(v)
+        # 2) median distance / direction over recent scene history
+        smoothed = hr.smooth_vision(list(self._history), tracked)
+        self._history.append(tracked)
         return smoothed
 
     # ----- one command (dict = IntentResult.to_dict()) -----
@@ -201,13 +210,29 @@ class NoorAssistant:
 
     # ----- hazard monitor (no voice command) -----
     def monitor_loop(self, period_s: float):
+        """Continuous light perception: every period_s seconds, perceive scene and alert on hazards.
+
+        Uses FrameTracker so the same obstacle is not announced every tick unless it got closer.
+        """
         while not self._stop.wait(period_s):
             try:
                 v = self.see(None)
                 if v is not None:
                     alert = self.responder.monitor(v)
                     if alert is not None:
-                        self._speak(alert)
+                        # extra cooldown via tracker (label/direction parsed from rule text is weak;
+                        # prefer object fields when responder attaches them — fallback: speak once)
+                        obj = None
+                        for o in (v.get("objects") or []):
+                            if o.get("in_path") and o.get("distance_m") is not None:
+                                obj = o
+                                break
+                        if obj is None or self.tracker.should_alert(
+                            obj.get("label", "obstacle"),
+                            obj.get("direction", "center"),
+                            obj.get("distance_m"),
+                        ):
+                            self._speak(alert)
                 self.responder.maybe_unload()
             except Exception:
                 logger.exception("monitor error (continuing)")
