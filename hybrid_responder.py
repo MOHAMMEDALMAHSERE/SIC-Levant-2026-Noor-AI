@@ -165,26 +165,58 @@ def needs_vision(stt: dict) -> bool:
 
 def smooth_vision(history: List[dict], latest: dict) -> dict:
     """
-    تنعيم المسافات: وسيط آخر N لقطات لنفس (الصنف، الاتجاه) كي لا تقفز المسافة 1.5 <-> 2 م بين سؤال وآخر.
-    history: قائمة لقطات سابقة (من الأقدم)؛ لا تُعدَّل. التنبيهات الخطرة تبقى على القيمة الأحدث.
+    تنعيم المسافات والاتجاه عبر آخر N إطارات لنفس (الصنف + اتجاه تقريبي).
+    - وسيط المسافة (median) كي لا تقفز 1.5 ↔ 2 م بين سؤال وآخر.
+    - اتجاه الأغلبية عبر الإطارات.
+    - يتجاهل اللقطات العابرة إن وُجدت إشارة stable=False من FrameTracker.
+    history: قائمة لقطات سابقة (من الأقدم)؛ لا تُعدَّل.
     """
     out = dict(latest)
     objs = []
     for o in latest.get("objects") or []:
+        # transient flash from tracker: keep only if already marked stable or no flag
+        if o.get("stable") is False:
+            continue
         o2 = dict(o)
+        label, direction = o.get("label"), o.get("direction")
+        # --- distance median ---
         if o.get("distance_m") is not None:
-            vals = [o["distance_m"]]
+            vals = [float(o["distance_m"])]
             for h in history:
                 for p in h.get("objects") or []:
-                    if (p.get("label") == o.get("label") and p.get("direction") == o.get("direction")
-                            and p.get("distance_m") is not None):
-                        vals.append(p["distance_m"])
+                    if p.get("label") != label or p.get("distance_m") is None:
+                        continue
+                    if p.get("direction") in (None, direction, "center") or direction in (None, "center"):
+                        vals.append(float(p["distance_m"]))
                         break
-            if len(vals) >= 3:
+                    if p.get("direction") == direction:
+                        vals.append(float(p["distance_m"]))
+                        break
+            if len(vals) >= 2:
                 vals.sort()
                 o2["distance_m"] = round(vals[len(vals) // 2], 2)
+        # --- direction majority vote ---
+        dirs = [direction] if direction else []
+        for h in history:
+            for p in h.get("objects") or []:
+                if p.get("label") == label and p.get("direction"):
+                    dirs.append(p["direction"])
+                    break
+        if dirs:
+            o2["direction"] = max(set(dirs), key=dirs.count)
         objs.append(o2)
     out["objects"] = objs
+    # stabilize clear_ahead_m
+    ca = latest.get("clear_ahead_m")
+    if ca is not None:
+        cas = [float(ca)]
+        for h in history:
+            v = h.get("clear_ahead_m")
+            if v is not None:
+                cas.append(float(v))
+        if len(cas) >= 2:
+            cas.sort()
+            out["clear_ahead_m"] = round(cas[len(cas) // 2], 2)
     return out
 
 
