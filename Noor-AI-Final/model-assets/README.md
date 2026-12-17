@@ -5,9 +5,9 @@
 **Nour Al Houda Tabaja, AI Systems Engineer and Integration Lead**, tested the team's models, debugged integration issues and prepared the corrected versions for Noor AI. Each team member retains credit for their original model.
 
 **Restricted Google Drive folder for the corrected versions**  
-[INSERT_GOOGLE_DRIVE_LINK_HERE]
+[Fixed models by Nour Al Houda Tabaja](https://drive.google.com/drive/folders/1WE9JWmDs9vpSw0NeOi1RgqZn-FwXueAb?usp=sharing)
 
-The link is pending. Access is intended for authorized team members, instructors and evaluators, subject to the applicable licenses. The public branch omits the model weights, MediaPipe task, speech classifier, audio samples and videos. References to bundled assets in the setup instructions describe the full local delivery.
+Access is restricted to authorized team members, instructors and evaluators. If prompted, request access using your team or school account. The original model licenses apply. The public branch omits the model weights, MediaPipe task, speech classifier, audio samples and videos. References to bundled assets in the setup instructions describe the full local delivery.
 
 Large model files that are **not** inside `Noor-AI-SIC-Final-Integrated.zip` (size and licence).
 `SETUP_NOOR` copied them here from the original project folder and wrote `SHA256SUMS.txt`.
