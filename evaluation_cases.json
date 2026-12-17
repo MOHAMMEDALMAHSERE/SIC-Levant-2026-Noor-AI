@@ -1,0 +1,334 @@
+[
+  {
+    "id": "D01",
+    "category": "direct",
+    "text": "أحب الشوكولاتة",
+    "expected_sign_ids": [
+      "like",
+      "chocolate"
+    ]
+  },
+  {
+    "id": "D02",
+    "category": "direct",
+    "text": "أغلق النافذة",
+    "expected_sign_ids": [
+      "close",
+      "window"
+    ]
+  },
+  {
+    "id": "D03",
+    "category": "direct",
+    "text": "أمي سعيدة اليوم",
+    "expected_sign_ids": [
+      "mom",
+      "happy"
+    ]
+  },
+  {
+    "id": "D04",
+    "category": "direct",
+    "text": "اعطيني هدية",
+    "expected_sign_ids": [
+      "give",
+      "gift"
+    ]
+  },
+  {
+    "id": "D05",
+    "category": "direct",
+    "text": "اسمع صوت الطائر",
+    "expected_sign_ids": [
+      "hear-sound",
+      "bird"
+    ]
+  },
+  {
+    "id": "D06",
+    "category": "direct",
+    "text": "الطفل يبكي",
+    "expected_sign_ids": [
+      "child",
+      "cry"
+    ]
+  },
+  {
+    "id": "D07",
+    "category": "direct",
+    "text": "أريد كوب ماء",
+    "expected_sign_ids": [
+      "glass",
+      "water"
+    ]
+  },
+  {
+    "id": "D08",
+    "category": "direct",
+    "text": "وين السيارة؟",
+    "expected_sign_ids": [
+      "where",
+      "car"
+    ]
+  },
+  {
+    "id": "D09",
+    "category": "direct",
+    "text": "أنا جوعانة وبدي بوظة",
+    "expected_sign_ids": [
+      "hungry",
+      "ice-cream"
+    ]
+  },
+  {
+    "id": "D10",
+    "category": "direct",
+    "text": "شكراً، مع السلامة",
+    "expected_sign_ids": [
+      "thankyou",
+      "bye"
+    ]
+  },
+  {
+    "id": "S01",
+    "category": "semantic",
+    "text": "أود القيام برحلة عبر الأجواء",
+    "expected_sign_ids": [
+      "airplane"
+    ]
+  },
+  {
+    "id": "S02",
+    "category": "semantic",
+    "text": "يغمرني الابتهاج اليوم",
+    "expected_sign_ids": [
+      "happy"
+    ]
+  },
+  {
+    "id": "S03",
+    "category": "semantic",
+    "text": "أشعر بالحنق من هذا التصرف",
+    "expected_sign_ids": [
+      "mad"
+    ]
+  },
+  {
+    "id": "S04",
+    "category": "semantic",
+    "text": "الطقس شديد السخونة اليوم",
+    "expected_sign_ids": [
+      "hot2"
+    ]
+  },
+  {
+    "id": "S05",
+    "category": "semantic",
+    "text": "أوشك أن أغفو من التعب",
+    "expected_sign_ids": [
+      "sleepy"
+    ]
+  },
+  {
+    "id": "S06",
+    "category": "semantic",
+    "text": "أرغب في المكوث هنا قليلًا",
+    "expected_sign_ids": [
+      "stay"
+    ]
+  },
+  {
+    "id": "S07",
+    "category": "semantic",
+    "text": "اندلعت ألسنة اللهب في المبنى",
+    "expected_sign_ids": [
+      "fire"
+    ]
+  },
+  {
+    "id": "S08",
+    "category": "semantic",
+    "text": "تراكمت الثلوج على قمم الجبال",
+    "expected_sign_ids": [
+      "snow"
+    ]
+  },
+  {
+    "id": "S09",
+    "category": "semantic",
+    "text": "أريد إجراء محادثة هاتفية",
+    "expected_sign_ids": [
+      "callonphone"
+    ]
+  },
+  {
+    "id": "S10",
+    "category": "semantic",
+    "text": "أحتاج وسيلة نقل جوية",
+    "expected_sign_ids": [
+      "airplane"
+    ]
+  },
+  {
+    "id": "M01",
+    "category": "mixed",
+    "text": "أحب الشوكولاتة ويغمرني الابتهاج",
+    "expected_sign_ids": [
+      "like",
+      "chocolate",
+      "happy"
+    ]
+  },
+  {
+    "id": "M02",
+    "category": "mixed",
+    "text": "أغلق النافذة لأن الطقس شديد السخونة",
+    "expected_sign_ids": [
+      "close",
+      "window",
+      "hot2"
+    ]
+  },
+  {
+    "id": "M03",
+    "category": "mixed",
+    "text": "أمي سعيدة وتريد إجراء محادثة هاتفية",
+    "expected_sign_ids": [
+      "mom",
+      "happy",
+      "callonphone"
+    ]
+  },
+  {
+    "id": "M04",
+    "category": "mixed",
+    "text": "اسمع صوتًا وأوشك أن أغفو",
+    "expected_sign_ids": [
+      "hear-sound",
+      "sleepy"
+    ]
+  },
+  {
+    "id": "M05",
+    "category": "mixed",
+    "text": "أريد كوب ماء ووسيلة نقل جوية",
+    "expected_sign_ids": [
+      "glass",
+      "water",
+      "airplane"
+    ]
+  },
+  {
+    "id": "M06",
+    "category": "mixed",
+    "text": "اعطيني هدية وسأقول شكرًا",
+    "expected_sign_ids": [
+      "give",
+      "gift",
+      "thankyou"
+    ]
+  },
+  {
+    "id": "M07",
+    "category": "mixed",
+    "text": "الطفل يقفز بجانب السيارة",
+    "expected_sign_ids": [
+      "child",
+      "jump",
+      "beside",
+      "car"
+    ]
+  },
+  {
+    "id": "M08",
+    "category": "mixed",
+    "text": "أنا جوعانة وأريد مثلجات",
+    "expected_sign_ids": [
+      "hungry",
+      "ice-cream"
+    ]
+  },
+  {
+    "id": "M09",
+    "category": "mixed",
+    "text": "أريد البقاء في المنزل وإغلاق النافذة",
+    "expected_sign_ids": [
+      "stay",
+      "home",
+      "close",
+      "window"
+    ]
+  },
+  {
+    "id": "M10",
+    "category": "mixed",
+    "text": "الطائر يقفز فوق الشجرة واللون أزرق",
+    "expected_sign_ids": [
+      "bird",
+      "jump",
+      "up",
+      "tree",
+      "blue"
+    ]
+  },
+  {
+    "id": "U01",
+    "category": "unsupported",
+    "text": "أريد إصلاح الحاسوب المحمول",
+    "expected_sign_ids": []
+  },
+  {
+    "id": "U02",
+    "category": "unsupported",
+    "text": "أحتاج موعدًا طبيًا في المستشفى",
+    "expected_sign_ids": []
+  },
+  {
+    "id": "U03",
+    "category": "unsupported",
+    "text": "كيف أستأجر شقة صغيرة؟",
+    "expected_sign_ids": []
+  },
+  {
+    "id": "U04",
+    "category": "unsupported",
+    "text": "أريد دفع فاتورة الكهرباء",
+    "expected_sign_ids": []
+  },
+  {
+    "id": "U05",
+    "category": "unsupported",
+    "text": "أدرس اللغة الفرنسية في الجامعة",
+    "expected_sign_ids": []
+  },
+  {
+    "id": "U06",
+    "category": "unsupported",
+    "text": "كم سعر تذكرة الحافلة؟",
+    "expected_sign_ids": []
+  },
+  {
+    "id": "U07",
+    "category": "unsupported",
+    "text": "أريد إعداد القهوة في المطبخ",
+    "expected_sign_ids": []
+  },
+  {
+    "id": "U08",
+    "category": "unsupported",
+    "text": "أحتاج استشارة قانونية من محامٍ",
+    "expected_sign_ids": []
+  },
+  {
+    "id": "U09",
+    "category": "unsupported",
+    "text": "أرغب في طباعة وثيقة رسمية",
+    "expected_sign_ids": []
+  },
+  {
+    "id": "U10",
+    "category": "unsupported",
+    "text": "أحتاج استبدال بطارية الجهاز",
+    "expected_sign_ids": []
+  }
+]

@@ -1,0 +1,41 @@
+﻿id,category,text,expected_sign_ids,predicted_sign_ids,direct_sign_ids,semantic_contribution_ids,status,exact_match,resolved_video_ids,missing_video_ids,video_status,video_paths,latency_ms
+D01,direct,أحب الشوكولاتة,chocolate; like,chocolate; like,like,chocolate,partial,True,chocolate; like,,all_found,like=C:\Users\emans\Desktop\SignLanguageProject\videos\like.mp4 | chocolate=C:\Users\emans\Desktop\SignLanguageProject\videos\chocolate.mp4,344.23
+D02,direct,أغلق النافذة,close; window,close,close,,partial,False,close,,all_found,close=C:\Users\emans\Desktop\SignLanguageProject\videos\close.mp4,356.49
+D03,direct,أمي سعيدة اليوم,happy; mom,happy; mom,happy; mom,,partial,True,happy; mom,,all_found,mom=C:\Users\emans\Desktop\SignLanguageProject\videos\mom.mp4 | happy=C:\Users\emans\Desktop\SignLanguageProject\videos\happy.mp4,391.06
+D04,direct,اعطيني هدية,gift; give,gift; give,gift; give,,success,True,gift; give,,all_found,give=C:\Users\emans\Desktop\SignLanguageProject\videos\give.mp4 | gift=C:\Users\emans\Desktop\SignLanguageProject\videos\gift.mp4,430.53
+D05,direct,اسمع صوت الطائر,bird; hear-sound,hear-sound,hear-sound,,partial,False,hear-sound,,all_found,hear-sound=C:\Users\emans\Desktop\SignLanguageProject\videos\hear-sound.mp4,604.13
+D06,direct,الطفل يبكي,child; cry,cry,cry,,partial,False,cry,,all_found,cry=C:\Users\emans\Desktop\SignLanguageProject\videos\cry.mp4,434.78
+D07,direct,أريد كوب ماء,glass; water,glass; water,glass; water,,success,True,glass; water,,all_found,glass=C:\Users\emans\Desktop\SignLanguageProject\videos\glass.mp4 | water=C:\Users\emans\Desktop\SignLanguageProject\videos\water.mp4,483.72
+D08,direct,وين السيارة؟,car; where,car; where,where,car,partial,True,car; where,,all_found,where=C:\Users\emans\Desktop\SignLanguageProject\videos\where.mp4 | car=C:\Users\emans\Desktop\SignLanguageProject\videos\car.mp4,528.01
+D09,direct,أنا جوعانة وبدي بوظة,hungry; ice-cream,hungry; ice-cream,hungry; ice-cream,,success,True,hungry; ice-cream,,all_found,hungry=C:\Users\emans\Desktop\SignLanguageProject\videos\hungry.mp4 | ice-cream=C:\Users\emans\Desktop\SignLanguageProject\videos\ice-cream.mp4,862.86
+D10,direct,شكراً، مع السلامة,bye; thankyou,bye; thankyou,bye; thankyou,,success,True,bye; thankyou,,all_found,thankyou=C:\Users\emans\Desktop\SignLanguageProject\videos\thankyou.mp4 | bye=C:\Users\emans\Desktop\SignLanguageProject\videos\bye.mp4,378.62
+S01,semantic,أود القيام برحلة عبر الأجواء,airplane,,,,not_found,False,,,not_applicable,,463.95
+S02,semantic,يغمرني الابتهاج اليوم,happy,chin,,chin,partial,False,chin,,all_found,chin=C:\Users\emans\Desktop\SignLanguageProject\videos\chin.mp4,483.61
+S03,semantic,أشعر بالحنق من هذا التصرف,mad,who,who,,partial,False,who,,all_found,who=C:\Users\emans\Desktop\SignLanguageProject\videos\who.mp4,487.85
+S04,semantic,الطقس شديد السخونة اليوم,hot2,hot2,,hot2,partial,True,hot2,,all_found,hot2=C:\Users\emans\Desktop\SignLanguageProject\videos\hot2.mp4,497.81
+S05,semantic,أوشك أن أغفو من التعب,sleepy,who,who,,partial,False,who,,all_found,who=C:\Users\emans\Desktop\SignLanguageProject\videos\who.mp4,408.23
+S06,semantic,أرغب في المكوث هنا قليلًا,stay,stay,,stay,partial,True,stay,,all_found,stay=C:\Users\emans\Desktop\SignLanguageProject\videos\stay.mp4,525.51
+S07,semantic,اندلعت ألسنة اللهب في المبنى,fire,,,,not_found,False,,,not_applicable,,491.72
+S08,semantic,تراكمت الثلوج على قمم الجبال,snow,snow,,snow,partial,True,snow,,all_found,snow=C:\Users\emans\Desktop\SignLanguageProject\videos\snow.mp4,483.02
+S09,semantic,أريد إجراء محادثة هاتفية,callonphone,talk,,talk,partial,False,talk,,all_found,talk=C:\Users\emans\Desktop\SignLanguageProject\videos\talk.mp4,397.39
+S10,semantic,أحتاج وسيلة نقل جوية,airplane,,,,not_found,False,,,not_applicable,,435.0
+M01,mixed,أحب الشوكولاتة ويغمرني الابتهاج,chocolate; happy; like,chocolate; like,like,chocolate,partial,False,chocolate; like,,all_found,like=C:\Users\emans\Desktop\SignLanguageProject\videos\like.mp4 | chocolate=C:\Users\emans\Desktop\SignLanguageProject\videos\chocolate.mp4,430.77
+M02,mixed,أغلق النافذة لأن الطقس شديد السخونة,close; hot2; window,because; close; hot2; window,because; close,hot2; window,partial,False,because; close; hot2; window,,all_found,close=C:\Users\emans\Desktop\SignLanguageProject\videos\close.mp4 | because=C:\Users\emans\Desktop\SignLanguageProject\videos\because.mp4 | hot2=C:\Users\emans\Desktop\SignLanguageProject\videos\hot2.mp4 | window=C:\Users\emans\Desktop\SignLanguageProject\videos\window.mp4,570.98
+M03,mixed,أمي سعيدة وتريد إجراء محادثة هاتفية,callonphone; happy; mom,happy; mom; talk,happy; mom,talk,partial,False,happy; mom; talk,,all_found,mom=C:\Users\emans\Desktop\SignLanguageProject\videos\mom.mp4 | happy=C:\Users\emans\Desktop\SignLanguageProject\videos\happy.mp4 | talk=C:\Users\emans\Desktop\SignLanguageProject\videos\talk.mp4,543.62
+M04,mixed,اسمع صوتًا وأوشك أن أغفو,hear-sound; sleepy,hear-sound,hear-sound,,partial,False,hear-sound,,all_found,hear-sound=C:\Users\emans\Desktop\SignLanguageProject\videos\hear-sound.mp4,398.48
+M05,mixed,أريد كوب ماء ووسيلة نقل جوية,airplane; glass; water,glass; water,glass; water,,partial,False,glass; water,,all_found,glass=C:\Users\emans\Desktop\SignLanguageProject\videos\glass.mp4 | water=C:\Users\emans\Desktop\SignLanguageProject\videos\water.mp4,457.51
+M06,mixed,اعطيني هدية وسأقول شكرًا,gift; give; thankyou,gift; give; thankyou,gift; give,thankyou,partial,True,gift; give; thankyou,,all_found,give=C:\Users\emans\Desktop\SignLanguageProject\videos\give.mp4 | gift=C:\Users\emans\Desktop\SignLanguageProject\videos\gift.mp4 | thankyou=C:\Users\emans\Desktop\SignLanguageProject\videos\thankyou.mp4,403.16
+M07,mixed,الطفل يقفز بجانب السيارة,beside; car; child; jump,beside; jump,beside; jump,,partial,False,beside; jump,,all_found,jump=C:\Users\emans\Desktop\SignLanguageProject\videos\jump.mp4 | beside=C:\Users\emans\Desktop\SignLanguageProject\videos\beside.mp4,609.09
+M08,mixed,أنا جوعانة وأريد مثلجات,hungry; ice-cream,hungry; ice-cream,hungry; ice-cream,,success,True,hungry; ice-cream,,all_found,hungry=C:\Users\emans\Desktop\SignLanguageProject\videos\hungry.mp4 | ice-cream=C:\Users\emans\Desktop\SignLanguageProject\videos\ice-cream.mp4,527.24
+M09,mixed,أريد البقاء في المنزل وإغلاق النافذة,close; home; stay; window,close,close,,partial,False,close,,all_found,close=C:\Users\emans\Desktop\SignLanguageProject\videos\close.mp4,360.98
+M10,mixed,الطائر يقفز فوق الشجرة واللون أزرق,bird; blue; jump; tree; up,blue; jump; tree; up,blue; jump; tree; up,,partial,False,blue; jump; tree; up,,all_found,jump=C:\Users\emans\Desktop\SignLanguageProject\videos\jump.mp4 | up=C:\Users\emans\Desktop\SignLanguageProject\videos\up.mp4 | tree=C:\Users\emans\Desktop\SignLanguageProject\videos\tree.mp4 | blue=C:\Users\emans\Desktop\SignLanguageProject\videos\blue.mp4,523.28
+U01,unsupported,أريد إصلاح الحاسوب المحمول,,,,,not_found,True,,,not_applicable,,360.2
+U02,unsupported,أحتاج موعدًا طبيًا في المستشفى,,,,,not_found,True,,,not_applicable,,382.58
+U03,unsupported,كيف أستأجر شقة صغيرة؟,,,,,not_found,True,,,not_applicable,,398.02
+U04,unsupported,أريد دفع فاتورة الكهرباء,,,,,not_found,True,,,not_applicable,,367.37
+U05,unsupported,أدرس اللغة الفرنسية في الجامعة,,,,,not_found,True,,,not_applicable,,409.11
+U06,unsupported,كم سعر تذكرة الحافلة؟,,,,,not_found,True,,,not_applicable,,391.21
+U07,unsupported,أريد إعداد القهوة في المطبخ,,,,,not_found,True,,,not_applicable,,386.8
+U08,unsupported,أحتاج استشارة قانونية من محامٍ,,who,who,,partial,False,who,,all_found,who=C:\Users\emans\Desktop\SignLanguageProject\videos\who.mp4,416.27
+U09,unsupported,أرغب في طباعة وثيقة رسمية,,,,,not_found,True,,,not_applicable,,418.26
+U10,unsupported,أحتاج استبدال بطارية الجهاز,,,,,not_found,True,,,not_applicable,,361.94

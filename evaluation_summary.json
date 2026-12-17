@@ -1,0 +1,753 @@
+{
+  "dataset_cases": 40,
+  "overall": {
+    "cases": 40,
+    "true_positives": 42,
+    "false_positives": 7,
+    "false_negatives": 20,
+    "precision_micro": 0.8571428571428571,
+    "recall_micro": 0.6774193548387096,
+    "f1_micro": 0.7567567567567567,
+    "exact_match_accuracy": 0.525
+  },
+  "by_category": {
+    "direct": {
+      "cases": 10,
+      "true_positives": 17,
+      "false_positives": 0,
+      "false_negatives": 3,
+      "precision_micro": 1.0,
+      "recall_micro": 0.85,
+      "f1_micro": 0.9189189189189189,
+      "exact_match_accuracy": 0.7
+    },
+    "mixed": {
+      "cases": 10,
+      "true_positives": 22,
+      "false_positives": 2,
+      "false_negatives": 10,
+      "precision_micro": 0.9166666666666666,
+      "recall_micro": 0.6875,
+      "f1_micro": 0.7857142857142857,
+      "exact_match_accuracy": 0.2
+    },
+    "semantic": {
+      "cases": 10,
+      "true_positives": 3,
+      "false_positives": 4,
+      "false_negatives": 7,
+      "precision_micro": 0.42857142857142855,
+      "recall_micro": 0.3,
+      "f1_micro": 0.3529411764705882,
+      "exact_match_accuracy": 0.3
+    },
+    "unsupported": {
+      "cases": 10,
+      "true_positives": 0,
+      "false_positives": 1,
+      "false_negatives": 0,
+      "precision_micro": 0.0,
+      "recall_micro": 0.0,
+      "f1_micro": 0.0,
+      "exact_match_accuracy": 0.9,
+      "correct_rejection_rate": 0.9,
+      "false_positive_cases": 1
+    }
+  },
+  "latency": {
+    "mean_ms": 455.1349400135223,
+    "median_ms": 430.65015005413443,
+    "min_ms": 344.22840003389865,
+    "max_ms": 862.8584999823943
+  },
+  "video_delivery": {
+    "cases_with_predictions": 28,
+    "cases_with_all_predicted_videos_found": 28,
+    "cases_with_missing_videos": 0,
+    "predicted_sign_count": 49,
+    "resolved_video_count": 49,
+    "missing_video_count": 0,
+    "video_resolution_rate": 1.0,
+    "note": "Checks file existence only; it does not play the videos."
+  },
+  "case_video_results": [
+    {
+      "id": "D01",
+      "text": "أحب الشوكولاتة",
+      "predicted_sign_ids": [
+        "chocolate",
+        "like"
+      ],
+      "video_status": "all_found",
+      "video_paths": [
+        {
+          "sign_id": "like",
+          "video_path": "C:\\Users\\emans\\Desktop\\SignLanguageProject\\videos\\like.mp4",
+          "file_exists": true
+        },
+        {
+          "sign_id": "chocolate",
+          "video_path": "C:\\Users\\emans\\Desktop\\SignLanguageProject\\videos\\chocolate.mp4",
+          "file_exists": true
+        }
+      ],
+      "missing_video_ids": []
+    },
+    {
+      "id": "D02",
+      "text": "أغلق النافذة",
+      "predicted_sign_ids": [
+        "close"
+      ],
+      "video_status": "all_found",
+      "video_paths": [
+        {
+          "sign_id": "close",
+          "video_path": "C:\\Users\\emans\\Desktop\\SignLanguageProject\\videos\\close.mp4",
+          "file_exists": true
+        }
+      ],
+      "missing_video_ids": []
+    },
+    {
+      "id": "D03",
+      "text": "أمي سعيدة اليوم",
+      "predicted_sign_ids": [
+        "happy",
+        "mom"
+      ],
+      "video_status": "all_found",
+      "video_paths": [
+        {
+          "sign_id": "mom",
+          "video_path": "C:\\Users\\emans\\Desktop\\SignLanguageProject\\videos\\mom.mp4",
+          "file_exists": true
+        },
+        {
+          "sign_id": "happy",
+          "video_path": "C:\\Users\\emans\\Desktop\\SignLanguageProject\\videos\\happy.mp4",
+          "file_exists": true
+        }
+      ],
+      "missing_video_ids": []
+    },
+    {
+      "id": "D04",
+      "text": "اعطيني هدية",
+      "predicted_sign_ids": [
+        "gift",
+        "give"
+      ],
+      "video_status": "all_found",
+      "video_paths": [
+        {
+          "sign_id": "give",
+          "video_path": "C:\\Users\\emans\\Desktop\\SignLanguageProject\\videos\\give.mp4",
+          "file_exists": true
+        },
+        {
+          "sign_id": "gift",
+          "video_path": "C:\\Users\\emans\\Desktop\\SignLanguageProject\\videos\\gift.mp4",
+          "file_exists": true
+        }
+      ],
+      "missing_video_ids": []
+    },
+    {
+      "id": "D05",
+      "text": "اسمع صوت الطائر",
+      "predicted_sign_ids": [
+        "hear-sound"
+      ],
+      "video_status": "all_found",
+      "video_paths": [
+        {
+          "sign_id": "hear-sound",
+          "video_path": "C:\\Users\\emans\\Desktop\\SignLanguageProject\\videos\\hear-sound.mp4",
+          "file_exists": true
+        }
+      ],
+      "missing_video_ids": []
+    },
+    {
+      "id": "D06",
+      "text": "الطفل يبكي",
+      "predicted_sign_ids": [
+        "cry"
+      ],
+      "video_status": "all_found",
+      "video_paths": [
+        {
+          "sign_id": "cry",
+          "video_path": "C:\\Users\\emans\\Desktop\\SignLanguageProject\\videos\\cry.mp4",
+          "file_exists": true
+        }
+      ],
+      "missing_video_ids": []
+    },
+    {
+      "id": "D07",
+      "text": "أريد كوب ماء",
+      "predicted_sign_ids": [
+        "glass",
+        "water"
+      ],
+      "video_status": "all_found",
+      "video_paths": [
+        {
+          "sign_id": "glass",
+          "video_path": "C:\\Users\\emans\\Desktop\\SignLanguageProject\\videos\\glass.mp4",
+          "file_exists": true
+        },
+        {
+          "sign_id": "water",
+          "video_path": "C:\\Users\\emans\\Desktop\\SignLanguageProject\\videos\\water.mp4",
+          "file_exists": true
+        }
+      ],
+      "missing_video_ids": []
+    },
+    {
+      "id": "D08",
+      "text": "وين السيارة؟",
+      "predicted_sign_ids": [
+        "car",
+        "where"
+      ],
+      "video_status": "all_found",
+      "video_paths": [
+        {
+          "sign_id": "where",
+          "video_path": "C:\\Users\\emans\\Desktop\\SignLanguageProject\\videos\\where.mp4",
+          "file_exists": true
+        },
+        {
+          "sign_id": "car",
+          "video_path": "C:\\Users\\emans\\Desktop\\SignLanguageProject\\videos\\car.mp4",
+          "file_exists": true
+        }
+      ],
+      "missing_video_ids": []
+    },
+    {
+      "id": "D09",
+      "text": "أنا جوعانة وبدي بوظة",
+      "predicted_sign_ids": [
+        "hungry",
+        "ice-cream"
+      ],
+      "video_status": "all_found",
+      "video_paths": [
+        {
+          "sign_id": "hungry",
+          "video_path": "C:\\Users\\emans\\Desktop\\SignLanguageProject\\videos\\hungry.mp4",
+          "file_exists": true
+        },
+        {
+          "sign_id": "ice-cream",
+          "video_path": "C:\\Users\\emans\\Desktop\\SignLanguageProject\\videos\\ice-cream.mp4",
+          "file_exists": true
+        }
+      ],
+      "missing_video_ids": []
+    },
+    {
+      "id": "D10",
+      "text": "شكراً، مع السلامة",
+      "predicted_sign_ids": [
+        "bye",
+        "thankyou"
+      ],
+      "video_status": "all_found",
+      "video_paths": [
+        {
+          "sign_id": "thankyou",
+          "video_path": "C:\\Users\\emans\\Desktop\\SignLanguageProject\\videos\\thankyou.mp4",
+          "file_exists": true
+        },
+        {
+          "sign_id": "bye",
+          "video_path": "C:\\Users\\emans\\Desktop\\SignLanguageProject\\videos\\bye.mp4",
+          "file_exists": true
+        }
+      ],
+      "missing_video_ids": []
+    },
+    {
+      "id": "S01",
+      "text": "أود القيام برحلة عبر الأجواء",
+      "predicted_sign_ids": [],
+      "video_status": "not_applicable",
+      "video_paths": [],
+      "missing_video_ids": []
+    },
+    {
+      "id": "S02",
+      "text": "يغمرني الابتهاج اليوم",
+      "predicted_sign_ids": [
+        "chin"
+      ],
+      "video_status": "all_found",
+      "video_paths": [
+        {
+          "sign_id": "chin",
+          "video_path": "C:\\Users\\emans\\Desktop\\SignLanguageProject\\videos\\chin.mp4",
+          "file_exists": true
+        }
+      ],
+      "missing_video_ids": []
+    },
+    {
+      "id": "S03",
+      "text": "أشعر بالحنق من هذا التصرف",
+      "predicted_sign_ids": [
+        "who"
+      ],
+      "video_status": "all_found",
+      "video_paths": [
+        {
+          "sign_id": "who",
+          "video_path": "C:\\Users\\emans\\Desktop\\SignLanguageProject\\videos\\who.mp4",
+          "file_exists": true
+        }
+      ],
+      "missing_video_ids": []
+    },
+    {
+      "id": "S04",
+      "text": "الطقس شديد السخونة اليوم",
+      "predicted_sign_ids": [
+        "hot2"
+      ],
+      "video_status": "all_found",
+      "video_paths": [
+        {
+          "sign_id": "hot2",
+          "video_path": "C:\\Users\\emans\\Desktop\\SignLanguageProject\\videos\\hot2.mp4",
+          "file_exists": true
+        }
+      ],
+      "missing_video_ids": []
+    },
+    {
+      "id": "S05",
+      "text": "أوشك أن أغفو من التعب",
+      "predicted_sign_ids": [
+        "who"
+      ],
+      "video_status": "all_found",
+      "video_paths": [
+        {
+          "sign_id": "who",
+          "video_path": "C:\\Users\\emans\\Desktop\\SignLanguageProject\\videos\\who.mp4",
+          "file_exists": true
+        }
+      ],
+      "missing_video_ids": []
+    },
+    {
+      "id": "S06",
+      "text": "أرغب في المكوث هنا قليلًا",
+      "predicted_sign_ids": [
+        "stay"
+      ],
+      "video_status": "all_found",
+      "video_paths": [
+        {
+          "sign_id": "stay",
+          "video_path": "C:\\Users\\emans\\Desktop\\SignLanguageProject\\videos\\stay.mp4",
+          "file_exists": true
+        }
+      ],
+      "missing_video_ids": []
+    },
+    {
+      "id": "S07",
+      "text": "اندلعت ألسنة اللهب في المبنى",
+      "predicted_sign_ids": [],
+      "video_status": "not_applicable",
+      "video_paths": [],
+      "missing_video_ids": []
+    },
+    {
+      "id": "S08",
+      "text": "تراكمت الثلوج على قمم الجبال",
+      "predicted_sign_ids": [
+        "snow"
+      ],
+      "video_status": "all_found",
+      "video_paths": [
+        {
+          "sign_id": "snow",
+          "video_path": "C:\\Users\\emans\\Desktop\\SignLanguageProject\\videos\\snow.mp4",
+          "file_exists": true
+        }
+      ],
+      "missing_video_ids": []
+    },
+    {
+      "id": "S09",
+      "text": "أريد إجراء محادثة هاتفية",
+      "predicted_sign_ids": [
+        "talk"
+      ],
+      "video_status": "all_found",
+      "video_paths": [
+        {
+          "sign_id": "talk",
+          "video_path": "C:\\Users\\emans\\Desktop\\SignLanguageProject\\videos\\talk.mp4",
+          "file_exists": true
+        }
+      ],
+      "missing_video_ids": []
+    },
+    {
+      "id": "S10",
+      "text": "أحتاج وسيلة نقل جوية",
+      "predicted_sign_ids": [],
+      "video_status": "not_applicable",
+      "video_paths": [],
+      "missing_video_ids": []
+    },
+    {
+      "id": "M01",
+      "text": "أحب الشوكولاتة ويغمرني الابتهاج",
+      "predicted_sign_ids": [
+        "chocolate",
+        "like"
+      ],
+      "video_status": "all_found",
+      "video_paths": [
+        {
+          "sign_id": "like",
+          "video_path": "C:\\Users\\emans\\Desktop\\SignLanguageProject\\videos\\like.mp4",
+          "file_exists": true
+        },
+        {
+          "sign_id": "chocolate",
+          "video_path": "C:\\Users\\emans\\Desktop\\SignLanguageProject\\videos\\chocolate.mp4",
+          "file_exists": true
+        }
+      ],
+      "missing_video_ids": []
+    },
+    {
+      "id": "M02",
+      "text": "أغلق النافذة لأن الطقس شديد السخونة",
+      "predicted_sign_ids": [
+        "because",
+        "close",
+        "hot2",
+        "window"
+      ],
+      "video_status": "all_found",
+      "video_paths": [
+        {
+          "sign_id": "close",
+          "video_path": "C:\\Users\\emans\\Desktop\\SignLanguageProject\\videos\\close.mp4",
+          "file_exists": true
+        },
+        {
+          "sign_id": "because",
+          "video_path": "C:\\Users\\emans\\Desktop\\SignLanguageProject\\videos\\because.mp4",
+          "file_exists": true
+        },
+        {
+          "sign_id": "hot2",
+          "video_path": "C:\\Users\\emans\\Desktop\\SignLanguageProject\\videos\\hot2.mp4",
+          "file_exists": true
+        },
+        {
+          "sign_id": "window",
+          "video_path": "C:\\Users\\emans\\Desktop\\SignLanguageProject\\videos\\window.mp4",
+          "file_exists": true
+        }
+      ],
+      "missing_video_ids": []
+    },
+    {
+      "id": "M03",
+      "text": "أمي سعيدة وتريد إجراء محادثة هاتفية",
+      "predicted_sign_ids": [
+        "happy",
+        "mom",
+        "talk"
+      ],
+      "video_status": "all_found",
+      "video_paths": [
+        {
+          "sign_id": "mom",
+          "video_path": "C:\\Users\\emans\\Desktop\\SignLanguageProject\\videos\\mom.mp4",
+          "file_exists": true
+        },
+        {
+          "sign_id": "happy",
+          "video_path": "C:\\Users\\emans\\Desktop\\SignLanguageProject\\videos\\happy.mp4",
+          "file_exists": true
+        },
+        {
+          "sign_id": "talk",
+          "video_path": "C:\\Users\\emans\\Desktop\\SignLanguageProject\\videos\\talk.mp4",
+          "file_exists": true
+        }
+      ],
+      "missing_video_ids": []
+    },
+    {
+      "id": "M04",
+      "text": "اسمع صوتًا وأوشك أن أغفو",
+      "predicted_sign_ids": [
+        "hear-sound"
+      ],
+      "video_status": "all_found",
+      "video_paths": [
+        {
+          "sign_id": "hear-sound",
+          "video_path": "C:\\Users\\emans\\Desktop\\SignLanguageProject\\videos\\hear-sound.mp4",
+          "file_exists": true
+        }
+      ],
+      "missing_video_ids": []
+    },
+    {
+      "id": "M05",
+      "text": "أريد كوب ماء ووسيلة نقل جوية",
+      "predicted_sign_ids": [
+        "glass",
+        "water"
+      ],
+      "video_status": "all_found",
+      "video_paths": [
+        {
+          "sign_id": "glass",
+          "video_path": "C:\\Users\\emans\\Desktop\\SignLanguageProject\\videos\\glass.mp4",
+          "file_exists": true
+        },
+        {
+          "sign_id": "water",
+          "video_path": "C:\\Users\\emans\\Desktop\\SignLanguageProject\\videos\\water.mp4",
+          "file_exists": true
+        }
+      ],
+      "missing_video_ids": []
+    },
+    {
+      "id": "M06",
+      "text": "اعطيني هدية وسأقول شكرًا",
+      "predicted_sign_ids": [
+        "gift",
+        "give",
+        "thankyou"
+      ],
+      "video_status": "all_found",
+      "video_paths": [
+        {
+          "sign_id": "give",
+          "video_path": "C:\\Users\\emans\\Desktop\\SignLanguageProject\\videos\\give.mp4",
+          "file_exists": true
+        },
+        {
+          "sign_id": "gift",
+          "video_path": "C:\\Users\\emans\\Desktop\\SignLanguageProject\\videos\\gift.mp4",
+          "file_exists": true
+        },
+        {
+          "sign_id": "thankyou",
+          "video_path": "C:\\Users\\emans\\Desktop\\SignLanguageProject\\videos\\thankyou.mp4",
+          "file_exists": true
+        }
+      ],
+      "missing_video_ids": []
+    },
+    {
+      "id": "M07",
+      "text": "الطفل يقفز بجانب السيارة",
+      "predicted_sign_ids": [
+        "beside",
+        "jump"
+      ],
+      "video_status": "all_found",
+      "video_paths": [
+        {
+          "sign_id": "jump",
+          "video_path": "C:\\Users\\emans\\Desktop\\SignLanguageProject\\videos\\jump.mp4",
+          "file_exists": true
+        },
+        {
+          "sign_id": "beside",
+          "video_path": "C:\\Users\\emans\\Desktop\\SignLanguageProject\\videos\\beside.mp4",
+          "file_exists": true
+        }
+      ],
+      "missing_video_ids": []
+    },
+    {
+      "id": "M08",
+      "text": "أنا جوعانة وأريد مثلجات",
+      "predicted_sign_ids": [
+        "hungry",
+        "ice-cream"
+      ],
+      "video_status": "all_found",
+      "video_paths": [
+        {
+          "sign_id": "hungry",
+          "video_path": "C:\\Users\\emans\\Desktop\\SignLanguageProject\\videos\\hungry.mp4",
+          "file_exists": true
+        },
+        {
+          "sign_id": "ice-cream",
+          "video_path": "C:\\Users\\emans\\Desktop\\SignLanguageProject\\videos\\ice-cream.mp4",
+          "file_exists": true
+        }
+      ],
+      "missing_video_ids": []
+    },
+    {
+      "id": "M09",
+      "text": "أريد البقاء في المنزل وإغلاق النافذة",
+      "predicted_sign_ids": [
+        "close"
+      ],
+      "video_status": "all_found",
+      "video_paths": [
+        {
+          "sign_id": "close",
+          "video_path": "C:\\Users\\emans\\Desktop\\SignLanguageProject\\videos\\close.mp4",
+          "file_exists": true
+        }
+      ],
+      "missing_video_ids": []
+    },
+    {
+      "id": "M10",
+      "text": "الطائر يقفز فوق الشجرة واللون أزرق",
+      "predicted_sign_ids": [
+        "blue",
+        "jump",
+        "tree",
+        "up"
+      ],
+      "video_status": "all_found",
+      "video_paths": [
+        {
+          "sign_id": "jump",
+          "video_path": "C:\\Users\\emans\\Desktop\\SignLanguageProject\\videos\\jump.mp4",
+          "file_exists": true
+        },
+        {
+          "sign_id": "up",
+          "video_path": "C:\\Users\\emans\\Desktop\\SignLanguageProject\\videos\\up.mp4",
+          "file_exists": true
+        },
+        {
+          "sign_id": "tree",
+          "video_path": "C:\\Users\\emans\\Desktop\\SignLanguageProject\\videos\\tree.mp4",
+          "file_exists": true
+        },
+        {
+          "sign_id": "blue",
+          "video_path": "C:\\Users\\emans\\Desktop\\SignLanguageProject\\videos\\blue.mp4",
+          "file_exists": true
+        }
+      ],
+      "missing_video_ids": []
+    },
+    {
+      "id": "U01",
+      "text": "أريد إصلاح الحاسوب المحمول",
+      "predicted_sign_ids": [],
+      "video_status": "not_applicable",
+      "video_paths": [],
+      "missing_video_ids": []
+    },
+    {
+      "id": "U02",
+      "text": "أحتاج موعدًا طبيًا في المستشفى",
+      "predicted_sign_ids": [],
+      "video_status": "not_applicable",
+      "video_paths": [],
+      "missing_video_ids": []
+    },
+    {
+      "id": "U03",
+      "text": "كيف أستأجر شقة صغيرة؟",
+      "predicted_sign_ids": [],
+      "video_status": "not_applicable",
+      "video_paths": [],
+      "missing_video_ids": []
+    },
+    {
+      "id": "U04",
+      "text": "أريد دفع فاتورة الكهرباء",
+      "predicted_sign_ids": [],
+      "video_status": "not_applicable",
+      "video_paths": [],
+      "missing_video_ids": []
+    },
+    {
+      "id": "U05",
+      "text": "أدرس اللغة الفرنسية في الجامعة",
+      "predicted_sign_ids": [],
+      "video_status": "not_applicable",
+      "video_paths": [],
+      "missing_video_ids": []
+    },
+    {
+      "id": "U06",
+      "text": "كم سعر تذكرة الحافلة؟",
+      "predicted_sign_ids": [],
+      "video_status": "not_applicable",
+      "video_paths": [],
+      "missing_video_ids": []
+    },
+    {
+      "id": "U07",
+      "text": "أريد إعداد القهوة في المطبخ",
+      "predicted_sign_ids": [],
+      "video_status": "not_applicable",
+      "video_paths": [],
+      "missing_video_ids": []
+    },
+    {
+      "id": "U08",
+      "text": "أحتاج استشارة قانونية من محامٍ",
+      "predicted_sign_ids": [
+        "who"
+      ],
+      "video_status": "all_found",
+      "video_paths": [
+        {
+          "sign_id": "who",
+          "video_path": "C:\\Users\\emans\\Desktop\\SignLanguageProject\\videos\\who.mp4",
+          "file_exists": true
+        }
+      ],
+      "missing_video_ids": []
+    },
+    {
+      "id": "U09",
+      "text": "أرغب في طباعة وثيقة رسمية",
+      "predicted_sign_ids": [],
+      "video_status": "not_applicable",
+      "video_paths": [],
+      "missing_video_ids": []
+    },
+    {
+      "id": "U10",
+      "text": "أحتاج استبدال بطارية الجهاز",
+      "predicted_sign_ids": [],
+      "video_status": "not_applicable",
+      "video_paths": [],
+      "missing_video_ids": []
+    }
+  ],
+  "notes": [
+    "Gold labels are provisional and should be reviewed against the intended sign-language vocabulary by the project team.",
+    "The 40 cases are a proposed evaluation set; do not tune thresholds on this set and then report it as an untouched final test set.",
+    "Recall@K is not computed because lookup_signs() returns final sign IDs without ranked candidates. Evaluate ranked semantic_search results separately if Recall@3 is required.",
+    "Latency excludes model and embedding initialization because these are loaded when sign_lookup is imported.",
+    "Video evaluation checks that each predicted sign has a returned path and that the referenced file exists. It does not open or play the video.",
+    "Playback should be tested separately through main.py and video_player.py."
+  ]
+}

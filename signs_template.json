@@ -206,11 +206,11 @@
     "callonphone": {
     "canonical_name": "callonphone",
     "video": "videos/callonphone.mp4",
-    "meaning": "يتحدث عبر الهاتف",
+    "meaning": "مكالمة",
     "phrases": [
         "يحكي بالتلفون",
         "يتحدث بالهاتف",
-        "احكي مع شخص بالتلفون"
+        "احكي مع شخص بالتلفون",  "يتحدث عبر الهاتف"
     ]
 },
     "can": {
@@ -529,7 +529,15 @@
     "canonical_name": "food",
     "video": "videos/food.mp4",
     "meaning": "طعام",
-    "phrases": ["اكل", "وجبة", "الاكل", "اريد الطعام"]
+    "phrases": [
+    "اكل",
+    "وجبة",
+    "الاكل",
+    "الطعام",
+    "تناول",
+    "يتناول",
+    "يأكل"
+]
 },
     "for": {
         "canonical_name": "for",
@@ -739,7 +747,11 @@
     "canonical_name": "ice-cream",
     "video": "videos/ice-cream.mp4",
     "meaning": "ايس كريم",
-    "phrases": ["بوظة", "مثلجات", "نفسي اكل ايس كريم"]
+    "phrases": ["مثلجات",
+"المثلجات",
+"بوظة",
+"آيس كريم",
+"ايس كريم"]
 },
     "if-fs": {
         "canonical_name": "if-fs",
@@ -1151,12 +1163,12 @@
     "weus": {
         "canonical_name": "weus",
         "video": "videos/weus.mp4",
-        "meaning": "أنا",
+        "meaning": "نحن",
         "phrases": [
-        "أنا",
-        "اني",
-        "إني",
-        "أنا نفسي"
+        "احنا",
+        "كلنا",
+        "الكل"
+    
     ]
     },
     "where": {

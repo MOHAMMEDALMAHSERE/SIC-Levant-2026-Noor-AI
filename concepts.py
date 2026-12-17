@@ -28,17 +28,27 @@ def extract_concepts(user_sentence, signs):
 
             normalized_keyword = normalize_arabic(keyword)
 
-            if re.search(
-                r'(?<!\w)' + re.escape(normalized_keyword) + r'(?!\w)',
-                normalized_sentence
-            ):
-                found_keywords.append(keyword)
+            # Allow the conjunction "و" before a keyword
+            pattern = (
+                r'(?<![\u0621-\u064A])'
+                r'(?:و)?'
+                r'(' + re.escape(normalized_keyword) + r')'
+                r'(?![\u0621-\u064A])'
+            )
+
+            match = re.search(pattern, normalized_sentence)
+
+            if match:
+                found_keywords.append(
+                    (keyword, match.start(1))
+                )
 
         if found_keywords:
-            best_keyword = max(found_keywords, key=len)
-
-            normalized_keyword = normalize_arabic(best_keyword)
-            position = normalized_sentence.find(normalized_keyword)
+            # Choose the longest matching keyword
+            best_keyword, position = max(
+                found_keywords,
+                key=lambda item: len(normalize_arabic(item[0]))
+            )
 
             matches.append(
                 (position, best_keyword, sign_name)
@@ -49,12 +59,14 @@ def extract_concepts(user_sentence, signs):
 
     for match in matches:
         position, keyword, sign_name = match
+
         end_position = position + len(normalize_arabic(keyword))
 
         is_overlapping = False
 
         for other in matches:
             other_position, other_keyword, other_sign = other
+
             other_end = (
                 other_position + len(normalize_arabic(other_keyword))
             )
@@ -80,8 +92,6 @@ def extract_concepts(user_sentence, signs):
         }
         for position, keyword, sign_name in filtered_matches
     ]
-
-
 
 
 
