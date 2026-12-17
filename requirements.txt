@@ -1,0 +1,24 @@
+# Noor-AI | Arabic Emotional TTS (XTTS fine-tuned)
+# Python 3.10+ , GPU recommended
+
+# TTS
+coqui-tts
+torch
+torchaudio
+numpy
+soundfile
+librosa
+
+# Data preparation
+edge-tts
+datasets
+huggingface_hub
+pandas
+
+# Evaluation
+openai-whisper
+jiwer
+
+# Optional experiment (quantum)
+# qiskit
+# matplotlib
