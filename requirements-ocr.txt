@@ -1,0 +1,11 @@
+# Noor-AI | OCR module (PaddleOCR)
+paddlepaddle
+paddleocr
+opencv-python-headless
+numpy
+fastapi
+uvicorn
+python-multipart
+# Evaluation
+jiwer
+pandas
