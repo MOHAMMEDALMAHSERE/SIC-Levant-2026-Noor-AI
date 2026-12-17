@@ -1,0 +1,10 @@
+# STT + intent (minimal). Python 3.12. Install torch FIRST from the PyTorch index (cpu or cu126).
+# Exact versions verified on the test laptop: requirements-verified.txt (from pip freeze of the verification run).
+faster-whisper
+sentence-transformers
+scikit-learn<1.11      # owner note: SVC(probability=True) removed in 1.11
+joblib
+numpy
+scipy
+# GPU only: nvidia-cublas-cu12 nvidia-cudnn-cu12   (CUDA 12 runtime libraries for CTranslate2)
+# live microphone mode of stt_model.py only: sounddevice silero-vad

@@ -1,0 +1,1672 @@
+{
+  "dataset_cases": 40,
+  "overall": {
+    "cases": 40,
+    "true_positives": 42,
+    "false_positives": 7,
+    "false_negatives": 20,
+    "precision_micro": 0.8571428571428571,
+    "recall_micro": 0.6774193548387096,
+    "f1_micro": 0.7567567567567567,
+    "exact_match_accuracy": 0.525
+  },
+  "recall_at_k": {
+    "eligible_cases": 30,
+    "excluded_cases_without_relevant_signs": 10,
+    "macro": {
+      "recall@1": 0.3788888888888889,
+      "recall@2": 0.5716666666666667,
+      "recall@3": 0.6005555555555555
+    },
+    "micro": {
+      "recall@1": 0.3709677419354839,
+      "recall@2": 0.5967741935483871,
+      "recall@3": 0.6451612903225806
+    },
+    "hit_rate": {
+      "hit_rate@1": 0.7666666666666667,
+      "hit_rate@2": 0.7666666666666667,
+      "hit_rate@3": 0.7666666666666667
+    }
+  },
+  "by_category": {
+    "direct": {
+      "cases": 10,
+      "true_positives": 17,
+      "false_positives": 0,
+      "false_negatives": 3,
+      "precision_micro": 1.0,
+      "recall_micro": 0.85,
+      "f1_micro": 0.9189189189189189,
+      "exact_match_accuracy": 0.7,
+      "recall_at_k": {
+        "eligible_cases": 10,
+        "excluded_cases_without_relevant_signs": 0,
+        "macro": {
+          "recall@1": 0.5,
+          "recall@2": 0.85,
+          "recall@3": 0.85
+        },
+        "micro": {
+          "recall@1": 0.5,
+          "recall@2": 0.85,
+          "recall@3": 0.85
+        },
+        "hit_rate": {
+          "hit_rate@1": 1.0,
+          "hit_rate@2": 1.0,
+          "hit_rate@3": 1.0
+        }
+      }
+    },
+    "mixed": {
+      "cases": 10,
+      "true_positives": 22,
+      "false_positives": 2,
+      "false_negatives": 10,
+      "precision_micro": 0.9166666666666666,
+      "recall_micro": 0.6875,
+      "f1_micro": 0.7857142857142857,
+      "exact_match_accuracy": 0.2,
+      "recall_at_k": {
+        "eligible_cases": 10,
+        "excluded_cases_without_relevant_signs": 0,
+        "macro": {
+          "recall@1": 0.33666666666666667,
+          "recall@2": 0.565,
+          "recall@3": 0.6516666666666666
+        },
+        "micro": {
+          "recall@1": 0.3125,
+          "recall@2": 0.53125,
+          "recall@3": 0.625
+        },
+        "hit_rate": {
+          "hit_rate@1": 1.0,
+          "hit_rate@2": 1.0,
+          "hit_rate@3": 1.0
+        }
+      }
+    },
+    "semantic": {
+      "cases": 10,
+      "true_positives": 3,
+      "false_positives": 4,
+      "false_negatives": 7,
+      "precision_micro": 0.42857142857142855,
+      "recall_micro": 0.3,
+      "f1_micro": 0.3529411764705882,
+      "exact_match_accuracy": 0.3,
+      "recall_at_k": {
+        "eligible_cases": 10,
+        "excluded_cases_without_relevant_signs": 0,
+        "macro": {
+          "recall@1": 0.3,
+          "recall@2": 0.3,
+          "recall@3": 0.3
+        },
+        "micro": {
+          "recall@1": 0.3,
+          "recall@2": 0.3,
+          "recall@3": 0.3
+        },
+        "hit_rate": {
+          "hit_rate@1": 0.3,
+          "hit_rate@2": 0.3,
+          "hit_rate@3": 0.3
+        }
+      }
+    },
+    "unsupported": {
+      "cases": 10,
+      "true_positives": 0,
+      "false_positives": 1,
+      "false_negatives": 0,
+      "precision_micro": 0.0,
+      "recall_micro": 0.0,
+      "f1_micro": 0.0,
+      "exact_match_accuracy": 0.9,
+      "recall_at_k": {
+        "eligible_cases": 0,
+        "excluded_cases_without_relevant_signs": 10,
+        "macro": {
+          "recall@1": null,
+          "recall@2": null,
+          "recall@3": null
+        },
+        "micro": {
+          "recall@1": 0.0,
+          "recall@2": 0.0,
+          "recall@3": 0.0
+        },
+        "hit_rate": {
+          "hit_rate@1": 0.0,
+          "hit_rate@2": 0.0,
+          "hit_rate@3": 0.0
+        }
+      },
+      "correct_rejection_rate": 0.9,
+      "false_positive_cases": 1
+    }
+  },
+  "latency": {
+    "mean_ms": 299.69433003570884,
+    "median_ms": 285.67554999608546,
+    "min_ms": 163.44549995847046,
+    "max_ms": 461.5145002026111
+  },
+  "video_delivery": {
+    "cases_with_predictions": 28,
+    "cases_with_all_predicted_videos_found": 28,
+    "cases_with_missing_videos": 0,
+    "predicted_sign_count": 49,
+    "resolved_video_count": 49,
+    "missing_video_count": 0,
+    "video_resolution_rate": 1.0,
+    "note": "Checks file existence only; it does not play the videos."
+  },
+  "case_results": [
+    {
+      "id": "D01",
+      "category": "direct",
+      "text": "أحب الشوكولاتة",
+      "expected_sign_ids": [
+        "chocolate",
+        "like"
+      ],
+      "ranked_sign_ids": [
+        "like",
+        "chocolate"
+      ],
+      "top_1_sign_ids": [
+        "like"
+      ],
+      "top_2_sign_ids": [
+        "like",
+        "chocolate"
+      ],
+      "top_3_sign_ids": [
+        "like",
+        "chocolate"
+      ],
+      "recall_at_k": {
+        "recall@1": 0.5,
+        "recall@2": 1.0,
+        "recall@3": 1.0
+      },
+      "exact_match": true,
+      "status": "partial",
+      "video_status": "all_found",
+      "video_paths": [
+        {
+          "sign_id": "like",
+          "video_path": "backend/videos/like.mp4",
+          "file_exists": true
+        },
+        {
+          "sign_id": "chocolate",
+          "video_path": "backend/videos/chocolate.mp4",
+          "file_exists": true
+        }
+      ],
+      "missing_video_ids": [],
+      "latency_ms": 269.27
+    },
+    {
+      "id": "D02",
+      "category": "direct",
+      "text": "أغلق النافذة",
+      "expected_sign_ids": [
+        "close",
+        "window"
+      ],
+      "ranked_sign_ids": [
+        "close"
+      ],
+      "top_1_sign_ids": [
+        "close"
+      ],
+      "top_2_sign_ids": [
+        "close"
+      ],
+      "top_3_sign_ids": [
+        "close"
+      ],
+      "recall_at_k": {
+        "recall@1": 0.5,
+        "recall@2": 0.5,
+        "recall@3": 0.5
+      },
+      "exact_match": false,
+      "status": "partial",
+      "video_status": "all_found",
+      "video_paths": [
+        {
+          "sign_id": "close",
+          "video_path": "backend/videos/close.mp4",
+          "file_exists": true
+        }
+      ],
+      "missing_video_ids": [],
+      "latency_ms": 222.49
+    },
+    {
+      "id": "D03",
+      "category": "direct",
+      "text": "أمي سعيدة اليوم",
+      "expected_sign_ids": [
+        "happy",
+        "mom"
+      ],
+      "ranked_sign_ids": [
+        "mom",
+        "happy"
+      ],
+      "top_1_sign_ids": [
+        "mom"
+      ],
+      "top_2_sign_ids": [
+        "mom",
+        "happy"
+      ],
+      "top_3_sign_ids": [
+        "mom",
+        "happy"
+      ],
+      "recall_at_k": {
+        "recall@1": 0.5,
+        "recall@2": 1.0,
+        "recall@3": 1.0
+      },
+      "exact_match": true,
+      "status": "partial",
+      "video_status": "all_found",
+      "video_paths": [
+        {
+          "sign_id": "mom",
+          "video_path": "backend/videos/mom.mp4",
+          "file_exists": true
+        },
+        {
+          "sign_id": "happy",
+          "video_path": "backend/videos/happy.mp4",
+          "file_exists": true
+        }
+      ],
+      "missing_video_ids": [],
+      "latency_ms": 272.15
+    },
+    {
+      "id": "D04",
+      "category": "direct",
+      "text": "اعطيني هدية",
+      "expected_sign_ids": [
+        "gift",
+        "give"
+      ],
+      "ranked_sign_ids": [
+        "give",
+        "gift"
+      ],
+      "top_1_sign_ids": [
+        "give"
+      ],
+      "top_2_sign_ids": [
+        "give",
+        "gift"
+      ],
+      "top_3_sign_ids": [
+        "give",
+        "gift"
+      ],
+      "recall_at_k": {
+        "recall@1": 0.5,
+        "recall@2": 1.0,
+        "recall@3": 1.0
+      },
+      "exact_match": true,
+      "status": "success",
+      "video_status": "all_found",
+      "video_paths": [
+        {
+          "sign_id": "give",
+          "video_path": "backend/videos/give.mp4",
+          "file_exists": true
+        },
+        {
+          "sign_id": "gift",
+          "video_path": "backend/videos/gift.mp4",
+          "file_exists": true
+        }
+      ],
+      "missing_video_ids": [],
+      "latency_ms": 178.02
+    },
+    {
+      "id": "D05",
+      "category": "direct",
+      "text": "اسمع صوت الطائر",
+      "expected_sign_ids": [
+        "bird",
+        "hear-sound"
+      ],
+      "ranked_sign_ids": [
+        "hear-sound"
+      ],
+      "top_1_sign_ids": [
+        "hear-sound"
+      ],
+      "top_2_sign_ids": [
+        "hear-sound"
+      ],
+      "top_3_sign_ids": [
+        "hear-sound"
+      ],
+      "recall_at_k": {
+        "recall@1": 0.5,
+        "recall@2": 0.5,
+        "recall@3": 0.5
+      },
+      "exact_match": false,
+      "status": "partial",
+      "video_status": "all_found",
+      "video_paths": [
+        {
+          "sign_id": "hear-sound",
+          "video_path": "backend/videos/hear-sound.mp4",
+          "file_exists": true
+        }
+      ],
+      "missing_video_ids": [],
+      "latency_ms": 218.34
+    },
+    {
+      "id": "D06",
+      "category": "direct",
+      "text": "الطفل يبكي",
+      "expected_sign_ids": [
+        "child",
+        "cry"
+      ],
+      "ranked_sign_ids": [
+        "cry"
+      ],
+      "top_1_sign_ids": [
+        "cry"
+      ],
+      "top_2_sign_ids": [
+        "cry"
+      ],
+      "top_3_sign_ids": [
+        "cry"
+      ],
+      "recall_at_k": {
+        "recall@1": 0.5,
+        "recall@2": 0.5,
+        "recall@3": 0.5
+      },
+      "exact_match": false,
+      "status": "partial",
+      "video_status": "all_found",
+      "video_paths": [
+        {
+          "sign_id": "cry",
+          "video_path": "backend/videos/cry.mp4",
+          "file_exists": true
+        }
+      ],
+      "missing_video_ids": [],
+      "latency_ms": 163.45
+    },
+    {
+      "id": "D07",
+      "category": "direct",
+      "text": "أريد كوب ماء",
+      "expected_sign_ids": [
+        "glass",
+        "water"
+      ],
+      "ranked_sign_ids": [
+        "glass",
+        "water"
+      ],
+      "top_1_sign_ids": [
+        "glass"
+      ],
+      "top_2_sign_ids": [
+        "glass",
+        "water"
+      ],
+      "top_3_sign_ids": [
+        "glass",
+        "water"
+      ],
+      "recall_at_k": {
+        "recall@1": 0.5,
+        "recall@2": 1.0,
+        "recall@3": 1.0
+      },
+      "exact_match": true,
+      "status": "success",
+      "video_status": "all_found",
+      "video_paths": [
+        {
+          "sign_id": "glass",
+          "video_path": "backend/videos/glass.mp4",
+          "file_exists": true
+        },
+        {
+          "sign_id": "water",
+          "video_path": "backend/videos/water.mp4",
+          "file_exists": true
+        }
+      ],
+      "missing_video_ids": [],
+      "latency_ms": 201.11
+    },
+    {
+      "id": "D08",
+      "category": "direct",
+      "text": "وين السيارة؟",
+      "expected_sign_ids": [
+        "car",
+        "where"
+      ],
+      "ranked_sign_ids": [
+        "where",
+        "car"
+      ],
+      "top_1_sign_ids": [
+        "where"
+      ],
+      "top_2_sign_ids": [
+        "where",
+        "car"
+      ],
+      "top_3_sign_ids": [
+        "where",
+        "car"
+      ],
+      "recall_at_k": {
+        "recall@1": 0.5,
+        "recall@2": 1.0,
+        "recall@3": 1.0
+      },
+      "exact_match": true,
+      "status": "partial",
+      "video_status": "all_found",
+      "video_paths": [
+        {
+          "sign_id": "where",
+          "video_path": "backend/videos/where.mp4",
+          "file_exists": true
+        },
+        {
+          "sign_id": "car",
+          "video_path": "backend/videos/car.mp4",
+          "file_exists": true
+        }
+      ],
+      "missing_video_ids": [],
+      "latency_ms": 180.59
+    },
+    {
+      "id": "D09",
+      "category": "direct",
+      "text": "أنا جوعانة وبدي بوظة",
+      "expected_sign_ids": [
+        "hungry",
+        "ice-cream"
+      ],
+      "ranked_sign_ids": [
+        "hungry",
+        "ice-cream"
+      ],
+      "top_1_sign_ids": [
+        "hungry"
+      ],
+      "top_2_sign_ids": [
+        "hungry",
+        "ice-cream"
+      ],
+      "top_3_sign_ids": [
+        "hungry",
+        "ice-cream"
+      ],
+      "recall_at_k": {
+        "recall@1": 0.5,
+        "recall@2": 1.0,
+        "recall@3": 1.0
+      },
+      "exact_match": true,
+      "status": "success",
+      "video_status": "all_found",
+      "video_paths": [
+        {
+          "sign_id": "hungry",
+          "video_path": "backend/videos/hungry.mp4",
+          "file_exists": true
+        },
+        {
+          "sign_id": "ice-cream",
+          "video_path": "backend/videos/ice-cream.mp4",
+          "file_exists": true
+        }
+      ],
+      "missing_video_ids": [],
+      "latency_ms": 304.69
+    },
+    {
+      "id": "D10",
+      "category": "direct",
+      "text": "شكراً، مع السلامة",
+      "expected_sign_ids": [
+        "bye",
+        "thankyou"
+      ],
+      "ranked_sign_ids": [
+        "thankyou",
+        "bye"
+      ],
+      "top_1_sign_ids": [
+        "thankyou"
+      ],
+      "top_2_sign_ids": [
+        "thankyou",
+        "bye"
+      ],
+      "top_3_sign_ids": [
+        "thankyou",
+        "bye"
+      ],
+      "recall_at_k": {
+        "recall@1": 0.5,
+        "recall@2": 1.0,
+        "recall@3": 1.0
+      },
+      "exact_match": true,
+      "status": "success",
+      "video_status": "all_found",
+      "video_paths": [
+        {
+          "sign_id": "thankyou",
+          "video_path": "backend/videos/thankyou.mp4",
+          "file_exists": true
+        },
+        {
+          "sign_id": "bye",
+          "video_path": "backend/videos/bye.mp4",
+          "file_exists": true
+        }
+      ],
+      "missing_video_ids": [],
+      "latency_ms": 260.59
+    },
+    {
+      "id": "S01",
+      "category": "semantic",
+      "text": "أود القيام برحلة عبر الأجواء",
+      "expected_sign_ids": [
+        "airplane"
+      ],
+      "ranked_sign_ids": [],
+      "top_1_sign_ids": [],
+      "top_2_sign_ids": [],
+      "top_3_sign_ids": [],
+      "recall_at_k": {
+        "recall@1": 0.0,
+        "recall@2": 0.0,
+        "recall@3": 0.0
+      },
+      "exact_match": false,
+      "status": "not_found",
+      "video_status": "not_applicable",
+      "video_paths": [],
+      "missing_video_ids": [],
+      "latency_ms": 285.07
+    },
+    {
+      "id": "S02",
+      "category": "semantic",
+      "text": "يغمرني الابتهاج اليوم",
+      "expected_sign_ids": [
+        "happy"
+      ],
+      "ranked_sign_ids": [
+        "chin"
+      ],
+      "top_1_sign_ids": [
+        "chin"
+      ],
+      "top_2_sign_ids": [
+        "chin"
+      ],
+      "top_3_sign_ids": [
+        "chin"
+      ],
+      "recall_at_k": {
+        "recall@1": 0.0,
+        "recall@2": 0.0,
+        "recall@3": 0.0
+      },
+      "exact_match": false,
+      "status": "partial",
+      "video_status": "all_found",
+      "video_paths": [
+        {
+          "sign_id": "chin",
+          "video_path": "backend/videos/chin.mp4",
+          "file_exists": true
+        }
+      ],
+      "missing_video_ids": [],
+      "latency_ms": 243.24
+    },
+    {
+      "id": "S03",
+      "category": "semantic",
+      "text": "أشعر بالحنق من هذا التصرف",
+      "expected_sign_ids": [
+        "mad"
+      ],
+      "ranked_sign_ids": [
+        "who"
+      ],
+      "top_1_sign_ids": [
+        "who"
+      ],
+      "top_2_sign_ids": [
+        "who"
+      ],
+      "top_3_sign_ids": [
+        "who"
+      ],
+      "recall_at_k": {
+        "recall@1": 0.0,
+        "recall@2": 0.0,
+        "recall@3": 0.0
+      },
+      "exact_match": false,
+      "status": "partial",
+      "video_status": "all_found",
+      "video_paths": [
+        {
+          "sign_id": "who",
+          "video_path": "backend/videos/who.mp4",
+          "file_exists": true
+        }
+      ],
+      "missing_video_ids": [],
+      "latency_ms": 265.9
+    },
+    {
+      "id": "S04",
+      "category": "semantic",
+      "text": "الطقس شديد السخونة اليوم",
+      "expected_sign_ids": [
+        "hot2"
+      ],
+      "ranked_sign_ids": [
+        "hot2"
+      ],
+      "top_1_sign_ids": [
+        "hot2"
+      ],
+      "top_2_sign_ids": [
+        "hot2"
+      ],
+      "top_3_sign_ids": [
+        "hot2"
+      ],
+      "recall_at_k": {
+        "recall@1": 1.0,
+        "recall@2": 1.0,
+        "recall@3": 1.0
+      },
+      "exact_match": true,
+      "status": "partial",
+      "video_status": "all_found",
+      "video_paths": [
+        {
+          "sign_id": "hot2",
+          "video_path": "backend/videos/hot2.mp4",
+          "file_exists": true
+        }
+      ],
+      "missing_video_ids": [],
+      "latency_ms": 268.81
+    },
+    {
+      "id": "S05",
+      "category": "semantic",
+      "text": "أوشك أن أغفو من التعب",
+      "expected_sign_ids": [
+        "sleepy"
+      ],
+      "ranked_sign_ids": [
+        "who"
+      ],
+      "top_1_sign_ids": [
+        "who"
+      ],
+      "top_2_sign_ids": [
+        "who"
+      ],
+      "top_3_sign_ids": [
+        "who"
+      ],
+      "recall_at_k": {
+        "recall@1": 0.0,
+        "recall@2": 0.0,
+        "recall@3": 0.0
+      },
+      "exact_match": false,
+      "status": "partial",
+      "video_status": "all_found",
+      "video_paths": [
+        {
+          "sign_id": "who",
+          "video_path": "backend/videos/who.mp4",
+          "file_exists": true
+        }
+      ],
+      "missing_video_ids": [],
+      "latency_ms": 227.14
+    },
+    {
+      "id": "S06",
+      "category": "semantic",
+      "text": "أرغب في المكوث هنا قليلًا",
+      "expected_sign_ids": [
+        "stay"
+      ],
+      "ranked_sign_ids": [
+        "stay"
+      ],
+      "top_1_sign_ids": [
+        "stay"
+      ],
+      "top_2_sign_ids": [
+        "stay"
+      ],
+      "top_3_sign_ids": [
+        "stay"
+      ],
+      "recall_at_k": {
+        "recall@1": 1.0,
+        "recall@2": 1.0,
+        "recall@3": 1.0
+      },
+      "exact_match": true,
+      "status": "partial",
+      "video_status": "all_found",
+      "video_paths": [
+        {
+          "sign_id": "stay",
+          "video_path": "backend/videos/stay.mp4",
+          "file_exists": true
+        }
+      ],
+      "missing_video_ids": [],
+      "latency_ms": 282.02
+    },
+    {
+      "id": "S07",
+      "category": "semantic",
+      "text": "اندلعت ألسنة اللهب في المبنى",
+      "expected_sign_ids": [
+        "fire"
+      ],
+      "ranked_sign_ids": [],
+      "top_1_sign_ids": [],
+      "top_2_sign_ids": [],
+      "top_3_sign_ids": [],
+      "recall_at_k": {
+        "recall@1": 0.0,
+        "recall@2": 0.0,
+        "recall@3": 0.0
+      },
+      "exact_match": false,
+      "status": "not_found",
+      "video_status": "not_applicable",
+      "video_paths": [],
+      "missing_video_ids": [],
+      "latency_ms": 394.77
+    },
+    {
+      "id": "S08",
+      "category": "semantic",
+      "text": "تراكمت الثلوج على قمم الجبال",
+      "expected_sign_ids": [
+        "snow"
+      ],
+      "ranked_sign_ids": [
+        "snow"
+      ],
+      "top_1_sign_ids": [
+        "snow"
+      ],
+      "top_2_sign_ids": [
+        "snow"
+      ],
+      "top_3_sign_ids": [
+        "snow"
+      ],
+      "recall_at_k": {
+        "recall@1": 1.0,
+        "recall@2": 1.0,
+        "recall@3": 1.0
+      },
+      "exact_match": true,
+      "status": "partial",
+      "video_status": "all_found",
+      "video_paths": [
+        {
+          "sign_id": "snow",
+          "video_path": "backend/videos/snow.mp4",
+          "file_exists": true
+        }
+      ],
+      "missing_video_ids": [],
+      "latency_ms": 310.37
+    },
+    {
+      "id": "S09",
+      "category": "semantic",
+      "text": "أريد إجراء محادثة هاتفية",
+      "expected_sign_ids": [
+        "callonphone"
+      ],
+      "ranked_sign_ids": [
+        "talk"
+      ],
+      "top_1_sign_ids": [
+        "talk"
+      ],
+      "top_2_sign_ids": [
+        "talk"
+      ],
+      "top_3_sign_ids": [
+        "talk"
+      ],
+      "recall_at_k": {
+        "recall@1": 0.0,
+        "recall@2": 0.0,
+        "recall@3": 0.0
+      },
+      "exact_match": false,
+      "status": "partial",
+      "video_status": "all_found",
+      "video_paths": [
+        {
+          "sign_id": "talk",
+          "video_path": "backend/videos/talk.mp4",
+          "file_exists": true
+        }
+      ],
+      "missing_video_ids": [],
+      "latency_ms": 303.56
+    },
+    {
+      "id": "S10",
+      "category": "semantic",
+      "text": "أحتاج وسيلة نقل جوية",
+      "expected_sign_ids": [
+        "airplane"
+      ],
+      "ranked_sign_ids": [],
+      "top_1_sign_ids": [],
+      "top_2_sign_ids": [],
+      "top_3_sign_ids": [],
+      "recall_at_k": {
+        "recall@1": 0.0,
+        "recall@2": 0.0,
+        "recall@3": 0.0
+      },
+      "exact_match": false,
+      "status": "not_found",
+      "video_status": "not_applicable",
+      "video_paths": [],
+      "missing_video_ids": [],
+      "latency_ms": 285.52
+    },
+    {
+      "id": "M01",
+      "category": "mixed",
+      "text": "أحب الشوكولاتة ويغمرني الابتهاج",
+      "expected_sign_ids": [
+        "chocolate",
+        "happy",
+        "like"
+      ],
+      "ranked_sign_ids": [
+        "like",
+        "chocolate"
+      ],
+      "top_1_sign_ids": [
+        "like"
+      ],
+      "top_2_sign_ids": [
+        "like",
+        "chocolate"
+      ],
+      "top_3_sign_ids": [
+        "like",
+        "chocolate"
+      ],
+      "recall_at_k": {
+        "recall@1": 0.3333333333333333,
+        "recall@2": 0.6666666666666666,
+        "recall@3": 0.6666666666666666
+      },
+      "exact_match": false,
+      "status": "partial",
+      "video_status": "all_found",
+      "video_paths": [
+        {
+          "sign_id": "like",
+          "video_path": "backend/videos/like.mp4",
+          "file_exists": true
+        },
+        {
+          "sign_id": "chocolate",
+          "video_path": "backend/videos/chocolate.mp4",
+          "file_exists": true
+        }
+      ],
+      "missing_video_ids": [],
+      "latency_ms": 405.09
+    },
+    {
+      "id": "M02",
+      "category": "mixed",
+      "text": "أغلق النافذة لأن الطقس شديد السخونة",
+      "expected_sign_ids": [
+        "close",
+        "hot2",
+        "window"
+      ],
+      "ranked_sign_ids": [
+        "close",
+        "because",
+        "hot2",
+        "window"
+      ],
+      "top_1_sign_ids": [
+        "close"
+      ],
+      "top_2_sign_ids": [
+        "close",
+        "because"
+      ],
+      "top_3_sign_ids": [
+        "close",
+        "because",
+        "hot2"
+      ],
+      "recall_at_k": {
+        "recall@1": 0.3333333333333333,
+        "recall@2": 0.3333333333333333,
+        "recall@3": 0.6666666666666666
+      },
+      "exact_match": false,
+      "status": "partial",
+      "video_status": "all_found",
+      "video_paths": [
+        {
+          "sign_id": "close",
+          "video_path": "backend/videos/close.mp4",
+          "file_exists": true
+        },
+        {
+          "sign_id": "because",
+          "video_path": "backend/videos/because.mp4",
+          "file_exists": true
+        },
+        {
+          "sign_id": "hot2",
+          "video_path": "backend/videos/hot2.mp4",
+          "file_exists": true
+        },
+        {
+          "sign_id": "window",
+          "video_path": "backend/videos/window.mp4",
+          "file_exists": true
+        }
+      ],
+      "missing_video_ids": [],
+      "latency_ms": 461.51
+    },
+    {
+      "id": "M03",
+      "category": "mixed",
+      "text": "أمي سعيدة وتريد إجراء محادثة هاتفية",
+      "expected_sign_ids": [
+        "callonphone",
+        "happy",
+        "mom"
+      ],
+      "ranked_sign_ids": [
+        "mom",
+        "happy",
+        "talk"
+      ],
+      "top_1_sign_ids": [
+        "mom"
+      ],
+      "top_2_sign_ids": [
+        "mom",
+        "happy"
+      ],
+      "top_3_sign_ids": [
+        "mom",
+        "happy",
+        "talk"
+      ],
+      "recall_at_k": {
+        "recall@1": 0.3333333333333333,
+        "recall@2": 0.6666666666666666,
+        "recall@3": 0.6666666666666666
+      },
+      "exact_match": false,
+      "status": "partial",
+      "video_status": "all_found",
+      "video_paths": [
+        {
+          "sign_id": "mom",
+          "video_path": "backend/videos/mom.mp4",
+          "file_exists": true
+        },
+        {
+          "sign_id": "happy",
+          "video_path": "backend/videos/happy.mp4",
+          "file_exists": true
+        },
+        {
+          "sign_id": "talk",
+          "video_path": "backend/videos/talk.mp4",
+          "file_exists": true
+        }
+      ],
+      "missing_video_ids": [],
+      "latency_ms": 433.17
+    },
+    {
+      "id": "M04",
+      "category": "mixed",
+      "text": "اسمع صوتًا وأوشك أن أغفو",
+      "expected_sign_ids": [
+        "hear-sound",
+        "sleepy"
+      ],
+      "ranked_sign_ids": [
+        "hear-sound"
+      ],
+      "top_1_sign_ids": [
+        "hear-sound"
+      ],
+      "top_2_sign_ids": [
+        "hear-sound"
+      ],
+      "top_3_sign_ids": [
+        "hear-sound"
+      ],
+      "recall_at_k": {
+        "recall@1": 0.5,
+        "recall@2": 0.5,
+        "recall@3": 0.5
+      },
+      "exact_match": false,
+      "status": "partial",
+      "video_status": "all_found",
+      "video_paths": [
+        {
+          "sign_id": "hear-sound",
+          "video_path": "backend/videos/hear-sound.mp4",
+          "file_exists": true
+        }
+      ],
+      "missing_video_ids": [],
+      "latency_ms": 332.99
+    },
+    {
+      "id": "M05",
+      "category": "mixed",
+      "text": "أريد كوب ماء ووسيلة نقل جوية",
+      "expected_sign_ids": [
+        "airplane",
+        "glass",
+        "water"
+      ],
+      "ranked_sign_ids": [
+        "glass",
+        "water"
+      ],
+      "top_1_sign_ids": [
+        "glass"
+      ],
+      "top_2_sign_ids": [
+        "glass",
+        "water"
+      ],
+      "top_3_sign_ids": [
+        "glass",
+        "water"
+      ],
+      "recall_at_k": {
+        "recall@1": 0.3333333333333333,
+        "recall@2": 0.6666666666666666,
+        "recall@3": 0.6666666666666666
+      },
+      "exact_match": false,
+      "status": "partial",
+      "video_status": "all_found",
+      "video_paths": [
+        {
+          "sign_id": "glass",
+          "video_path": "backend/videos/glass.mp4",
+          "file_exists": true
+        },
+        {
+          "sign_id": "water",
+          "video_path": "backend/videos/water.mp4",
+          "file_exists": true
+        }
+      ],
+      "missing_video_ids": [],
+      "latency_ms": 383.77
+    },
+    {
+      "id": "M06",
+      "category": "mixed",
+      "text": "اعطيني هدية وسأقول شكرًا",
+      "expected_sign_ids": [
+        "gift",
+        "give",
+        "thankyou"
+      ],
+      "ranked_sign_ids": [
+        "give",
+        "gift",
+        "thankyou"
+      ],
+      "top_1_sign_ids": [
+        "give"
+      ],
+      "top_2_sign_ids": [
+        "give",
+        "gift"
+      ],
+      "top_3_sign_ids": [
+        "give",
+        "gift",
+        "thankyou"
+      ],
+      "recall_at_k": {
+        "recall@1": 0.3333333333333333,
+        "recall@2": 0.6666666666666666,
+        "recall@3": 1.0
+      },
+      "exact_match": true,
+      "status": "partial",
+      "video_status": "all_found",
+      "video_paths": [
+        {
+          "sign_id": "give",
+          "video_path": "backend/videos/give.mp4",
+          "file_exists": true
+        },
+        {
+          "sign_id": "gift",
+          "video_path": "backend/videos/gift.mp4",
+          "file_exists": true
+        },
+        {
+          "sign_id": "thankyou",
+          "video_path": "backend/videos/thankyou.mp4",
+          "file_exists": true
+        }
+      ],
+      "missing_video_ids": [],
+      "latency_ms": 293.06
+    },
+    {
+      "id": "M07",
+      "category": "mixed",
+      "text": "الطفل يقفز بجانب السيارة",
+      "expected_sign_ids": [
+        "beside",
+        "car",
+        "child",
+        "jump"
+      ],
+      "ranked_sign_ids": [
+        "jump",
+        "beside"
+      ],
+      "top_1_sign_ids": [
+        "jump"
+      ],
+      "top_2_sign_ids": [
+        "jump",
+        "beside"
+      ],
+      "top_3_sign_ids": [
+        "jump",
+        "beside"
+      ],
+      "recall_at_k": {
+        "recall@1": 0.25,
+        "recall@2": 0.5,
+        "recall@3": 0.5
+      },
+      "exact_match": false,
+      "status": "partial",
+      "video_status": "all_found",
+      "video_paths": [
+        {
+          "sign_id": "jump",
+          "video_path": "backend/videos/jump.mp4",
+          "file_exists": true
+        },
+        {
+          "sign_id": "beside",
+          "video_path": "backend/videos/beside.mp4",
+          "file_exists": true
+        }
+      ],
+      "missing_video_ids": [],
+      "latency_ms": 375.35
+    },
+    {
+      "id": "M08",
+      "category": "mixed",
+      "text": "أنا جوعانة وأريد مثلجات",
+      "expected_sign_ids": [
+        "hungry",
+        "ice-cream"
+      ],
+      "ranked_sign_ids": [
+        "hungry",
+        "ice-cream"
+      ],
+      "top_1_sign_ids": [
+        "hungry"
+      ],
+      "top_2_sign_ids": [
+        "hungry",
+        "ice-cream"
+      ],
+      "top_3_sign_ids": [
+        "hungry",
+        "ice-cream"
+      ],
+      "recall_at_k": {
+        "recall@1": 0.5,
+        "recall@2": 1.0,
+        "recall@3": 1.0
+      },
+      "exact_match": true,
+      "status": "success",
+      "video_status": "all_found",
+      "video_paths": [
+        {
+          "sign_id": "hungry",
+          "video_path": "backend/videos/hungry.mp4",
+          "file_exists": true
+        },
+        {
+          "sign_id": "ice-cream",
+          "video_path": "backend/videos/ice-cream.mp4",
+          "file_exists": true
+        }
+      ],
+      "missing_video_ids": [],
+      "latency_ms": 368.73
+    },
+    {
+      "id": "M09",
+      "category": "mixed",
+      "text": "أريد البقاء في المنزل وإغلاق النافذة",
+      "expected_sign_ids": [
+        "close",
+        "home",
+        "stay",
+        "window"
+      ],
+      "ranked_sign_ids": [
+        "close"
+      ],
+      "top_1_sign_ids": [
+        "close"
+      ],
+      "top_2_sign_ids": [
+        "close"
+      ],
+      "top_3_sign_ids": [
+        "close"
+      ],
+      "recall_at_k": {
+        "recall@1": 0.25,
+        "recall@2": 0.25,
+        "recall@3": 0.25
+      },
+      "exact_match": false,
+      "status": "partial",
+      "video_status": "all_found",
+      "video_paths": [
+        {
+          "sign_id": "close",
+          "video_path": "backend/videos/close.mp4",
+          "file_exists": true
+        }
+      ],
+      "missing_video_ids": [],
+      "latency_ms": 299.5
+    },
+    {
+      "id": "M10",
+      "category": "mixed",
+      "text": "الطائر يقفز فوق الشجرة واللون أزرق",
+      "expected_sign_ids": [
+        "bird",
+        "blue",
+        "jump",
+        "tree",
+        "up"
+      ],
+      "ranked_sign_ids": [
+        "jump",
+        "up",
+        "tree",
+        "blue"
+      ],
+      "top_1_sign_ids": [
+        "jump"
+      ],
+      "top_2_sign_ids": [
+        "jump",
+        "up"
+      ],
+      "top_3_sign_ids": [
+        "jump",
+        "up",
+        "tree"
+      ],
+      "recall_at_k": {
+        "recall@1": 0.2,
+        "recall@2": 0.4,
+        "recall@3": 0.6
+      },
+      "exact_match": false,
+      "status": "partial",
+      "video_status": "all_found",
+      "video_paths": [
+        {
+          "sign_id": "jump",
+          "video_path": "backend/videos/jump.mp4",
+          "file_exists": true
+        },
+        {
+          "sign_id": "up",
+          "video_path": "backend/videos/up.mp4",
+          "file_exists": true
+        },
+        {
+          "sign_id": "tree",
+          "video_path": "backend/videos/tree.mp4",
+          "file_exists": true
+        },
+        {
+          "sign_id": "blue",
+          "video_path": "backend/videos/blue.mp4",
+          "file_exists": true
+        }
+      ],
+      "missing_video_ids": [],
+      "latency_ms": 438.95
+    },
+    {
+      "id": "U01",
+      "category": "unsupported",
+      "text": "أريد إصلاح الحاسوب المحمول",
+      "expected_sign_ids": [],
+      "ranked_sign_ids": [],
+      "top_1_sign_ids": [],
+      "top_2_sign_ids": [],
+      "top_3_sign_ids": [],
+      "recall_at_k": {
+        "recall@1": null,
+        "recall@2": null,
+        "recall@3": null
+      },
+      "exact_match": true,
+      "status": "not_found",
+      "video_status": "not_applicable",
+      "video_paths": [],
+      "missing_video_ids": [],
+      "latency_ms": 266.99
+    },
+    {
+      "id": "U02",
+      "category": "unsupported",
+      "text": "أحتاج موعدًا طبيًا في المستشفى",
+      "expected_sign_ids": [],
+      "ranked_sign_ids": [],
+      "top_1_sign_ids": [],
+      "top_2_sign_ids": [],
+      "top_3_sign_ids": [],
+      "recall_at_k": {
+        "recall@1": null,
+        "recall@2": null,
+        "recall@3": null
+      },
+      "exact_match": true,
+      "status": "not_found",
+      "video_status": "not_applicable",
+      "video_paths": [],
+      "missing_video_ids": [],
+      "latency_ms": 285.83
+    },
+    {
+      "id": "U03",
+      "category": "unsupported",
+      "text": "كيف أستأجر شقة صغيرة؟",
+      "expected_sign_ids": [],
+      "ranked_sign_ids": [],
+      "top_1_sign_ids": [],
+      "top_2_sign_ids": [],
+      "top_3_sign_ids": [],
+      "recall_at_k": {
+        "recall@1": null,
+        "recall@2": null,
+        "recall@3": null
+      },
+      "exact_match": true,
+      "status": "not_found",
+      "video_status": "not_applicable",
+      "video_paths": [],
+      "missing_video_ids": [],
+      "latency_ms": 282.58
+    },
+    {
+      "id": "U04",
+      "category": "unsupported",
+      "text": "أريد دفع فاتورة الكهرباء",
+      "expected_sign_ids": [],
+      "ranked_sign_ids": [],
+      "top_1_sign_ids": [],
+      "top_2_sign_ids": [],
+      "top_3_sign_ids": [],
+      "recall_at_k": {
+        "recall@1": null,
+        "recall@2": null,
+        "recall@3": null
+      },
+      "exact_match": true,
+      "status": "not_found",
+      "video_status": "not_applicable",
+      "video_paths": [],
+      "missing_video_ids": [],
+      "latency_ms": 253.47
+    },
+    {
+      "id": "U05",
+      "category": "unsupported",
+      "text": "أدرس اللغة الفرنسية في الجامعة",
+      "expected_sign_ids": [],
+      "ranked_sign_ids": [],
+      "top_1_sign_ids": [],
+      "top_2_sign_ids": [],
+      "top_3_sign_ids": [],
+      "recall_at_k": {
+        "recall@1": null,
+        "recall@2": null,
+        "recall@3": null
+      },
+      "exact_match": true,
+      "status": "not_found",
+      "video_status": "not_applicable",
+      "video_paths": [],
+      "missing_video_ids": [],
+      "latency_ms": 317.77
+    },
+    {
+      "id": "U06",
+      "category": "unsupported",
+      "text": "كم سعر تذكرة الحافلة؟",
+      "expected_sign_ids": [],
+      "ranked_sign_ids": [],
+      "top_1_sign_ids": [],
+      "top_2_sign_ids": [],
+      "top_3_sign_ids": [],
+      "recall_at_k": {
+        "recall@1": null,
+        "recall@2": null,
+        "recall@3": null
+      },
+      "exact_match": true,
+      "status": "not_found",
+      "video_status": "not_applicable",
+      "video_paths": [],
+      "missing_video_ids": [],
+      "latency_ms": 293.86
+    },
+    {
+      "id": "U07",
+      "category": "unsupported",
+      "text": "أريد إعداد القهوة في المطبخ",
+      "expected_sign_ids": [],
+      "ranked_sign_ids": [],
+      "top_1_sign_ids": [],
+      "top_2_sign_ids": [],
+      "top_3_sign_ids": [],
+      "recall_at_k": {
+        "recall@1": null,
+        "recall@2": null,
+        "recall@3": null
+      },
+      "exact_match": true,
+      "status": "not_found",
+      "video_status": "not_applicable",
+      "video_paths": [],
+      "missing_video_ids": [],
+      "latency_ms": 259.9
+    },
+    {
+      "id": "U08",
+      "category": "unsupported",
+      "text": "أحتاج استشارة قانونية من محامٍ",
+      "expected_sign_ids": [],
+      "ranked_sign_ids": [
+        "who"
+      ],
+      "top_1_sign_ids": [
+        "who"
+      ],
+      "top_2_sign_ids": [
+        "who"
+      ],
+      "top_3_sign_ids": [
+        "who"
+      ],
+      "recall_at_k": {
+        "recall@1": null,
+        "recall@2": null,
+        "recall@3": null
+      },
+      "exact_match": false,
+      "status": "partial",
+      "video_status": "all_found",
+      "video_paths": [
+        {
+          "sign_id": "who",
+          "video_path": "backend/videos/who.mp4",
+          "file_exists": true
+        }
+      ],
+      "missing_video_ids": [],
+      "latency_ms": 448.75
+    },
+    {
+      "id": "U09",
+      "category": "unsupported",
+      "text": "أرغب في طباعة وثيقة رسمية",
+      "expected_sign_ids": [],
+      "ranked_sign_ids": [],
+      "top_1_sign_ids": [],
+      "top_2_sign_ids": [],
+      "top_3_sign_ids": [],
+      "recall_at_k": {
+        "recall@1": null,
+        "recall@2": null,
+        "recall@3": null
+      },
+      "exact_match": true,
+      "status": "not_found",
+      "video_status": "not_applicable",
+      "video_paths": [],
+      "missing_video_ids": [],
+      "latency_ms": 315.67
+    },
+    {
+      "id": "U10",
+      "category": "unsupported",
+      "text": "أحتاج استبدال بطارية الجهاز",
+      "expected_sign_ids": [],
+      "ranked_sign_ids": [],
+      "top_1_sign_ids": [],
+      "top_2_sign_ids": [],
+      "top_3_sign_ids": [],
+      "recall_at_k": {
+        "recall@1": null,
+        "recall@2": null,
+        "recall@3": null
+      },
+      "exact_match": true,
+      "status": "not_found",
+      "video_status": "not_applicable",
+      "video_paths": [],
+      "missing_video_ids": [],
+      "latency_ms": 333.76
+    }
+  ],
+  "evaluation_method": {
+    "ranking_source": "Uses ranked_sign_ids returned by lookup_signs() when present; otherwise uses sign_ids in their returned order.",
+    "hybrid_order": "The current lookup_signs() order is direct/exact matches first in input-text order, followed by accepted semantic matches in the order returned by select_semantic_units() (descending similarity among accepted candidates).",
+    "recall_at_k_definition": "For each supported query: relevant sign IDs within the first K returned IDs divided by the total expected relevant sign IDs.",
+    "macro_recall": "Unweighted mean of per-query Recall@K over supported cases.",
+    "micro_recall": "Total relevant IDs retrieved in top K divided by total expected relevant IDs across supported cases.",
+    "hit_rate": "Fraction of supported queries with at least one relevant ID within the first K returned IDs.",
+    "unsupported_handling": "Cases with an empty expected_sign_ids list are excluded from Recall@K and evaluated separately using correct rejection rate."
+  },
+  "notes": [
+    "Gold labels are provisional and should be reviewed against the intended sign-language vocabulary.",
+    "The 40 cases are a proposed evaluation set; do not tune thresholds on this set and then report it as an untouched final test set.",
+    "Recall@K is computed over the ordered final IDs returned by the hybrid lookup pipeline, not over every raw semantic_search candidate.",
+    "The ranked output uses exact/direct matches first and accepted semantic matches afterward; it is a hybrid retrieval order, not a globally calibrated cosine-similarity ranking across all IDs.",
+    "Latency excludes model and embedding initialization because these are loaded when sign_lookup is imported.",
+    "Video evaluation checks file existence only; it does not play videos.",
+    "Playback should be tested separately through the API/frontend."
+  ]
+}

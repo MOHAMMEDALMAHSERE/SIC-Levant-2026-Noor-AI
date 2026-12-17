@@ -1,0 +1,12 @@
+{
+  "temperature": 1.0,
+  "temperature_note": "Validation NLL fit gave T=0.63 (sharpening) on 69 perfectly separated synthetic images; not applied because probes show over-confidence on ambiguous inputs.",
+  "min_confidence": 0.80,
+  "min_confidence_note": "Validation-only search gave 0.54 at 100% selective accuracy; conservative prior 0.80 kept (max of both).",
+  "dark_threshold": 47.91066692721459,
+  "blur_threshold": 200.28640488655338,
+  "threshold_source": "v0.2.0 combined baseline, fitted on train with validation selection (re-fitted identically on 12 Dec 2026)",
+  "too_dark_veto_brightness": 72.0,
+  "veto_note": "train+val: max too_dark brightness 38.0, min usable brightness 61.4",
+  "require_agreement": true
+}

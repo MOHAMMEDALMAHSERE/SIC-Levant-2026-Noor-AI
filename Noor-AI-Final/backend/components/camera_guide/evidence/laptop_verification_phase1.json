@@ -1,0 +1,691 @@
+{
+  "environment": {
+    "status": "ok",
+    "result": {
+      "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+      "torch": "2.14.1+cu126",
+      "torchvision": "0.29.1+cu126",
+      "pillow": "11.3.0",
+      "numpy": "2.2.6",
+      "sklearn": "1.7.2",
+      "scipy": "1.15.3",
+      "cuda": true,
+      "gpu": "NVIDIA GeForce GTX 1650 with Max-Q Design",
+      "threads": 6
+    },
+    "seconds": 26.22
+  },
+  "prepare_data": {
+    "status": "ok",
+    "result": {
+      "archive": "C:\\Users\\moham\\Downloads\\Noor-AI-GCG-Final-Validation\\work\\data\\raw\\bsds\\BSDS300-images.tgz",
+      "archive_sha256": "a5f7d0e49fe135c75518a3543ced24470156fd69305ae77845dff2a5138652b4",
+      "bytes": 22487040
+    },
+    "seconds": 929.88
+  },
+  "manifest_comparison": {
+    "status": "ok",
+    "result": {
+      "rows_new": 663,
+      "rows_private": 663,
+      "identity_equal": true,
+      "png_bytes_identical": 0,
+      "max_abs_brightness_diff": 0.0,
+      "max_rel_laplacian_diff": 2.2265226269805335e-07,
+      "manifest_sha_new": "c9b0730e965b9c914f100de4a1ea59b71ed6c4705705ee72d0b4caaf0ee74be3",
+      "manifest_sha_private": "d05fb479d49e56e9b254e719153eb4e94091f09eb9625ae83597c4d3c2db88ab"
+    },
+    "seconds": 0.02
+  },
+  "baseline_replay": {
+    "status": "ok",
+    "result": {
+      "brightness": {
+        "private_thresholds": [
+          47.91066692721459,
+          0.0
+        ],
+        "refit_thresholds": [
+          47.91066692721459,
+          0.0
+        ],
+        "replay_agree": 294,
+        "n": 294,
+        "metrics_replay": {
+          "n": 294,
+          "accuracy": 0.6666666666666666,
+          "macro_f1": 0.5555555555555555,
+          "per_class_f1": {
+            "usable": 0.6666666666666666,
+            "blurry": 0.0,
+            "too_dark": 1.0
+          },
+          "confusion": [
+            [
+              98,
+              0,
+              0
+            ],
+            [
+              98,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              98
+            ]
+          ]
+        },
+        "metrics_private": 0.6666666666666666
+      },
+      "blur": {
+        "private_thresholds": [
+          0.0,
+          321.50225780856226
+        ],
+        "refit_thresholds": [
+          0.0,
+          321.50225780856226
+        ],
+        "replay_agree": 294,
+        "n": 294,
+        "metrics_replay": {
+          "n": 294,
+          "accuracy": 0.6292517006802721,
+          "macro_f1": 0.5277211637867376,
+          "per_class_f1": {
+            "usable": 0.9405405405405406,
+            "blurry": 0.6426229508196721,
+            "too_dark": 0.0
+          },
+          "confusion": [
+            [
+              87,
+              11,
+              0
+            ],
+            [
+              0,
+              98,
+              0
+            ],
+            [
+              0,
+              98,
+              0
+            ]
+          ]
+        },
+        "metrics_private": 0.6292517006802721
+      },
+      "combined": {
+        "private_thresholds": [
+          47.91066692721459,
+          200.28640488655338
+        ],
+        "refit_thresholds": [
+          47.91066692721459,
+          200.28640488655338
+        ],
+        "replay_agree": 294,
+        "n": 294,
+        "metrics_replay": {
+          "n": 294,
+          "accuracy": 0.9863945578231292,
+          "macro_f1": 0.9863945578231292,
+          "per_class_f1": {
+            "usable": 0.9795918367346939,
+            "blurry": 0.9795918367346939,
+            "too_dark": 1.0
+          },
+          "confusion": [
+            [
+              96,
+              2,
+              0
+            ],
+            [
+              2,
+              96,
+              0
+            ],
+            [
+              0,
+              0,
+              98
+            ]
+          ]
+        },
+        "metrics_private": 0.9863945578231292
+      }
+    },
+    "seconds": 8.82
+  },
+  "checkpoint_replay_cpu": {
+    "status": "ok",
+    "result": {
+      "head": {
+        "n": 294,
+        "label_agree": 294,
+        "max_abs_conf_diff": 8.344650268554688e-07,
+        "metrics": {
+          "n": 294,
+          "accuracy": 0.9421768707482994,
+          "macro_f1": 0.942241334730289,
+          "per_class_f1": {
+            "usable": 0.9381443298969072,
+            "blurry": 0.9693877551020408,
+            "too_dark": 0.9191919191919192
+          },
+          "confusion": [
+            [
+              91,
+              1,
+              6
+            ],
+            [
+              0,
+              95,
+              3
+            ],
+            [
+              5,
+              2,
+              91
+            ]
+          ]
+        },
+        "sha256": "9916f5e8f797312ac6c8886f0eb69b3ea12f1c5fc4ab65773a1b8b069c20e894"
+      },
+      "partial": {
+        "n": 294,
+        "label_agree": 294,
+        "max_abs_conf_diff": 1.1920928955078125e-06,
+        "metrics": {
+          "n": 294,
+          "accuracy": 0.9795918367346939,
+          "macro_f1": 0.9797181393397071,
+          "per_class_f1": {
+            "usable": 0.9791666666666666,
+            "blurry": 0.9896907216494846,
+            "too_dark": 0.9702970297029703
+          },
+          "confusion": [
+            [
+              94,
+              0,
+              4
+            ],
+            [
+              0,
+              96,
+              2
+            ],
+            [
+              0,
+              0,
+              98
+            ]
+          ]
+        },
+        "sha256": "3c05facbf4516f5392b78f010d29d0e3e8ac8b0d11ffbb83ce83eb6e8309bef7"
+      },
+      "selected": {
+        "n": 294,
+        "label_agree": 294,
+        "max_abs_conf_diff": 1.1920928955078125e-06,
+        "metrics": {
+          "n": 294,
+          "accuracy": 0.9795918367346939,
+          "macro_f1": 0.9797181393397071,
+          "per_class_f1": {
+            "usable": 0.9791666666666666,
+            "blurry": 0.9896907216494846,
+            "too_dark": 0.9702970297029703
+          },
+          "confusion": [
+            [
+              94,
+              0,
+              4
+            ],
+            [
+              0,
+              96,
+              2
+            ],
+            [
+              0,
+              0,
+              98
+            ]
+          ]
+        },
+        "sha256": "3c05facbf4516f5392b78f010d29d0e3e8ac8b0d11ffbb83ce83eb6e8309bef7"
+      }
+    },
+    "seconds": 71.42
+  },
+  "checkpoint_replay_gpu": {
+    "status": "ok",
+    "result": {
+      "n": 294,
+      "cpu_gpu_label_agree": 294,
+      "max_abs_conf_diff": 1.0848045349121094e-05
+    },
+    "seconds": 16.38
+  },
+  "pilot_and_real_motion": {
+    "status": "ok",
+    "result": [
+      {
+        "path": "data/processed/pilot/astronaut-original.png",
+        "kind": "original",
+        "label": "usable",
+        "cnn": "usable",
+        "conf": 0.940366804599762,
+        "baseline": "usable"
+      },
+      {
+        "path": "data/processed/pilot/astronaut-gaussian.png",
+        "kind": "gaussian",
+        "label": "blurry",
+        "cnn": "blurry",
+        "conf": 0.9964795708656311,
+        "baseline": "blurry"
+      },
+      {
+        "path": "data/processed/pilot/astronaut-motion.png",
+        "kind": "motion",
+        "label": "blurry",
+        "cnn": "blurry",
+        "conf": 0.9996034502983093,
+        "baseline": "blurry"
+      },
+      {
+        "path": "data/processed/pilot/astronaut-dark.png",
+        "kind": "dark",
+        "label": "too_dark",
+        "cnn": "too_dark",
+        "conf": 0.9977191090583801,
+        "baseline": "too_dark"
+      },
+      {
+        "path": "data/processed/pilot/astronaut-dark_blur.png",
+        "kind": "dark_blur",
+        "label": "too_dark",
+        "cnn": "too_dark",
+        "conf": 0.989750325679779,
+        "baseline": "too_dark"
+      },
+      {
+        "path": "data/processed/pilot/brick-original.png",
+        "kind": "original",
+        "label": "usable",
+        "cnn": "too_dark",
+        "conf": 0.9938978552818298,
+        "baseline": "usable"
+      },
+      {
+        "path": "data/processed/pilot/brick-gaussian.png",
+        "kind": "gaussian",
+        "label": "blurry",
+        "cnn": "too_dark",
+        "conf": 0.8804186582565308,
+        "baseline": "blurry"
+      },
+      {
+        "path": "data/processed/pilot/brick-motion.png",
+        "kind": "motion",
+        "label": "blurry",
+        "cnn": "too_dark",
+        "conf": 0.9928511381149292,
+        "baseline": "blurry"
+      },
+      {
+        "path": "data/processed/pilot/brick-dark.png",
+        "kind": "dark",
+        "label": "too_dark",
+        "cnn": "too_dark",
+        "conf": 0.9998645782470703,
+        "baseline": "too_dark"
+      },
+      {
+        "path": "data/processed/pilot/brick-dark_blur.png",
+        "kind": "dark_blur",
+        "label": "too_dark",
+        "cnn": "too_dark",
+        "conf": 0.9994704127311707,
+        "baseline": "too_dark"
+      },
+      {
+        "path": "data/processed/pilot/camera-original.png",
+        "kind": "original",
+        "label": "usable",
+        "cnn": "usable",
+        "conf": 0.796711266040802,
+        "baseline": "usable"
+      },
+      {
+        "path": "data/processed/pilot/camera-gaussian.png",
+        "kind": "gaussian",
+        "label": "blurry",
+        "cnn": "blurry",
+        "conf": 0.9576929807662964,
+        "baseline": "blurry"
+      },
+      {
+        "path": "data/processed/pilot/camera-motion.png",
+        "kind": "motion",
+        "label": "blurry",
+        "cnn": "blurry",
+        "conf": 0.9370406270027161,
+        "baseline": "blurry"
+      },
+      {
+        "path": "data/processed/pilot/camera-dark.png",
+        "kind": "dark",
+        "label": "too_dark",
+        "cnn": "too_dark",
+        "conf": 0.9964966177940369,
+        "baseline": "too_dark"
+      },
+      {
+        "path": "data/processed/pilot/camera-dark_blur.png",
+        "kind": "dark_blur",
+        "label": "too_dark",
+        "cnn": "too_dark",
+        "conf": 0.9999254941940308,
+        "baseline": "too_dark"
+      },
+      {
+        "path": "data/processed/pilot/chelsea-original.png",
+        "kind": "original",
+        "label": "usable",
+        "cnn": "usable",
+        "conf": 0.8767831325531006,
+        "baseline": "usable"
+      },
+      {
+        "path": "data/processed/pilot/chelsea-gaussian.png",
+        "kind": "gaussian",
+        "label": "blurry",
+        "cnn": "blurry",
+        "conf": 0.9444159865379333,
+        "baseline": "blurry"
+      },
+      {
+        "path": "data/processed/pilot/chelsea-motion.png",
+        "kind": "motion",
+        "label": "blurry",
+        "cnn": "blurry",
+        "conf": 0.6551176905632019,
+        "baseline": "blurry"
+      },
+      {
+        "path": "data/processed/pilot/chelsea-dark.png",
+        "kind": "dark",
+        "label": "too_dark",
+        "cnn": "too_dark",
+        "conf": 0.9874251484870911,
+        "baseline": "too_dark"
+      },
+      {
+        "path": "data/processed/pilot/chelsea-dark_blur.png",
+        "kind": "dark_blur",
+        "label": "too_dark",
+        "cnn": "too_dark",
+        "conf": 0.9849551320075989,
+        "baseline": "too_dark"
+      },
+      {
+        "path": "data/processed/pilot/coffee-original.png",
+        "kind": "original",
+        "label": "usable",
+        "cnn": "usable",
+        "conf": 0.9968339800834656,
+        "baseline": "usable"
+      },
+      {
+        "path": "data/processed/pilot/coffee-gaussian.png",
+        "kind": "gaussian",
+        "label": "blurry",
+        "cnn": "blurry",
+        "conf": 0.7756827473640442,
+        "baseline": "blurry"
+      },
+      {
+        "path": "data/processed/pilot/coffee-motion.png",
+        "kind": "motion",
+        "label": "blurry",
+        "cnn": "usable",
+        "conf": 0.818415641784668,
+        "baseline": "blurry"
+      },
+      {
+        "path": "data/processed/pilot/coffee-dark.png",
+        "kind": "dark",
+        "label": "too_dark",
+        "cnn": "too_dark",
+        "conf": 0.9741184115409851,
+        "baseline": "too_dark"
+      },
+      {
+        "path": "data/processed/pilot/coffee-dark_blur.png",
+        "kind": "dark_blur",
+        "label": "too_dark",
+        "cnn": "too_dark",
+        "conf": 0.9973746538162231,
+        "baseline": "too_dark"
+      },
+      {
+        "path": "data/processed/pilot/grass-original.png",
+        "kind": "original",
+        "label": "usable",
+        "cnn": "too_dark",
+        "conf": 0.7854315042495728,
+        "baseline": "usable"
+      },
+      {
+        "path": "data/processed/pilot/grass-gaussian.png",
+        "kind": "gaussian",
+        "label": "blurry",
+        "cnn": "blurry",
+        "conf": 0.3742402195930481,
+        "baseline": "blurry"
+      },
+      {
+        "path": "data/processed/pilot/grass-motion.png",
+        "kind": "motion",
+        "label": "blurry",
+        "cnn": "blurry",
+        "conf": 0.6152713298797607,
+        "baseline": "blurry"
+      },
+      {
+        "path": "data/processed/pilot/grass-dark.png",
+        "kind": "dark",
+        "label": "too_dark",
+        "cnn": "too_dark",
+        "conf": 0.9999911785125732,
+        "baseline": "too_dark"
+      },
+      {
+        "path": "data/processed/pilot/grass-dark_blur.png",
+        "kind": "dark_blur",
+        "label": "too_dark",
+        "cnn": "too_dark",
+        "conf": 0.997962474822998,
+        "baseline": "too_dark"
+      },
+      {
+        "path": "data/processed/pilot/gravel-original.png",
+        "kind": "original",
+        "label": "usable",
+        "cnn": "usable",
+        "conf": 0.5282192826271057,
+        "baseline": "usable"
+      },
+      {
+        "path": "data/processed/pilot/gravel-gaussian.png",
+        "kind": "gaussian",
+        "label": "blurry",
+        "cnn": "too_dark",
+        "conf": 0.7245864272117615,
+        "baseline": "blurry"
+      },
+      {
+        "path": "data/processed/pilot/gravel-motion.png",
+        "kind": "motion",
+        "label": "blurry",
+        "cnn": "too_dark",
+        "conf": 0.8167914748191833,
+        "baseline": "usable"
+      },
+      {
+        "path": "data/processed/pilot/gravel-dark.png",
+        "kind": "dark",
+        "label": "too_dark",
+        "cnn": "too_dark",
+        "conf": 0.9996968507766724,
+        "baseline": "too_dark"
+      },
+      {
+        "path": "data/processed/pilot/gravel-dark_blur.png",
+        "kind": "dark_blur",
+        "label": "too_dark",
+        "cnn": "too_dark",
+        "conf": 0.9973371624946594,
+        "baseline": "too_dark"
+      },
+      {
+        "path": "data/processed/pilot/rocket-original.png",
+        "kind": "original",
+        "label": "usable",
+        "cnn": "usable",
+        "conf": 0.5449811220169067,
+        "baseline": "usable"
+      },
+      {
+        "path": "data/processed/pilot/rocket-gaussian.png",
+        "kind": "gaussian",
+        "label": "blurry",
+        "cnn": "blurry",
+        "conf": 0.9868780970573425,
+        "baseline": "blurry"
+      },
+      {
+        "path": "data/processed/pilot/rocket-motion.png",
+        "kind": "motion",
+        "label": "blurry",
+        "cnn": "blurry",
+        "conf": 0.7584537863731384,
+        "baseline": "blurry"
+      },
+      {
+        "path": "data/processed/pilot/rocket-dark.png",
+        "kind": "dark",
+        "label": "too_dark",
+        "cnn": "too_dark",
+        "conf": 0.9781086444854736,
+        "baseline": "too_dark"
+      },
+      {
+        "path": "data/processed/pilot/rocket-dark_blur.png",
+        "kind": "dark_blur",
+        "label": "too_dark",
+        "cnn": "too_dark",
+        "conf": 0.9905515909194946,
+        "baseline": "too_dark"
+      },
+      {
+        "path": "data/processed/pilot/text-original.png",
+        "kind": "original",
+        "label": "usable",
+        "cnn": "too_dark",
+        "conf": 0.9986030459403992,
+        "baseline": "blurry"
+      },
+      {
+        "path": "data/processed/pilot/text-gaussian.png",
+        "kind": "gaussian",
+        "label": "blurry",
+        "cnn": "too_dark",
+        "conf": 0.9982007741928101,
+        "baseline": "blurry"
+      },
+      {
+        "path": "data/processed/pilot/text-motion.png",
+        "kind": "motion",
+        "label": "blurry",
+        "cnn": "too_dark",
+        "conf": 0.8824120759963989,
+        "baseline": "blurry"
+      },
+      {
+        "path": "data/processed/pilot/text-dark.png",
+        "kind": "dark",
+        "label": "too_dark",
+        "cnn": "too_dark",
+        "conf": 0.999984860420227,
+        "baseline": "too_dark"
+      },
+      {
+        "path": "data/processed/pilot/text-dark_blur.png",
+        "kind": "dark_blur",
+        "label": "too_dark",
+        "cnn": "too_dark",
+        "conf": 0.9999895095825195,
+        "baseline": "too_dark"
+      },
+      {
+        "path": "data/processed/pilot/clock_motion-real_motion.png",
+        "kind": "real_motion",
+        "label": "blurry",
+        "cnn": "too_dark",
+        "conf": 0.8691628575325012,
+        "baseline": "blurry"
+      }
+    ],
+    "seconds": 1.75
+  },
+  "timing": {
+    "status": "ok",
+    "result": {
+      "cpu_2t": {
+        "load_s": 0.11637709999922663,
+        "first_s": 0.01790409999921394,
+        "n": 100,
+        "median_ms": 17.14960000026622,
+        "p95_ms": 18.916400000307476,
+        "bytes_e2e_median_ms": 23.12089999941236,
+        "bytes_e2e_p95_ms": 25.134800000159885,
+        "rss_delta_mb": 6.684672,
+        "rss_mb": 754.876416,
+        "gpu_mem_mb": null
+      },
+      "cuda": {
+        "load_s": 0.15149410000049102,
+        "first_s": 0.01801500000146916,
+        "n": 100,
+        "median_ms": 18.287599999894155,
+        "p95_ms": 29.42859999893699,
+        "bytes_e2e_median_ms": 24.353799999516923,
+        "bytes_e2e_p95_ms": 35.93449999971199,
+        "rss_delta_mb": 0.098304,
+        "rss_mb": 754.97472,
+        "gpu_mem_mb": 17.323008
+      }
+    },
+    "seconds": 14.03
+  },
+  "original_unit_tests": {
+    "status": "failed",
+    "error": "FileNotFoundError(2, 'The system cannot find the path specified')",
+    "trace": "Traceback (most recent call last):\n  File \"C:\\Users\\moham\\Downloads\\Noor-AI-GCG-Final-Validation\\verify_gcg.py\", line 28, in deco\n    R[name] = dict(status=\"ok\", result=fn())\n                                       ^^^^\n  File \"C:\\Users\\moham\\Downloads\\Noor-AI-GCG-Final-Validation\\verify_gcg.py\", line 234, in _\n    shutil.copytree(W / \".cache\", M / \".cache\", dirs_exist_ok=True, ignore=shutil.ignore_patterns(\"tests\"))\n  File \"C:\\Users\\moham\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\shutil.py\", line 598, in copytree\n    with os.scandir(src) as itr:\n         ^^^^^^^^^^^^^^^\nFileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\\\Users\\\\moham\\\\Downloads\\\\Noor-AI-GCG-Final-Validation\\\\work\\\\.cache'\n",
+    "seconds": 1.35
+  }
+}

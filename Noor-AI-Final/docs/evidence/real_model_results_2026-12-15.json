@@ -1,0 +1,225 @@
+{
+ "startup": {
+  "wall_seconds": 49.9,
+  "components": {
+   "sign": {
+    "module": "sign",
+    "status": "ready",
+    "detail": null
+   },
+   "sign_lookup": {
+    "module": "sign_lookup",
+    "status": "ready",
+    "detail": null
+   },
+   "stt": {
+    "module": "stt",
+    "status": "ready",
+    "detail": null
+   },
+   "intent": {
+    "module": "intent",
+    "status": "ready",
+    "detail": null
+   },
+   "vision": {
+    "module": "vision",
+    "status": "ready",
+    "detail": null
+   },
+   "guide": {
+    "module": "guide",
+    "status": "ready",
+    "detail": null
+   },
+   "tts": {
+    "module": "tts",
+    "status": "ready",
+    "detail": null
+   }
+  },
+  "load": {
+   "vision": {
+    "state": "ready",
+    "load_seconds": 14.5,
+    "error": null
+   },
+   "guide": {
+    "state": "ready",
+    "load_seconds": 0.2,
+    "error": null
+   },
+   "stt": {
+    "state": "ready",
+    "load_seconds": 13.6,
+    "error": null
+   },
+   "intent": {
+    "state": "ready",
+    "load_seconds": 11.1,
+    "error": null
+   },
+   "sign_lookup": {
+    "state": "ready",
+    "load_seconds": 4.0,
+    "error": null
+   },
+   "sign": {
+    "state": "idle",
+    "load_seconds": null,
+    "error": null
+   },
+   "tts": {
+    "state": "idle",
+    "load_seconds": null,
+    "error": null
+   }
+  },
+  "sign_worker": {
+   "worker": "sign",
+   "state": "ready",
+   "error": null,
+   "load_seconds": 4.1,
+   "busy": false
+  },
+  "tts_worker": {
+   "worker": "tts",
+   "state": "ready",
+   "error": null,
+   "load_seconds": 49.1,
+   "busy": false
+  }
+ },
+ "vision_bus": {
+  "ms": 648,
+  "labels": [
+   "حافلة",
+   "شخص",
+   "شخص",
+   "شخص",
+   "شخص"
+  ],
+  "description": "أرى حافلة أمامك، شخصان على يسارك، شخص على يمينك وشخص أمامك.",
+  "camera_quality": {
+   "status": "classified",
+   "label": "usable",
+   "advice": null
+  }
+ },
+ "guide_clock_motion.png": {
+  "quality": {
+   "status": "classified",
+   "label": "blurry",
+   "advice": "الصورة غير واضحة، حاول تثبيت الهاتف."
+  }
+ },
+ "guide_chelsea.png": {
+  "quality": {
+   "status": "classified",
+   "label": "usable",
+   "advice": null
+  }
+ },
+ "assistant_read_text": {
+  "ms": 10839,
+  "intent": "read_text",
+  "reply": "مكتوب: مخرج الطوارئ EMERGENCY EXIT"
+ },
+ "assistant_text_describe": {
+  "ms": 91,
+  "intent": "describe_scene",
+  "reply": "يوجد حافلة أمامك، وشخص إلى يسارك، وشخص إلى يمينك، وشخص أمامك قليلاً إلى اليسار، وأشياء أخرى.",
+  "stages": [
+   [
+    "stt",
+    "skipped"
+   ],
+   [
+    "intent",
+    "completed"
+   ],
+   [
+    "camera_quality",
+    "completed"
+   ],
+   [
+    "vision",
+    "completed"
+   ],
+   [
+    "response",
+    "completed"
+   ]
+  ],
+  "camera_quality": {
+   "status": "classified",
+   "label": "usable",
+   "advice": null
+  }
+ },
+ "chain_tts_stt_assistant": {
+  "tts_ms": 3485,
+  "tts_audio_s": 1.15,
+  "stt_ms": 3077,
+  "transcript": "شو أدامي",
+  "ask_ms": 2245,
+  "ask_transcript": "شو أدامي",
+  "intent": "describe_scene",
+  "reply": "يوجد حافلة أمامك، وشخص إلى يسارك، وشخص إلى يمينك، وشخص أمامك قليلاً إلى اليسار، وأشياء أخرى."
+ },
+ "tts_long": {
+  "ms": 19989,
+  "audio_s": 17.2
+ },
+ "sign_happy": {
+  "ms": 7363,
+  "http": 200,
+  "body": {
+   "request_id": "1c5791b100414a9d94bfbc07d344192f",
+   "data": {
+    "sign_language_id": "asl",
+    "status": "recognized",
+    "prediction": {
+     "label_id": "happy",
+     "display_text": "سعيد",
+     "score": 0.6687,
+     "gloss": "happy"
+    },
+    "reason": null
+   },
+   "warnings": [],
+   "meta": {
+    "execution": "model",
+    "contract_version": "0.2"
+   }
+  }
+ },
+ "lookup_sentence": {
+  "ms": 2416,
+  "status": "complete",
+  "items": [
+   [
+    "food",
+    "طعام"
+   ],
+   [
+    "ice-cream",
+    "ايس كريم"
+   ]
+  ],
+  "missing": []
+ },
+ "assistant_out_of_scope": {
+  "reply": "لم أفهم. هل تريد أن أصف لك ما أمامك؟",
+  "status": "needs_clarification",
+  "source": "fallback"
+ },
+ "memory_main_process": {
+  "rss_mb": 4499,
+  "max_cuda_allocated_mb": 2280
+ },
+ "summary": {
+  "passed": 10,
+  "total": 10
+ }
+}

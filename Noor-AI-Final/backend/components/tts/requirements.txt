@@ -1,0 +1,14 @@
+# Combination VERIFIED on 10 Dec 2026 (Windows 11, Python 3.12.10, GTX 1650, CUDA 12.6) — install in a SEPARATE environment.
+# 1) torch with CUDA first:   pip install torch==2.14.1 torchaudio --index-url https://download.pytorch.org/whl/cu126
+# 2) then exactly:
+coqui-tts==0.28.0
+transformers==5.22.1
+tokenizers==0.23.3
+huggingface-hub==1.33.0
+numpy==2.4.6
+six
+torchcodec
+soundfile
+# 3) FFmpeg 7/8/9 *shared* build on PATH (torchcodec), e.g. Windows:  winget install Gyan.FFmpeg.Shared
+#    (tts_service.py adds the winget FFmpeg folder automatically; or set NOOR_FFMPEG_BIN)
+# Do NOT run "pip install coqui-tts" without these pins: it pulls a newer transformers that breaks XTTS loading (10 Dec finding).

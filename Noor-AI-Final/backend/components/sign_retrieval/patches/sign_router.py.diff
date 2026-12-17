@@ -1,0 +1,71 @@
+--- original/backend/sign_router.py
++++ v1.0/backend/sign_router.py
+@@ -1,6 +1,14 @@
++"""Sign retrieval router for integration into an existing FastAPI app.
+ 
+-"""Sign retrieval router for integration into an existing FastAPI app."""
++v1.0 integration changes (independent testing, 13 Dec 2026) — original by Eman Sawalha:
++  * Input cap configurable (SIGN_LOOKUP_MAX_CHARS, default 300): long text no longer blocks a worker (E6/N3).
++  * Video URLs are relative by default (/sign-videos/<file>), so they work behind HTTPS proxies (N1).
++    Set SIGN_VIDEO_URL_MODE=absolute to get the previous request.base_url form.
++  * mount_sign_videos(app) helper mounts the static video folder (N4).
++  * The lookup runs in FastAPI's threadpool (plain def endpoint), as before.
++"""
+ 
++import os
+ from pathlib import Path
+ from urllib.parse import quote
+ 
+@@ -15,6 +23,9 @@
+ 
+ PROJECT_DIR = Path(SIGN_PROJECT_DIR).resolve()
+ VIDEO_DIR = (PROJECT_DIR / "videos").resolve()
++MAX_CHARS = int(os.environ.get("SIGN_LOOKUP_MAX_CHARS", "300"))
++URL_MODE = os.environ.get("SIGN_VIDEO_URL_MODE", "relative")        # relative | absolute
++URL_PREFIX = os.environ.get("SIGN_VIDEO_URL_PREFIX", "/sign-videos").rstrip("/")
+ 
+ if not VIDEO_DIR.is_dir():
+     raise RuntimeError(f"Video directory does not exist: {VIDEO_DIR}")
+@@ -23,8 +34,14 @@
+ router = APIRouter(tags=["Sign Retrieval"])
+ 
+ 
++def mount_sign_videos(app, path=URL_PREFIX):
++    """Serve the clips (HTTP Range supported by Starlette StaticFiles)."""
++    from fastapi.staticfiles import StaticFiles
++    app.mount(path, StaticFiles(directory=str(VIDEO_DIR)), name="sign-videos")
++
++
+ class SignLookupRequest(BaseModel):
+-    text: str = Field(min_length=1, max_length=2000)
++    text: str = Field(min_length=1, max_length=MAX_CHARS)
+ 
+ 
+ @router.post("/api/sign/lookup")
+@@ -42,7 +59,7 @@
+     try:
+         result = lookup_signs(text)
+     except Exception as exc:
+-        print(f"Sign lookup failed: {exc}")
++        print(f"Sign lookup failed: {type(exc).__name__}")
+         raise HTTPException(
+             status_code=500,
+             detail="Sign lookup failed."
+@@ -51,7 +68,7 @@
+     videos = []
+     missing_videos = list(result.get("missing_videos", []))
+     video_root = VIDEO_DIR.resolve()
+-    base_url = str(request.base_url).rstrip("/")
++    base = (str(request.base_url).rstrip("/") + URL_PREFIX) if URL_MODE == "absolute" else URL_PREFIX
+ 
+     for item in result.get("video_paths", []):
+         sign_id = item.get("sign_id")
+@@ -73,7 +90,7 @@
+ 
+         videos.append({
+             "sign_id": sign_id,
+-            "url": f"{base_url}/sign-videos/{encoded_path}",
++            "url": f"{base}/{encoded_path}",
+         })
+ 
+     return {

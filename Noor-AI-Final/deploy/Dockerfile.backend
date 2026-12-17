@@ -1,0 +1,39 @@
+# Noor AI main server: compiled website + API + in-process models (vision, camera guide, speech, intent,
+# sign retrieval, orchestration). Build from the repository root:
+#   docker build -f deploy/Dockerfile.backend -t noor-backend .                       (real models, CPU torch)
+#   docker build -f deploy/Dockerfile.backend --build-arg NOOR_MODELS=0 -t noor-backend:mock .   (mock only)
+# Large weights are NOT copied into the image: mount Noor-AI-Model-Assets at /models (see docker-compose.yml).
+
+# ---------- stage 1: compile the React frontend
+FROM node:22-bookworm-slim AS web
+WORKDIR /web
+COPY frontend/package.json frontend/package-lock.json frontend/.npmrc ./
+RUN npm ci --no-audit --no-fund
+COPY frontend/ ./
+RUN npm run build:demo
+
+# ---------- stage 2: Python runtime
+FROM python:3.12-slim-bookworm
+ARG NOOR_MODELS=1
+ARG TORCH_INDEX=https://download.pytorch.org/whl/cpu
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1 \
+    NOOR_HOST=0.0.0.0 NOOR_PORT=8000 NOOR_BUILD_DIR=/app/frontend/dist-demo NOOR_FFMPEG=/usr/bin/ffmpeg \
+    HF_HOME=/models/huggingface HF_HUB_OFFLINE=1 YOLO_OFFLINE=1
+RUN apt-get update && apt-get install -y --no-install-recommends ffmpeg libgl1 libglib2.0-0 \
+    && rm -rf /var/lib/apt/lists/* \
+    && useradd --create-home --uid 10001 noor
+WORKDIR /app/backend
+COPY backend/requirements.txt backend/requirements-models.txt ./
+RUN pip install -r requirements.txt \
+    && if [ "$NOOR_MODELS" = "1" ]; then \
+         pip install torch==2.14.1 torchvision==0.29.1 --index-url "$TORCH_INDEX" && \
+         pip install -r requirements-models.txt ; fi
+COPY backend/ ./
+COPY --from=web /web/dist-demo /app/frontend/dist-demo
+# the vision weight lives outside the image; link it where the vision package expects it
+RUN ln -sf /models/vision/mobileclip2_b.ts components/vision/models/mobileclip2_b.ts \
+    && mkdir -p .work && chown -R noor:noor /app
+USER noor
+EXPOSE 8000
+HEALTHCHECK --interval=30s --timeout=5s --start-period=180s CMD python -c "import urllib.request;urllib.request.urlopen('http://127.0.0.1:8000/api/health',timeout=4)"
+CMD ["python", "-m", "app.server"]

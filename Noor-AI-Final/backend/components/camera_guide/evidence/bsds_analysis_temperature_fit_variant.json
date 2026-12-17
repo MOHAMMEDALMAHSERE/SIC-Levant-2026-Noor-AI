@@ -1,0 +1,732 @@
+{
+  "temperature": 0.6292295333723396,
+  "tau_from_val": 0.57,
+  "tau_used": 0.8,
+  "veto_check": {
+    "max_too_dark_brightness": 38.0268440246582,
+    "min_usable_brightness": 61.43193817138672,
+    "veto": 72.0
+  },
+  "test": {
+    "cnn_head": {
+      "n": 294,
+      "accuracy": 0.9421768707482994,
+      "macro_f1": 0.942241334730289,
+      "f1": {
+        "usable": 0.9381443298969072,
+        "blurry": 0.9693877551020408,
+        "too_dark": 0.9191919191919192
+      },
+      "confusion": [
+        [
+          91,
+          1,
+          6
+        ],
+        [
+          0,
+          95,
+          3
+        ],
+        [
+          5,
+          2,
+          91
+        ]
+      ],
+      "ece_T1": 0.04331692146767815
+    },
+    "cnn_partial": {
+      "n": 294,
+      "accuracy": 0.9795918367346939,
+      "macro_f1": 0.9797181393397071,
+      "f1": {
+        "usable": 0.9791666666666666,
+        "blurry": 0.9896907216494846,
+        "too_dark": 0.9702970297029703
+      },
+      "confusion": [
+        [
+          94,
+          0,
+          4
+        ],
+        [
+          0,
+          96,
+          2
+        ],
+        [
+          0,
+          0,
+          98
+        ]
+      ],
+      "ece_T1": 0.018617544674615585,
+      "ece_temperature": 0.009848005089147297
+    },
+    "rule_combined": {
+      "n": 294,
+      "accuracy": 0.9863945578231292,
+      "macro_f1": 0.9863945578231292,
+      "f1": {
+        "usable": 0.9795918367346939,
+        "blurry": 0.9795918367346939,
+        "too_dark": 1.0
+      },
+      "confusion": [
+        [
+          96,
+          2,
+          0
+        ],
+        [
+          2,
+          96,
+          0
+        ],
+        [
+          0,
+          0,
+          98
+        ]
+      ]
+    },
+    "cnn_partial_with_veto": {
+      "n": 294,
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "f1": {
+        "usable": 1.0,
+        "blurry": 1.0,
+        "too_dark": 1.0
+      },
+      "confusion": [
+        [
+          98,
+          0,
+          0
+        ],
+        [
+          0,
+          98,
+          0
+        ],
+        [
+          0,
+          0,
+          98
+        ]
+      ]
+    },
+    "hybrid_v030": {
+      "coverage": 0.9659863945578231,
+      "n_classified": 284,
+      "selective": {
+        "n": 284,
+        "accuracy": 1.0,
+        "macro_f1": 1.0,
+        "f1": {
+          "usable": 1.0,
+          "blurry": 1.0,
+          "too_dark": 1.0
+        },
+        "confusion": [
+          [
+            96,
+            0,
+            0
+          ],
+          [
+            0,
+            96,
+            0
+          ],
+          [
+            0,
+            0,
+            92
+          ]
+        ]
+      },
+      "uncertain_true_labels": {
+        "usable": 2,
+        "blurry": 2,
+        "too_dark": 6
+      }
+    },
+    "tau_sweep_test_reporting_only": [
+      {
+        "tau": 0.5,
+        "coverage": 0.9863945578231292,
+        "selective_accuracy": 1.0
+      },
+      {
+        "tau": 0.6,
+        "coverage": 0.9727891156462585,
+        "selective_accuracy": 1.0
+      },
+      {
+        "tau": 0.7,
+        "coverage": 0.9693877551020408,
+        "selective_accuracy": 1.0
+      },
+      {
+        "tau": 0.8,
+        "coverage": 0.9659863945578231,
+        "selective_accuracy": 1.0
+      },
+      {
+        "tau": 0.9,
+        "coverage": 0.9489795918367347,
+        "selective_accuracy": 1.0
+      },
+      {
+        "tau": 0.95,
+        "coverage": 0.9387755102040817,
+        "selective_accuracy": 1.0
+      }
+    ]
+  },
+  "test_errors": [
+    {
+      "path": "data/processed/bsds/3096-original.png",
+      "label": "usable",
+      "kind": "original",
+      "cnn": "usable",
+      "conf": 0.9815918332110732,
+      "rule": "blurry",
+      "b": 113.93877410888672,
+      "s": 131.13722229003906
+    },
+    {
+      "path": "data/processed/bsds/14037-original.png",
+      "label": "usable",
+      "kind": "original",
+      "cnn": "too_dark",
+      "conf": 0.6673705954655543,
+      "rule": "blurry",
+      "b": 81.76813507080078,
+      "s": 123.62312316894531
+    },
+    {
+      "path": "data/processed/bsds/58060-motion.png",
+      "label": "blurry",
+      "kind": "motion",
+      "cnn": "blurry",
+      "conf": 0.9847324178993155,
+      "rule": "usable",
+      "b": 72.40025329589844,
+      "s": 215.33905029296875
+    },
+    {
+      "path": "data/processed/bsds/86000-motion.png",
+      "label": "blurry",
+      "kind": "motion",
+      "cnn": "blurry",
+      "conf": 0.9715346872357086,
+      "rule": "usable",
+      "b": 107.68584442138672,
+      "s": 270.6069641113281
+    },
+    {
+      "path": "data/processed/bsds/167062-original.png",
+      "label": "usable",
+      "kind": "original",
+      "cnn": "too_dark",
+      "conf": 0.5585612489692775,
+      "rule": "usable",
+      "b": 103.59163665771484,
+      "s": 462.4341735839844
+    },
+    {
+      "path": "data/processed/bsds/167062-motion.png",
+      "label": "blurry",
+      "kind": "motion",
+      "cnn": "too_dark",
+      "conf": 0.9688942377962572,
+      "rule": "blurry",
+      "b": 103.59052276611328,
+      "s": 14.266816139221191
+    },
+    {
+      "path": "data/processed/bsds/223061-gaussian.png",
+      "label": "blurry",
+      "kind": "gaussian",
+      "cnn": "too_dark",
+      "conf": 0.6139618137279508,
+      "rule": "blurry",
+      "b": 129.61459350585938,
+      "s": 2.2002053260803223
+    },
+    {
+      "path": "data/processed/bsds/227092-original.png",
+      "label": "usable",
+      "kind": "original",
+      "cnn": "too_dark",
+      "conf": 0.6410273361886969,
+      "rule": "usable",
+      "b": 128.28469848632812,
+      "s": 242.9815216064453
+    },
+    {
+      "path": "data/processed/bsds/302008-original.png",
+      "label": "usable",
+      "kind": "original",
+      "cnn": "too_dark",
+      "conf": 0.5228784303331259,
+      "rule": "usable",
+      "b": 78.46177673339844,
+      "s": 523.6665649414062
+    }
+  ],
+  "probes": {
+    "clean": {
+      "expected": "usable",
+      "n": 98,
+      "cnn": [
+        94,
+        0,
+        4
+      ],
+      "rule": [
+        96,
+        2,
+        0
+      ],
+      "hybrid": [
+        96,
+        0,
+        0,
+        2
+      ],
+      "cnn_mean_conf": 0.9630301105054262
+    },
+    "gauss_sigma0.5": {
+      "expected": "mild",
+      "n": 98,
+      "cnn": [
+        92,
+        1,
+        5
+      ],
+      "rule": [
+        86,
+        12,
+        0
+      ],
+      "hybrid": [
+        85,
+        0,
+        0,
+        13
+      ],
+      "cnn_mean_conf": 0.9504074304718086
+    },
+    "gauss_sigma1.0": {
+      "expected": "mild",
+      "n": 98,
+      "cnn": [
+        76,
+        14,
+        8
+      ],
+      "rule": [
+        19,
+        79,
+        0
+      ],
+      "hybrid": [
+        16,
+        5,
+        0,
+        77
+      ],
+      "cnn_mean_conf": 0.8248097408175861
+    },
+    "gauss_sigma1.5": {
+      "expected": "mild",
+      "n": 98,
+      "cnn": [
+        23,
+        67,
+        8
+      ],
+      "rule": [
+        0,
+        98,
+        0
+      ],
+      "hybrid": [
+        0,
+        56,
+        0,
+        42
+      ],
+      "cnn_mean_conf": 0.7754629086110725
+    },
+    "gauss_sigma2.0": {
+      "expected": "blurry",
+      "n": 98,
+      "cnn": [
+        3,
+        91,
+        4
+      ],
+      "rule": [
+        0,
+        98,
+        0
+      ],
+      "hybrid": [
+        0,
+        84,
+        0,
+        14
+      ],
+      "cnn_mean_conf": 0.8802699659476668
+    },
+    "gauss_sigma3.0": {
+      "expected": "blurry",
+      "n": 98,
+      "cnn": [
+        0,
+        97,
+        1
+      ],
+      "rule": [
+        0,
+        98,
+        0
+      ],
+      "hybrid": [
+        0,
+        98,
+        0,
+        0
+      ],
+      "cnn_mean_conf": 0.9691670873766137
+    },
+    "motion_len5": {
+      "expected": "mild",
+      "n": 98,
+      "cnn": [
+        81,
+        12,
+        5
+      ],
+      "rule": [
+        61,
+        37,
+        0
+      ],
+      "hybrid": [
+        51,
+        2,
+        0,
+        45
+      ],
+      "cnn_mean_conf": 0.8328935290870869
+    },
+    "motion_len9": {
+      "expected": "blurry",
+      "n": 98,
+      "cnn": [
+        30,
+        62,
+        6
+      ],
+      "rule": [
+        38,
+        60,
+        0
+      ],
+      "hybrid": [
+        10,
+        30,
+        0,
+        58
+      ],
+      "cnn_mean_conf": 0.7876432416371633
+    },
+    "motion_len15": {
+      "expected": "blurry",
+      "n": 98,
+      "cnn": [
+        1,
+        93,
+        4
+      ],
+      "rule": [
+        19,
+        79,
+        0
+      ],
+      "hybrid": [
+        0,
+        76,
+        0,
+        22
+      ],
+      "cnn_mean_conf": 0.9460708011271307
+    },
+    "motion_len25": {
+      "expected": "blurry",
+      "n": 98,
+      "cnn": [
+        0,
+        97,
+        1
+      ],
+      "rule": [
+        9,
+        89,
+        0
+      ],
+      "hybrid": [
+        0,
+        89,
+        0,
+        9
+      ],
+      "cnn_mean_conf": 0.9847317388937058
+    },
+    "gain0.7": {
+      "expected": "dim",
+      "n": 98,
+      "cnn": [
+        93,
+        0,
+        5
+      ],
+      "rule": [
+        83,
+        15,
+        0
+      ],
+      "hybrid": [
+        81,
+        0,
+        0,
+        17
+      ],
+      "cnn_mean_conf": 0.9686043706302476
+    },
+    "gain0.5": {
+      "expected": "dim",
+      "n": 98,
+      "cnn": [
+        87,
+        0,
+        11
+      ],
+      "rule": [
+        44,
+        26,
+        28
+      ],
+      "hybrid": [
+        39,
+        0,
+        5,
+        54
+      ],
+      "cnn_mean_conf": 0.9207042485426872
+    },
+    "gain0.35": {
+      "expected": "dim",
+      "n": 98,
+      "cnn": [
+        63,
+        0,
+        35
+      ],
+      "rule": [
+        3,
+        12,
+        83
+      ],
+      "hybrid": [
+        2,
+        0,
+        25,
+        71
+      ],
+      "cnn_mean_conf": 0.8669702951420463
+    },
+    "gain0.25": {
+      "expected": "too_dark",
+      "n": 98,
+      "cnn": [
+        30,
+        0,
+        68
+      ],
+      "rule": [
+        0,
+        0,
+        98
+      ],
+      "hybrid": [
+        0,
+        0,
+        62,
+        36
+      ],
+      "cnn_mean_conf": 0.8589792570518624
+    },
+    "gain0.15": {
+      "expected": "too_dark",
+      "n": 98,
+      "cnn": [
+        4,
+        0,
+        94
+      ],
+      "rule": [
+        0,
+        0,
+        98
+      ],
+      "hybrid": [
+        0,
+        0,
+        93,
+        5
+      ],
+      "cnn_mean_conf": 0.9651524102381716
+    },
+    "lowlight_noise": {
+      "expected": "too_dark",
+      "n": 98,
+      "cnn": [
+        1,
+        0,
+        97
+      ],
+      "rule": [
+        0,
+        0,
+        98
+      ],
+      "hybrid": [
+        0,
+        0,
+        97,
+        1
+      ],
+      "cnn_mean_conf": 0.9928518826579146
+    },
+    "jpeg_q40": {
+      "expected": "usable",
+      "n": 98,
+      "cnn": [
+        92,
+        1,
+        5
+      ],
+      "rule": [
+        91,
+        7,
+        0
+      ],
+      "hybrid": [
+        85,
+        0,
+        0,
+        13
+      ],
+      "cnn_mean_conf": 0.9038388596703119
+    },
+    "jpeg_q15": {
+      "expected": "usable",
+      "n": 98,
+      "cnn": [
+        85,
+        8,
+        5
+      ],
+      "rule": [
+        88,
+        10,
+        0
+      ],
+      "hybrid": [
+        70,
+        3,
+        0,
+        25
+      ],
+      "cnn_mean_conf": 0.8480945807210913
+    },
+    "overexposed_1.8": {
+      "expected": "usable",
+      "n": 98,
+      "cnn": [
+        96,
+        0,
+        2
+      ],
+      "rule": [
+        97,
+        1,
+        0
+      ],
+      "hybrid": [
+        97,
+        0,
+        0,
+        1
+      ],
+      "cnn_mean_conf": 0.9664978709745473
+    },
+    "downup_0.5": {
+      "expected": "usable",
+      "n": 98,
+      "cnn": [
+        78,
+        13,
+        7
+      ],
+      "rule": [
+        37,
+        61,
+        0
+      ],
+      "hybrid": [
+        30,
+        4,
+        0,
+        64
+      ],
+      "cnn_mean_conf": 0.8251658010904407
+    },
+    "sensor_noise8": {
+      "expected": "usable",
+      "n": 98,
+      "cnn": [
+        90,
+        0,
+        8
+      ],
+      "rule": [
+        98,
+        0,
+        0
+      ],
+      "hybrid": [
+        98,
+        0,
+        0,
+        0
+      ],
+      "cnn_mean_conf": 0.9546101032416952
+    }
+  },
+  "labels": [
+    "usable",
+    "blurry",
+    "too_dark",
+    "uncertain"
+  ]
+}

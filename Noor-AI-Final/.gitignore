@@ -1,0 +1,83 @@
+# Local Python environments, caches and coverage
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage/
+coverage.xml
+*.egg-info/
+
+# JavaScript dependencies, builds and browser-test artifacts
+node_modules/
+dist/
+dist-demo/
+.vite/
+.vite-temp/
+*.tsbuildinfo
+.npm-cache/
+.validation-tools/
+.browser-profile/
+playwright-report/
+test-results/
+blob-report/
+
+# Machine-local configuration and credentials; examples remain versionable
+.env
+.env.*
+!.env.example
+!.env.*.example
+.aws/
+.ssh/
+secrets/
+credentials/
+*.pem
+*.key
+*.p12
+*.pfx
+credentials.json
+service-account*.json
+
+# Local work, logs and transient captured media (keep required assets/fixtures)
+.work/
+*.log
+uploads/
+recordings/
+inference-outputs/
+.cache/
+.huggingface/
+.torch/
+model-cache/
+
+# Model artifacts are handed off and verified separately from this application
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.onnx
+*.h5
+*.hdf5
+*.tflite
+*.pb
+*.gguf
+*.ggml
+pytorch_model*.bin
+/Noor-AI-TTS-Handoff/
+
+# Exact local reference/duplicate files: preserved on disk, unnecessary to run
+/Noor_AI_Project_Documentation.docx
+/docs/docs.rar
+/last in model owner questions.md
+# Empty accidental root lockfile; the real manifest/lockfile are in frontend/
+/package-lock.json
+
+# OS metadata
+Thumbs.db
+Desktop.ini
+.DS_Store

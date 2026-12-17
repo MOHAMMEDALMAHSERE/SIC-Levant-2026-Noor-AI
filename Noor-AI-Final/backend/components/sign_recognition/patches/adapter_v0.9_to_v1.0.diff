@@ -1,0 +1,162 @@
+--- adapter_v0.9_13dec/sign_recognition_adapter.py
++++ v1.0/sign_recognition_adapter.py
+@@ -1,4 +1,8 @@
+-"""Reference adapter: Mohammed Ali's ASL-250 recogniser -> structured recognise/unknown result.
++"""Integration adapter v1.0: Mohammed Ali's isolated-ASL-sign recogniser (250 classes) -> structured result.
++
++Original model, checkpoint, MediaPipe task and preprocessing code: Mohammed Ali (unchanged, see moali_model_verbatim.py).
++Adapter: independent testing, 12-13 Dec 2026. It recognises ONE isolated sign per clip; it is not continuous
++sign-language recognition.
+ 
+ NOT a replacement backend. It wraps the unchanged model (verbatim notebook code in
+ moali_model_verbatim.py) so Nour can call it from the existing POST /api/sign/recognize handler.
+@@ -30,7 +34,9 @@
+     MAX_BYTES = 25 * 1024 * 1024
+     MAX_SECONDS = 10.0
+     MIN_HAND_FRAMES = 8          # same gate as live_inference.ipynb
+-    THRESHOLD = 0.45             # value used in the notebook code (README says 0.7) - see report
++    THRESHOLD = 0.45             # value in the owner's notebook code (his README says 0.7). Not tuned on any
++                                 # evaluation set. Measured on 195 independent clips: 25.6% accepted, 96% of
++                                 # those correct; at 0.7: 8.7% accepted, 94% correct.
+ 
+     def __init__(self, model, words, device, task_path, arabic=None, threshold=None):
+         import torch
+@@ -84,12 +90,77 @@
+         return {"status": "recognized", "label": self.words[j], "label_id": j, "confidence": round(float(p[j]), 4),
+                 "top3": top3, "arabic": self.arabic.get(self.words[j]), **base}
+ 
+-    def recognize_video(self, data: bytes | str | os.PathLike) -> dict:
++    # ---------------------------------------------------------------- video helpers (v1.0)
++    def _decode(self, path):
++        import cv2
++        cap = cv2.VideoCapture(path)
++        if not cap.isOpened():
++            return None, None
++        try:   # apply rotation metadata (portrait phone videos) when the backend supports it
++            cap.set(cv2.CAP_PROP_ORIENTATION_AUTO, 1)
++        except Exception:  # noqa: BLE001
++            pass
++        fps = cap.get(cv2.CAP_PROP_FPS)
++        fps = fps if fps and np.isfinite(fps) and fps > 1 else 30.0
++        n = cap.get(cv2.CAP_PROP_FRAME_COUNT)
++        if n and n / fps > self.MAX_SECONDS:
++            cap.release()
++            return "too_long", fps
++        frames = []
++        while len(frames) < int(self.MAX_SECONDS * fps) + 1:
++            ok, frame = cap.read()
++            if not ok:
++                break
++            frames.append(frame)
++        cap.release()
++        return frames, fps
++
++    def _landmarks(self, frames, fps):
+         import cv2
+         import mediapipe as mp
+         import moali_model_verbatim as M
+         from mediapipe.tasks import python as mp_tasks
+         from mediapipe.tasks.python import vision as mp_vision
++        opts = mp_vision.HolisticLandmarkerOptions(
++            base_options=mp_tasks.BaseOptions(model_asset_path=self.task_path),
++            running_mode=mp_vision.RunningMode.VIDEO, min_face_detection_confidence=0.5,
++            min_pose_detection_confidence=0.5, min_hand_landmarks_confidence=0.5)
++        out = []
++        with mp_vision.HolisticLandmarker.create_from_options(opts) as lm:
++            for i, frame in enumerate(frames):
++                rgb = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
++                res = lm.detect_for_video(mp.Image(image_format=mp.ImageFormat.SRGB, data=rgb), int(i * 1000 / fps))
++                out.append(M.extract_tasks(res))
++        return np.stack(out)
++
++    @staticmethod
++    def _person_box(raw, w, h, margin=0.25):
++        """Union box of all detected landmarks over the clip (pixels), expanded by `margin`."""
++        xy = raw[:, :, :2].reshape(-1, 2)
++        xy = xy[~np.isnan(xy).any(axis=1)]
++        if len(xy) < 10:
++            return None
++        x0, y0 = np.clip(np.percentile(xy, 1, axis=0), 0, 1)
++        x1, y1 = np.clip(np.percentile(xy, 99, axis=0), 0, 1)
++        bw, bh = x1 - x0, y1 - y0
++        x0, x1 = max(0.0, x0 - margin * bw), min(1.0, x1 + margin * bw)
++        y0, y1 = max(0.0, y0 - margin * bh), min(1.0, y1 + margin * bh)
++        if (x1 - x0) * (y1 - y0) > 0.6:            # person already fills the frame: no crop
++            return None
++        return int(x0 * w), int(y0 * h), int(np.ceil(x1 * w)), int(np.ceil(y1 * h))
++
++    def recognize_video(self, data, mirrored_input: bool = False, crop_to_person: bool = False,
++                        try_rotations: bool = False) -> dict:
++        """Recognise ONE isolated sign in a short clip.
++
++        mirrored_input: set True if the client sends a selfie-preview (mirrored) video; frames are flipped back.
++                        The model expects the camera's real (unmirrored) view, as in the owner's notebook.
++        crop_to_person: v1.0 experimental option for signers far from the camera: a first MediaPipe pass finds the
++                        person, landmarks are re-extracted on the cropped frames (~2x time). Default off.
++        try_rotations:  v1.0 experimental: if nothing is recognised, retry with the frames rotated 90/270 deg
++                        (for portrait videos without rotation metadata). Default off (3x time in the worst case).
++        """
++        import cv2
+         tmp = None
+         try:
+             if isinstance(data, (bytes, bytearray)):
+@@ -99,33 +170,35 @@
+                     return {"status": "error", "code": "too_large"}
+                 tmp = tempfile.NamedTemporaryFile(suffix=".mp4", delete=False)
+                 tmp.write(data); tmp.close(); path = tmp.name
+-            else:
++            elif isinstance(data, (str, os.PathLike)):
+                 path = str(data)
+-            cap = cv2.VideoCapture(path)
+-            if not cap.isOpened():
+-                return {"status": "error", "code": "decode_failed"}
+-            fps = cap.get(cv2.CAP_PROP_FPS)
+-            fps = fps if fps and np.isfinite(fps) and fps > 1 else 30.0
+-            n = cap.get(cv2.CAP_PROP_FRAME_COUNT)
+-            if n and n / fps > self.MAX_SECONDS:
+-                cap.release(); return {"status": "error", "code": "too_long"}
+-            opts = mp_vision.HolisticLandmarkerOptions(
+-                base_options=mp_tasks.BaseOptions(model_asset_path=self.task_path),
+-                running_mode=mp_vision.RunningMode.VIDEO, min_face_detection_confidence=0.5,
+-                min_pose_detection_confidence=0.5, min_hand_landmarks_confidence=0.5)
+-            frames, i = [], 0
+-            with mp_vision.HolisticLandmarker.create_from_options(opts) as lm:
+-                while i < int(self.MAX_SECONDS * fps) + 1:
+-                    ok, frame = cap.read()
+-                    if not ok:
+-                        break
+-                    rgb = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)  # never mirror (see notebook note)
+-                    res = lm.detect_for_video(mp.Image(image_format=mp.ImageFormat.SRGB, data=rgb), int(i * 1000 / fps))
+-                    frames.append(M.extract_tasks(res)); i += 1
+-            cap.release()
++            else:
++                return {"status": "error", "code": "invalid_input"}
++            frames, fps = self._decode(path)
++            if frames == "too_long":
++                return {"status": "error", "code": "too_long"}
+             if not frames:
+                 return {"status": "error", "code": "decode_failed"}
+-            return self.recognize_landmarks(np.stack(frames))
++            if mirrored_input:
++                frames = [cv2.flip(f, 1) for f in frames]
++            raw = self._landmarks(frames, fps)
++            result = self.recognize_landmarks(raw)
++            result["preprocessing"] = {"mirrored_input": mirrored_input, "cropped": False, "rotation": 0}
++            if crop_to_person:
++                h, w = frames[0].shape[:2]
++                box = self._person_box(raw, w, h)
++                if box:
++                    x0, y0, x1, y1 = box
++                    r2 = self.recognize_landmarks(self._landmarks([f[y0:y1, x0:x1] for f in frames], fps))
++                    r2["preprocessing"] = {"mirrored_input": mirrored_input, "cropped": True, "crop_box_xyxy": list(box), "rotation": 0}
++                    result = r2
++            if try_rotations and result.get("status") != "recognized":
++                for code, deg in ((cv2.ROTATE_90_CLOCKWISE, 90), (cv2.ROTATE_90_COUNTERCLOCKWISE, 270)):
++                    r3 = self.recognize_landmarks(self._landmarks([cv2.rotate(f, code) for f in frames], fps))
++                    if r3.get("status") == "recognized" and r3["confidence"] > result.get("confidence", 0):
++                        r3["preprocessing"] = {"mirrored_input": mirrored_input, "cropped": False, "rotation": deg}
++                        result = r3
++            return result
+         except Exception:  # noqa: BLE001
+             return {"status": "error", "code": "inference_failed"}
+         finally:

@@ -1,0 +1,102 @@
+--- original/backend/concepts.py
++++ v1.0/backend/concepts.py
+@@ -1,17 +1,35 @@
+ import re
++from functools import lru_cache
++
++# PATCH: ~900 keyword patterns per query exceed re's internal cache (512); compile each pattern once.
++_compile = lru_cache(maxsize=None)(re.compile)
++
++
++_DROP = re.compile(r"[\u064B-\u065F\u0670\u0640]")  # diacritics, superscript alef, tatweel
++_MAP = str.maketrans({"أ": "ا", "إ": "ا", "آ": "ا", "ى": "ي"})
+ 
+ 
+ def normalize_arabic(text):
+-    text = text.replace("أ", "ا")
+-    text = text.replace("إ", "ا")
+-    text = text.replace("آ", "ا")
+-    return text
++    """Same rules as sign_lookup.normalize_arabic (PATCH: was hamza-only)."""
++    return _DROP.sub("", text).translate(_MAP)
++
++
++def _normalize_with_index(text):
++    """Normalized text + index of each kept char in the original (keeps start/end offsets correct)."""
++    out, idx = [], []
++    for i, ch in enumerate(text):
++        if _DROP.match(ch):
++            continue
++        out.append(ch.translate(_MAP))
++        idx.append(i)
++    idx.append(len(text))
++    return "".join(out), idx
+ 
+ 
+ def extract_concepts(user_sentence, signs):
+     matches = []
+ 
+-    normalized_sentence = normalize_arabic(user_sentence)
++    normalized_sentence, index_map = _normalize_with_index(user_sentence)
+ 
+     for sign_name, sign_data in signs.items():
+ 
+@@ -29,14 +47,22 @@
+             normalized_keyword = normalize_arabic(keyword)
+ 
+             # Allow the conjunction "و" before a keyword
++            # PATCH: also accept the clitic prefixes ب/ل/ك/ف and the article ال/لل (e.g. الماء, بالسيارة, للبيت)
++            # single-letter prefixes only on keywords of 4+ letters, so that e.g. فقط / باب / فرح do not match قط / اب / رح
++            if normalized_keyword.startswith("ال"):
++                prefix = r'(?:و)?(?:[بلكف])?'
++            elif len(normalized_keyword) >= 4:
++                prefix = r'(?:و)?(?:[بلكف])?(?:ال|لل)?'
++            else:
++                prefix = r'(?:و)?(?:بال|ال|لل|كال|فال)?'
+             pattern = (
+                 r'(?<![\u0621-\u064A])'
+-                r'(?:و)?'
++                + prefix +
+                 r'(' + re.escape(normalized_keyword) + r')'
+                 r'(?![\u0621-\u064A])'
+             )
+ 
+-            match = re.search(pattern, normalized_sentence)
++            match = _compile(pattern).search(normalized_sentence)
+ 
+             if match:
+                 found_keywords.append(
+@@ -85,20 +111,20 @@
+ 
+     filtered_matches.sort(key=lambda item: item[0])
+ 
+-    return [
+-        {
++    results = []
++    for position, keyword, sign_name in filtered_matches:
++        start = index_map[position]
++        end = index_map[position + len(normalize_arabic(keyword))]
++        results.append({
+             "keyword": keyword,
+-        "sign": sign_name,
+-        "meaning": signs.get(sign_name, {}).get("meaning", ""),
+-        "matched_text": user_sentence[
+-            position:position + len(normalize_arabic(keyword))
+-        ],
+-        "start_char": position,
+-        "end_char": position + len(normalize_arabic(keyword)),
+-        "match_type": "exact"
+-    }
+-    for position, keyword, sign_name in filtered_matches
+-    ]
++            "sign": sign_name,
++            "meaning": signs.get(sign_name, {}).get("meaning", ""),
++            "matched_text": user_sentence[start:end],
++            "start_char": start,
++            "end_char": end,
++            "match_type": "exact"
++        })
++    return results
+ 
+ 
+ 

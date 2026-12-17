@@ -1,0 +1,26 @@
+[
+  {
+    "emotion": "warning",
+    "text": "انتبه، في درج قدامك مباشرة، دير بالك.",
+    "audio": "samples/warning.wav",
+    "temperature": 0.6
+  },
+  {
+    "emotion": "calm",
+    "text": "قدامك ممر مستقيم طوله حوالي عشرين متر، وبعدها بتلاقي باب.",
+    "audio": "samples/calm.wav",
+    "temperature": 0.6
+  },
+  {
+    "emotion": "cheerful",
+    "text": "يا سلام، المكان هون كتير حلو، وفي ريحة خبز طازج.",
+    "audio": "samples/cheerful.wav",
+    "temperature": 0.6
+  },
+  {
+    "emotion": "sad",
+    "text": "للأسف، ما قدرنا نكمل من هون لأنو الطريق مسكّر.",
+    "audio": "samples/sad.wav",
+    "temperature": 0.6
+  }
+]

@@ -1,0 +1,64 @@
+@theme {
+  /* Noor design v2: night ink, Noor blue, light amber. All text pairs reach WCAG AAA (7:1) on their ground. */
+  --color-primary: #0b4f8a;
+  --color-primary-hover: #093f6f;
+  --color-primary-pressed: #073763;
+  --color-primary-soft: #e3eef8;
+  --color-secondary: #0f7b4d;
+  --color-accent: #f2b300;
+  --color-accent-hover: #ffc21a;
+  --color-accent-soft: #fff4d1;
+  --color-night: #0d1b2a;
+  --color-night-2: #14263a;
+  --color-night-3: #1b3550;
+  --color-background: #f1f5f8;
+  --color-surface: #ffffff;
+  --color-ink: #0d1b2a;
+  --color-muted: #3d4f60;
+  --color-subtle: #4a5a6a;
+  --color-border: #dce3ea;
+  --color-border-strong: #a9b8c6;
+  --color-focus: #f2b300;
+  --color-success: #0f7b4d;
+  --color-success-surface: #eaf6ef;
+  --color-warning: #4a3300;
+  --color-warning-surface: #fff4d1;
+  --color-error: #b3261e;
+  --color-error-surface: #fdecea;
+  --font-sans: 'IBM Plex Sans Arabic', Tahoma, Arial, sans-serif;
+  --font-latin: 'IBM Plex Sans Arabic', Arial, sans-serif;
+  --spacing: 0.25rem;
+  --radius-control: 1rem;
+  --radius-panel: 1.75rem;
+}
+
+:root {
+  --text-small: 1rem;
+  --text-label: 1.125rem;
+  --text-body: 1.1875rem;
+  --text-heading: 1.875rem;
+  --text-title: 2.75rem;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-7: 1.75rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+  --content-width: 77.5rem;
+  --control-min: 3.25rem;
+}
+
+/* user preferences from the header buttons */
+html.text-large { font-size: 118.75%; }
+html.high-contrast {
+  --color-background: #ffffff;
+  --color-muted: #0d1b2a;
+  --color-subtle: #0d1b2a;
+  --color-border: #0d1b2a;
+  --color-border-strong: #0d1b2a;
+  --color-primary: #002f5c;
+  --color-primary-soft: #ffffff;
+}

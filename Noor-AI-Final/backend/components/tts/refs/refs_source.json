@@ -1,0 +1,30 @@
+{
+  "calm": {
+    "dataset": "alconost/arabic-speech-5dialects-9emotions-demo",
+    "row": 0,
+    "emotion_label": "Neutral",
+    "dialect": "Jordanian",
+    "dur": 3.2
+  },
+  "warning": {
+    "dataset": "alconost/arabic-speech-5dialects-9emotions-demo",
+    "row": 3,
+    "emotion_label": "Angry",
+    "dialect": "Jordanian",
+    "dur": 3.0
+  },
+  "cheerful": {
+    "dataset": "alconost/arabic-speech-5dialects-9emotions-demo",
+    "row": 1,
+    "emotion_label": "Happy",
+    "dialect": "Jordanian",
+    "dur": 2.5
+  },
+  "sad": {
+    "dataset": "alconost/arabic-speech-5dialects-9emotions-demo",
+    "row": 2,
+    "emotion_label": "Sad",
+    "dialect": "Jordanian",
+    "dur": 3.1
+  }
+}

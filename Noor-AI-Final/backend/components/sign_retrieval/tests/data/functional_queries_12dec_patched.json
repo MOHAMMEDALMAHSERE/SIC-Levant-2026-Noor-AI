@@ -1,0 +1,795 @@
+[
+ {
+  "category": "A-exact",
+  "text": "ماء",
+  "expected": [
+   "water"
+  ],
+  "patched_status": "success",
+  "patched_sign_ids": [
+   "water"
+  ],
+  "patched_missing_units": [],
+  "correct_patched": true
+ },
+ {
+  "category": "A-exact",
+  "text": "تفاحة",
+  "expected": [
+   "apple"
+  ],
+  "patched_status": "success",
+  "patched_sign_ids": [
+   "apple"
+  ],
+  "patched_missing_units": [],
+  "correct_patched": true
+ },
+ {
+  "category": "A-exact",
+  "text": "كلب",
+  "expected": [
+   "dog-fs"
+  ],
+  "patched_status": "success",
+  "patched_sign_ids": [
+   "dog-fs"
+  ],
+  "patched_missing_units": [],
+  "correct_patched": true
+ },
+ {
+  "category": "A-exact",
+  "text": "قطة",
+  "expected": [
+   "cat"
+  ],
+  "patched_status": "success",
+  "patched_sign_ids": [
+   "cat"
+  ],
+  "patched_missing_units": [],
+  "correct_patched": true
+ },
+ {
+  "category": "A-exact",
+  "text": "سيارة",
+  "expected": [
+   "car"
+  ],
+  "patched_status": "success",
+  "patched_sign_ids": [
+   "car"
+  ],
+  "patched_missing_units": [],
+  "correct_patched": true
+ },
+ {
+  "category": "A-exact",
+  "text": "كتاب",
+  "expected": [
+   "book"
+  ],
+  "patched_status": "success",
+  "patched_sign_ids": [
+   "book"
+  ],
+  "patched_missing_units": [],
+  "correct_patched": true
+ },
+ {
+  "category": "A-exact",
+  "text": "حليب",
+  "expected": [
+   "milk"
+  ],
+  "patched_status": "success",
+  "patched_sign_ids": [
+   "milk"
+  ],
+  "patched_missing_units": [],
+  "correct_patched": true
+ },
+ {
+  "category": "A-exact",
+  "text": "بيت",
+  "expected": [
+   "home"
+  ],
+  "patched_status": "success",
+  "patched_sign_ids": [
+   "home"
+  ],
+  "patched_missing_units": [],
+  "correct_patched": true
+ },
+ {
+  "category": "A-exact",
+  "text": "مرحبا",
+  "expected": [
+   "hello"
+  ],
+  "patched_status": "success",
+  "patched_sign_ids": [
+   "hello"
+  ],
+  "patched_missing_units": [],
+  "correct_patched": true
+ },
+ {
+  "category": "B-handoff",
+  "text": "أريد تناول المثلجات",
+  "expected": [
+   "food",
+   "ice-cream"
+  ],
+  "patched_status": "success",
+  "patched_sign_ids": [
+   "food",
+   "ice-cream"
+  ],
+  "patched_missing_units": [],
+  "correct_patched": true
+ },
+ {
+  "category": "B-handoff",
+  "text": "بدي أشرب مي وآكل تفاحة",
+  "expected": [
+   "drink2",
+   "water",
+   "food",
+   "apple"
+  ],
+  "patched_status": "success",
+  "patched_sign_ids": [
+   "drink2",
+   "water",
+   "food",
+   "apple"
+  ],
+  "patched_missing_units": [],
+  "correct_patched": true
+ },
+ {
+  "category": "B-handoff",
+  "text": "أنا عطشان",
+  "expected": [
+   "thirsty"
+  ],
+  "patched_status": "success",
+  "patched_sign_ids": [
+   "thirsty"
+  ],
+  "patched_missing_units": [],
+  "correct_patched": true
+ },
+ {
+  "category": "B-handoff",
+  "text": "وين السيارة؟",
+  "expected": [
+   "where",
+   "car"
+  ],
+  "patched_status": "success",
+  "patched_sign_ids": [
+   "where",
+   "car"
+  ],
+  "patched_missing_units": [],
+  "correct_patched": true
+ },
+ {
+  "category": "B-handoff",
+  "text": "أنا جوعانة وبدي أكل",
+  "expected": [
+   "hungry",
+   "food"
+  ],
+  "patched_status": "success",
+  "patched_sign_ids": [
+   "hungry",
+   "food"
+  ],
+  "patched_missing_units": [],
+  "correct_patched": true
+ },
+ {
+  "category": "B-handoff",
+  "text": "أحب الشوكولاتة",
+  "expected": [
+   "like",
+   "chocolate"
+  ],
+  "patched_status": "success",
+  "patched_sign_ids": [
+   "like",
+   "chocolate"
+  ],
+  "patched_missing_units": [],
+  "correct_patched": true
+ },
+ {
+  "category": "C-norm",
+  "text": "أريد الماء",
+  "expected": [
+   "water"
+  ],
+  "patched_status": "success",
+  "patched_sign_ids": [
+   "water"
+  ],
+  "patched_missing_units": [],
+  "correct_patched": true
+ },
+ {
+  "category": "C-norm",
+  "text": "بالسيارة",
+  "expected": [
+   "car"
+  ],
+  "patched_status": "success",
+  "patched_sign_ids": [
+   "car"
+  ],
+  "patched_missing_units": [],
+  "correct_patched": true
+ },
+ {
+  "category": "C-norm",
+  "text": "للبيت",
+  "expected": [
+   "home"
+  ],
+  "patched_status": "success",
+  "patched_sign_ids": [
+   "home"
+  ],
+  "patched_missing_units": [],
+  "correct_patched": true
+ },
+ {
+  "category": "C-norm",
+  "text": "شكراً",
+  "expected": [
+   "thankyou"
+  ],
+  "patched_status": "success",
+  "patched_sign_ids": [
+   "thankyou"
+  ],
+  "patched_missing_units": [],
+  "correct_patched": true
+ },
+ {
+  "category": "C-norm",
+  "text": "شكرا",
+  "expected": [
+   "thankyou"
+  ],
+  "patched_status": "success",
+  "patched_sign_ids": [
+   "thankyou"
+  ],
+  "patched_missing_units": [],
+  "correct_patched": true
+ },
+ {
+  "category": "C-norm",
+  "text": "غداً",
+  "expected": [
+   "tomorrow"
+  ],
+  "patched_status": "success",
+  "patched_sign_ids": [
+   "tomorrow"
+  ],
+  "patched_missing_units": [],
+  "correct_patched": true
+ },
+ {
+  "category": "C-norm",
+  "text": "غدا",
+  "expected": [
+   "tomorrow"
+  ],
+  "patched_status": "success",
+  "patched_sign_ids": [
+   "tomorrow"
+  ],
+  "patched_missing_units": [],
+  "correct_patched": true
+ },
+ {
+  "category": "C-norm",
+  "text": "بكرة",
+  "expected": [
+   "tomorrow"
+  ],
+  "patched_status": "success",
+  "patched_sign_ids": [
+   "tomorrow"
+  ],
+  "patched_missing_units": [],
+  "correct_patched": true
+ },
+ {
+  "category": "C-norm",
+  "text": "بكره",
+  "expected": [
+   "tomorrow"
+  ],
+  "patched_status": "success",
+  "patched_sign_ids": [
+   "hate"
+  ],
+  "patched_missing_units": [],
+  "correct_patched": false
+ },
+ {
+  "category": "C-norm",
+  "text": "قطه",
+  "expected": [
+   "cat"
+  ],
+  "patched_status": "not_found",
+  "patched_sign_ids": [],
+  "patched_missing_units": [
+   "قطه"
+  ],
+  "correct_patched": false
+ },
+ {
+  "category": "C-norm",
+  "text": "مَاء",
+  "expected": [
+   "water"
+  ],
+  "patched_status": "success",
+  "patched_sign_ids": [
+   "water"
+  ],
+  "patched_missing_units": [],
+  "correct_patched": true
+ },
+ {
+  "category": "C-norm",
+  "text": "شُكْرًا",
+  "expected": [
+   "thankyou"
+  ],
+  "patched_status": "success",
+  "patched_sign_ids": [
+   "thankyou"
+  ],
+  "patched_missing_units": [],
+  "correct_patched": true
+ },
+ {
+  "category": "C-norm",
+  "text": "مـــاء",
+  "expected": [
+   "water"
+  ],
+  "patched_status": "success",
+  "patched_sign_ids": [
+   "water"
+  ],
+  "patched_missing_units": [],
+  "correct_patched": true
+ },
+ {
+  "category": "C-norm",
+  "text": "أهلا",
+  "expected": [
+   "hello"
+  ],
+  "patched_status": "success",
+  "patched_sign_ids": [
+   "hello"
+  ],
+  "patched_missing_units": [],
+  "correct_patched": true
+ },
+ {
+  "category": "C-norm",
+  "text": "هناك",
+  "expected": [
+   "there"
+  ],
+  "patched_status": "success",
+  "patched_sign_ids": [
+   "there"
+  ],
+  "patched_missing_units": [],
+  "correct_patched": true
+ },
+ {
+  "category": "C-norm",
+  "text": "هُناك",
+  "expected": [
+   "there"
+  ],
+  "patched_status": "success",
+  "patched_sign_ids": [
+   "there"
+  ],
+  "patched_missing_units": [],
+  "correct_patched": true
+ },
+ {
+  "category": "D-collision",
+  "text": "الكل",
+  "expected": null,
+  "patched_status": "success",
+  "patched_sign_ids": [
+   "all",
+   "weus"
+  ],
+  "patched_missing_units": [],
+  "correct_patched": null
+ },
+ {
+  "category": "D-collision",
+  "text": "هو",
+  "expected": null,
+  "patched_status": "success",
+  "patched_sign_ids": [
+   "he",
+   "it-fs"
+  ],
+  "patched_missing_units": [],
+  "correct_patched": null
+ },
+ {
+  "category": "D-collision",
+  "text": "السحاب",
+  "expected": null,
+  "patched_status": "success",
+  "patched_sign_ids": [
+   "cloud",
+   "zipper"
+  ],
+  "patched_missing_units": [],
+  "correct_patched": null
+ },
+ {
+  "category": "D-collision",
+  "text": "يسقط",
+  "expected": null,
+  "patched_status": "success",
+  "patched_sign_ids": [
+   "drop",
+   "fall-down"
+  ],
+  "patched_missing_units": [],
+  "correct_patched": null
+ },
+ {
+  "category": "E-false-pos",
+  "text": "قل لي الحقيقة",
+  "expected": [],
+  "patched_status": "partial",
+  "patched_sign_ids": [
+   "mine"
+  ],
+  "patched_missing_units": [
+   "قل",
+   "الحقيقة"
+  ],
+  "correct_patched": false
+ },
+ {
+  "category": "E-false-pos",
+  "text": "اه فهمت",
+  "expected": null,
+  "patched_status": "partial",
+  "patched_sign_ids": [
+   "yes"
+  ],
+  "patched_missing_units": [
+   "فهمت"
+  ],
+  "correct_patched": null
+ },
+ {
+  "category": "E-false-pos",
+  "text": "في حال تأخرت",
+  "expected": null,
+  "patched_status": "partial",
+  "patched_sign_ids": [
+   "if-fs"
+  ],
+  "patched_missing_units": [
+   "تاخرت"
+  ],
+  "correct_patched": null
+ },
+ {
+  "category": "E-false-pos",
+  "text": "هل هو هنا",
+  "expected": null,
+  "patched_status": "partial",
+  "patched_sign_ids": [
+   "he",
+   "it-fs"
+  ],
+  "patched_missing_units": [
+   "هنا"
+  ],
+  "correct_patched": null
+ },
+ {
+  "category": "F-unsupported",
+  "text": "مدرسة",
+  "expected": [],
+  "patched_status": "not_found",
+  "patched_sign_ids": [],
+  "patched_missing_units": [
+   "مدرسة"
+  ],
+  "correct_patched": true
+ },
+ {
+  "category": "F-unsupported",
+  "text": "مستشفى",
+  "expected": [],
+  "patched_status": "not_found",
+  "patched_sign_ids": [],
+  "patched_missing_units": [
+   "مستشفي"
+  ],
+  "correct_patched": true
+ },
+ {
+  "category": "F-unsupported",
+  "text": "أحتاج مساعدة",
+  "expected": [],
+  "patched_status": "not_found",
+  "patched_sign_ids": [],
+  "patched_missing_units": [
+   "احتاج",
+   "مساعدة"
+  ],
+  "correct_patched": true
+ },
+ {
+  "category": "F-unsupported",
+  "text": "لا",
+  "expected": [],
+  "patched_status": "not_found",
+  "patched_sign_ids": [],
+  "patched_missing_units": [
+   "لا"
+  ],
+  "correct_patched": true
+ },
+ {
+  "category": "F-unsupported",
+  "text": "طبيب الأسنان",
+  "expected": [],
+  "patched_status": "partial",
+  "patched_sign_ids": [
+   "tooth"
+  ],
+  "patched_missing_units": [
+   "طبيب"
+  ],
+  "correct_patched": false
+ },
+ {
+  "category": "G-english",
+  "text": "water",
+  "expected": [
+   "water"
+  ],
+  "patched_status": "not_found",
+  "patched_sign_ids": [],
+  "patched_missing_units": [
+   "water"
+  ],
+  "correct_patched": false
+ },
+ {
+  "category": "G-english",
+  "text": "I want water",
+  "expected": [
+   "water"
+  ],
+  "patched_status": "not_found",
+  "patched_sign_ids": [],
+  "patched_missing_units": [
+   "I",
+   "want",
+   "water"
+  ],
+  "correct_patched": false
+ },
+ {
+  "category": "G-english",
+  "text": "thank you",
+  "expected": [
+   "thankyou"
+  ],
+  "patched_status": "success",
+  "patched_sign_ids": [
+   "thankyou"
+  ],
+  "patched_missing_units": [],
+  "correct_patched": true
+ },
+ {
+  "category": "G-english",
+  "text": "dog",
+  "expected": [
+   "dog-fs"
+  ],
+  "patched_status": "not_found",
+  "patched_sign_ids": [],
+  "patched_missing_units": [
+   "dog"
+  ],
+  "correct_patched": false
+ },
+ {
+  "category": "G-english",
+  "text": "hello",
+  "expected": [
+   "hello"
+  ],
+  "patched_status": "not_found",
+  "patched_sign_ids": [],
+  "patched_missing_units": [
+   "hello"
+  ],
+  "correct_patched": false
+ },
+ {
+  "category": "G-english",
+  "text": "بدي water",
+  "expected": [
+   "water"
+  ],
+  "patched_status": "not_found",
+  "patched_sign_ids": [],
+  "patched_missing_units": [
+   "water"
+  ],
+  "correct_patched": false
+ },
+ {
+  "category": "H-semantic",
+  "text": "أريد السفر بالطائرة",
+  "expected": [
+   "airplane"
+  ],
+  "patched_status": "success",
+  "patched_sign_ids": [
+   "airplane"
+  ],
+  "patched_missing_units": [],
+  "correct_patched": true
+ },
+ {
+  "category": "H-semantic",
+  "text": "أحتاج حجز رحلة جوية",
+  "expected": [
+   "airplane"
+  ],
+  "patched_status": "partial",
+  "patched_sign_ids": [
+   "airplane"
+  ],
+  "patched_missing_units": [
+   "احتاج",
+   "حجز"
+  ],
+  "correct_patched": true
+ },
+ {
+  "category": "H-semantic",
+  "text": "أشعر بالنعاس الشديد",
+  "expected": [
+   "sleepy"
+  ],
+  "patched_status": "not_found",
+  "patched_sign_ids": [],
+  "patched_missing_units": [
+   "اشعر",
+   "بالنعاس",
+   "الشديد"
+  ],
+  "correct_patched": false
+ },
+ {
+  "category": "H-semantic",
+  "text": "أبي يقرأ كتابا",
+  "expected": [
+   "father-1_id99581610241213",
+   "book"
+  ],
+  "patched_status": "partial",
+  "patched_sign_ids": [
+   "father-1_id99581610241213"
+  ],
+  "patched_missing_units": [
+   "يقرا",
+   "كتابا"
+  ],
+  "correct_patched": false
+ },
+ {
+  "category": "H-semantic",
+  "text": "الجو حار جدا اليوم",
+  "expected": [
+   "hot2"
+  ],
+  "patched_status": "partial",
+  "patched_sign_ids": [
+   "hot2"
+  ],
+  "patched_missing_units": [
+   "جدا",
+   "اليوم"
+  ],
+  "correct_patched": true
+ },
+ {
+  "category": "H-semantic",
+  "text": "أريد أن أنام في السرير",
+  "expected": [
+   "sleepy",
+   "bed"
+  ],
+  "patched_status": "success",
+  "patched_sign_ids": [
+   "sleepy",
+   "bed"
+  ],
+  "patched_missing_units": [],
+  "correct_patched": true
+ },
+ {
+  "category": "I-edge",
+  "text": "123",
+  "expected": [],
+  "patched_status": "not_found",
+  "patched_sign_ids": [],
+  "patched_missing_units": [
+   "123"
+  ],
+  "correct_patched": true
+ },
+ {
+  "category": "I-edge",
+  "text": "😀",
+  "expected": [],
+  "patched_status": "not_found",
+  "patched_sign_ids": [],
+  "patched_missing_units": [
+   "😀"
+  ],
+  "correct_patched": true
+ },
+ {
+  "category": "I-edge",
+  "text": "؟؟؟",
+  "expected": [],
+  "patched_status": "not_found",
+  "patched_sign_ids": [],
+  "patched_missing_units": [],
+  "correct_patched": true
+ },
+ {
+  "category": "I-edge",
+  "text": "ماء ماء ماء ماء ماء ماء ماء ماء ماء ماء ... (1200 chars)",
+  "expected": [
+   "water"
+  ],
+  "patched_status": "success",
+  "patched_sign_ids": [
+   "water"
+  ],
+  "patched_missing_units": [],
+  "correct_patched": true
+ }
+]

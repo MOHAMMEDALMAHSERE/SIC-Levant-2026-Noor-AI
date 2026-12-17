@@ -1,0 +1,17 @@
+{
+  "id": "rgb-exif-bilinear256-centercrop224-imagenet-v1",
+  "input": "EXIF-oriented RGB",
+  "short_side": 256,
+  "interpolation": "bilinear",
+  "center_crop": 224,
+  "mean": [
+    0.485,
+    0.456,
+    0.406
+  ],
+  "std": [
+    0.229,
+    0.224,
+    0.225
+  ]
+}

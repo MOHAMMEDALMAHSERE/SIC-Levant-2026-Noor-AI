@@ -1,0 +1,61 @@
+--- original/noor_vision.py
++++ v1.0/noor_vision.py
+@@ -200,6 +200,10 @@
+     near_m: Tuple[float, float] = (1.0, 2.5)          # metric: very_close < 1.0 m <= close < 2.5 m <= far
+     near_rel: Tuple[float, float] = (0.75, 0.50)      # relative closeness: very_close >= .75 > close >= .50
+     meters_step: float = 0.5              # spoken metres are rounded (the estimate is not cm-accurate)
++    # v1.0: Depth Anything metric output was never calibrated against measured distances for this camera.
++    # False (default) = no metre values are spoken; answers use near/far words. distance_m stays in the JSON
++    # (distance_source = metric_depth_unvalidated) for internal hazard thresholds. Set True only after calibration.
++    expose_metric_distance: bool = False
+     # path / obstacles
+     path_x: Tuple[float, float] = (0.30, 0.70)        # walking corridor (fraction of width)
+     path_min_bottom: float = 0.45         # object must reach below this fraction of the height
+@@ -212,7 +216,8 @@
+     ocr_langs: Tuple[str, ...] = ("ar", "en")
+     ocr_min_conf: float = 0.50            # lines below this are treated as unclear and dropped
+     ocr_good_enough: float = 0.85         # mean confidence above this on a good image -> no second pass
+-    ocr_fix_rtl: Dict[str, bool] = field(default_factory=lambda: {"easyocr": True, "paddle": False})
++    # v1.0 fix (12/10 test): EasyOCR already returns Arabic in logical order; reversing it scrambled the text
++    ocr_fix_rtl: Dict[str, bool] = field(default_factory=lambda: {"easyocr": False, "paddle": False})
+     ocr_max_side: int = 1600              # first pass: downscale huge photos (speed)
+     ocr_min_side: int = 800               # enhanced pass: upscale small text up to this shorter side
+     ocr_max_upscale: float = 3.0
+@@ -790,14 +795,14 @@
+         return round(float(np.percentile(reg, 10)), 2) if reg.size else None
+ 
+     def _spoken_meters(self, m: Optional[float]) -> Optional[str]:
+-        if m is None:
++        if m is None or not self.cfg.expose_metric_distance:
+             return None
+         step = self.cfg.meters_step
+         v = max(step, round(m / step) * step)
+         return f"{v:.1f}".rstrip("0").rstrip(".")
+ 
+     def _distance_phrase(self, o: dict) -> str:
+-        if o.get("distance_m") is not None:
++        if o.get("distance_m") is not None and self.cfg.expose_metric_distance:
+             return f"على بعد {self._spoken_meters(o['distance_m'])} متر"
+         return o.get("proximity_ar") or ""
+ 
+@@ -912,6 +917,10 @@
+             o.pop("_mask", None)
+         if res["result"].get("text"):
+             res["text"] = res["result"]["text"]
++        # v1.0: metre values stay in the JSON for internal logic (hazard thresholds) but are flagged as
++        # unvalidated; noor_vision's own Arabic answers never speak them unless expose_metric_distance=True.
++        res["result"]["metric_distance_validated"] = False
++        res["result"]["metric_distance_spoken"] = bool(self.cfg.expose_metric_distance)
+         res["timing_ms"]["total"] = round((time.perf_counter() - t0) * 1000, 1)
+         return res
+ 
+@@ -1122,7 +1131,8 @@
+             info = self._stuff_distance(depth, kind, w, h)
+             res["result"].update(info)
+             name = ar_def(target)
+-            dist = f"على بعد {self._spoken_meters(info['distance_m'])} متر" if info["distance_m"] is not None else PROXIMITY_AR[info["proximity"]]
++            dist = (f"على بعد {self._spoken_meters(info['distance_m'])} متر" if self._spoken_meters(info["distance_m"]) is not None
++                    else PROXIMITY_AR[info["proximity"]])
+             res["slots"].update(obj=name, meters=self._spoken_meters(info["distance_m"]), direction=DIRECTION_AR["center"])
+             res.update(found=True, answer_ar=f"{name} {dist}.")
+             return

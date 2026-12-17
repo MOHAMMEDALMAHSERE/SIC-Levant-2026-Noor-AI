@@ -1,0 +1,8 @@
+# Runtime (inference only). Tested 12 Dec 2026 on Windows 11 / Python 3.12.10 with:
+#   torch 2.14.1+cu126, torchvision 0.29.1+cu126, Pillow 11.3.0, numpy 2.2.6
+# and on Linux / Python 3.13 with torch 2.15.0, torchvision 0.29.2, Pillow 13.0.0, numpy 2.5.5.
+# v0.2.0 training pins were torch 2.9.1 / torchvision 0.24.1 (also compatible).
+torch>=2.4
+torchvision>=0.19
+Pillow>=10.4
+numpy>=1.26
