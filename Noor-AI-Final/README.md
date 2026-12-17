@@ -1,5 +1,9 @@
 # Noor AI
 
+## Project demo
+
+**[Watch the final demo](https://drive.google.com/file/d/18gGnUmjtPSeuMzVrevey93Gqs09NTZds/view?usp=drive_link)** (Google Drive)
+
 ## External model assets and integration fixes
 
 **Nour Al Houda Tabaja, AI Systems Engineer and Integration Lead**, tested the team's models, debugged integration issues and prepared the corrected versions for Noor AI. Each team member retains credit for their original model.
