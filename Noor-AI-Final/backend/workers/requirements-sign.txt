@@ -1,0 +1,8 @@
+# Sign-recognition worker environment (Mohammed Ali's ASL-250 recogniser), verified as "venv_sign_rec".
+# The worker itself needs only the standard library. Install torch from the CUDA (or CPU) index first:
+#   py -3.12 -m venv venv_sign_rec
+#   venv_sign_rec\Scripts\python -m pip install torch==2.14.1 --index-url https://download.pytorch.org/whl/cu126
+#   venv_sign_rec\Scripts\python -m pip install -r workers\requirements-sign.txt
+-r ../components/sign_recognition/requirements.txt
+mediapipe==1.4.0
+opencv-python==5.1.0.95

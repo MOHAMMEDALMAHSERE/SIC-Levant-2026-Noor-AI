@@ -1,0 +1,52 @@
+--- original/noor_app.py
++++ v1.0/noor_app.py
+@@ -110,7 +110,7 @@
+             except Exception as e:
+                 logger.warning("TTS disabled (%s). pip install pyttsx3", e)
+ 
+-    def say(self, text: str, interrupt: bool = False):
++    def say(self, text: str, interrupt: bool = False, reply=None):   # reply is used only by XttsSpeaker
+         print(("⚡ " if interrupt else "🔊 ") + text, flush=True)
+         if self.engine is None:
+             return
+@@ -182,7 +182,12 @@
+             logger.warning("vision error: %s", v.get("error"))
+             return None
+         # 1) multi-object tracks: IoU match, require >=2 hits, drop one-frame flashes
++        first_frame = not self._history
+         tracked = self.tracker.update(v)
++        if first_frame and stt is not None:
++            # a direct question on the very first frame (startup / --image): nothing can be "seen twice" yet,
++            # so answer from this frame instead of dropping every object
++            tracked = dict(tracked, objects=list(v.get("objects") or []))
+         # 2) median distance / direction over recent scene history
+         smoothed = hr.smooth_vision(list(self._history), tracked)
+         self._history.append(tracked)
+@@ -203,7 +208,7 @@
+         if self.stt is not None:                        # STT keeps listening for "قف" only, ignores our own echo
+             self.stt.begin_speaking(reply.text)
+         try:
+-            self.speaker.say(reply.text, interrupt=reply.interrupt)
++            self.speaker.say(reply.text, interrupt=reply.interrupt, reply=reply)
+         finally:
+             if self.stt is not None:
+                 self.stt.end_speaking()
+@@ -275,6 +280,8 @@
+     ap.add_argument("--text-loop", action="store_true", help="type sentences (no microphone)")
+     ap.add_argument("--llm", default=None, help="hybrid_responder LLM: auto | ollama:qwen3:1.7b | hf:Qwen/Qwen3-0.6B | none")
+     ap.add_argument("--tts", action="store_true", help="speak replies with pyttsx3")
++    ap.add_argument("--xtts", default=None, metavar="PACKAGE_DIR",
++                    help="speak with the fine-tuned XTTS voice (folder holding model/, refs/, tts_inference.py); falls back to pyttsx3")
+     ap.add_argument("--depth", default="metric_indoor", help="metric_indoor | metric_outdoor | relative | midas | none")
+     ap.add_argument("--no-blip", action="store_true")
+     ap.add_argument("--ocr", default="easyocr", choices=["easyocr", "paddle"], help="read_text engine (choose with compare_ocr.py)")
+@@ -301,6 +308,9 @@
+     if llm is not None:
+         responder.warmup(background=True)
+     speaker = Speaker(tts=a.tts)
++    if a.xtts:
++        from noor_tts_bridge import XttsSpeaker
++        speaker = XttsSpeaker(a.xtts, fallback=Speaker(tts=True))
+ 
+     live = a.camera is not None and not (a.text or a.text_loop)
+     stt_mod, pipe = build_stt(load_audio=live)

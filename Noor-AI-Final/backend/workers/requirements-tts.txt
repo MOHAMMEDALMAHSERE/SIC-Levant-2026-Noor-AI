@@ -1,0 +1,10 @@
+# Arabic XTTS worker environment (Khuzama's fine-tuned XTTS-v2), verified as "venv_tts".
+# Needs FFmpeg *shared* build on PATH (winget install Gyan.FFmpeg.Shared) and the 1.9 GB model.pth
+# (not redistributed; non-commercial Coqui Public Model License). Install torch from the CUDA index first:
+#   py -3.12 -m venv venv_tts
+#   venv_tts\Scripts\python -m pip install torch==2.14.1 torchaudio --index-url https://download.pytorch.org/whl/cu126
+#   venv_tts\Scripts\python -m pip install -r workers\requirements-tts.txt
+-r ../components/tts/requirements.txt
+coqui-tts==0.28.0
+transformers==5.22.1
+numpy==2.4.6

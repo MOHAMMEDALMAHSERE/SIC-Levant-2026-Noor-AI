@@ -1,0 +1,6 @@
+# Verified 13 Dec 2026: Windows 11 / Python 3.12.10 (laptop, CPU + CUDA 12.6) and Linux / Python 3.13 (CPU).
+# CPU-only machines: pip install torch==2.14.1 --index-url https://download.pytorch.org/whl/cpu   (avoids the 2.5 GB CUDA wheel)
+torch==2.14.1
+mediapipe==1.4.0
+opencv-python==5.1.0.95
+numpy>=1.26,<3

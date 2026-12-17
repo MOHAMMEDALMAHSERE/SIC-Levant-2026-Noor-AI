@@ -1,0 +1,11 @@
+# Vision only (minimal). Python 3.12. Install torch/torchvision FIRST from the PyTorch index (cpu or cu126).
+# Exact versions verified on the test laptop are listed in requirements-verified.txt (filled from pip freeze of the verification run).
+ultralytics==8.4.208
+# ultralytics may auto-install its CLIP tokenizer on first text-prompt use (see requirements-verified.txt for the exact set)
+easyocr
+opencv-python
+numpy
+pillow
+pi-heif               # ultralytics image loader dependency (it tried to auto-install it during the laptop test)
+# optional: depth (Depth-Anything) and scene captions (BLIP):  transformers
+# optional: FastAPI demo app vision_api.py:  fastapi uvicorn python-multipart

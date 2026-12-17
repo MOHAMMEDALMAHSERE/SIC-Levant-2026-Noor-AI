@@ -1,0 +1,17 @@
+node_modules/
+dist/
+dist-demo/
+.npm-cache/
+.browser-profile/
+.validation-tools/
+test-results/
+playwright-report/
+.env*
+!.env.example
+!.env.*.example
+*.local
+coverage/
+.vite/
+.vite-temp/
+*.tsbuildinfo
+blob-report/

@@ -1,0 +1,8 @@
+# Verified 12-13 Dec 2026 on Windows 11 / Python 3.12.10 (CPU). Install CPU torch first to avoid a 2.5 GB CUDA wheel:
+#   pip install torch==2.15.0 --index-url https://download.pytorch.org/whl/cpu
+torch==2.15.0
+sentence-transformers==6.3.0
+transformers==5.27.1
+numpy>=1.26
+fastapi==0.168.0
+uvicorn[standard]>=0.30

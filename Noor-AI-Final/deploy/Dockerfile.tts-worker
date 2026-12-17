@@ -1,0 +1,18 @@
+# Khuzama's fine-tuned Arabic XTTS-v2 as an internal worker (no public port). The 1.9 GB model.pth is
+# mounted at /models/tts/model (non-commercial Coqui Public Model License: do not bake it into a public image).
+#   docker build -f deploy/Dockerfile.tts-worker -t noor-tts-worker .
+FROM python:3.12-slim-bookworm
+ARG TORCH_INDEX=https://download.pytorch.org/whl/cpu
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1 \
+    NOOR_TTS_MODEL_DIR=/models/tts/model NOOR_TTS_DEVICE=auto COQUI_TOS_AGREED=1
+RUN apt-get update && apt-get install -y --no-install-recommends ffmpeg libsndfile1 \
+    && rm -rf /var/lib/apt/lists/* && useradd --create-home --uid 10001 noor
+WORKDIR /app/backend
+COPY backend/components/tts/requirements.txt components/tts/requirements.txt
+COPY backend/workers/requirements-tts.txt workers/requirements-tts.txt
+RUN pip install torch==2.14.1 torchaudio --index-url "$TORCH_INDEX" && pip install -r workers/requirements-tts.txt
+COPY backend/workers/ workers/
+COPY backend/components/tts/ components/tts/
+USER noor
+EXPOSE 8102
+CMD ["python", "workers/tts_worker.py", "--host", "0.0.0.0"]

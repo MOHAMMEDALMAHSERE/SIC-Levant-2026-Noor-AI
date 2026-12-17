@@ -1,0 +1,24 @@
+# Main backend environment for NOOR_MODE=model (vision, Gentle Camera Guide, STT, intent, sign retrieval,
+# orchestration). Verified on the MSI laptop (Windows 11, Python 3.12.10, GTX 1650 4 GB) as "venv_main".
+# Install torch first from the CUDA index, e.g.:
+#   py -3.12 -m venv venv_main
+#   venv_main\Scripts\python -m pip install torch==2.14.1 torchvision==0.29.1 --index-url https://download.pytorch.org/whl/cu126
+#   venv_main\Scripts\python -m pip install -r requirements-models.txt
+# Exact per-component pins: components/<name>/requirements-verified.txt
+-r requirements.txt
+transformers==5.27.0
+ultralytics==8.4.208
+easyocr==1.7.2
+faster-whisper==1.2.1
+av==19.0.2
+sentence-transformers==6.3.0
+scikit-learn==1.10.0
+joblib
+numpy==2.5.5
+pillow==13.0.0
+opencv-python-headless
+fastapi==0.166.0
+uvicorn==0.56.0
+python-multipart==0.0.34
+pydantic==2.14.4
+httpx==0.29.0

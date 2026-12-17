@@ -1,0 +1,36 @@
+# Noor AI - full stack with real models.   cp .env.example .env ; edit ; docker compose up --build
+# Only the main server publishes a port, and only on 127.0.0.1. Put HTTPS + access control in front of it
+# before exposing it to a network. Model weights are mounted read-only from NOOR_MODEL_ASSETS.
+services:
+  backend:
+    build: { context: ., dockerfile: deploy/Dockerfile.backend }
+    env_file: .env
+    environment:
+      NOOR_MODE: model
+      NOOR_HOST: 0.0.0.0
+      NOOR_SIGN_WORKER_URL: http://sign-worker:8101
+      NOOR_TTS_WORKER_URL: http://tts-worker:8102
+    ports: ["127.0.0.1:${NOOR_PORT:-8000}:8000"]
+    volumes:
+      - ${NOOR_MODEL_ASSETS:-./Noor-AI-Model-Assets}:/models:ro
+    depends_on: [sign-worker, tts-worker]
+    read_only: true
+    tmpfs: [/tmp, /app/backend/.work]
+    restart: unless-stopped
+  sign-worker:
+    build: { context: ., dockerfile: deploy/Dockerfile.sign-worker }
+    environment: { NOOR_WORKER_TOKEN: "${NOOR_WORKER_TOKEN}" }
+    expose: ["8101"]
+    read_only: true
+    tmpfs: [/tmp]
+    restart: unless-stopped
+  tts-worker:
+    build: { context: ., dockerfile: deploy/Dockerfile.tts-worker }
+    environment: { NOOR_WORKER_TOKEN: "${NOOR_WORKER_TOKEN}" }
+    expose: ["8102"]
+    volumes:
+      - ${NOOR_MODEL_ASSETS:-./Noor-AI-Model-Assets}:/models:ro
+    tmpfs: [/tmp]
+    restart: unless-stopped
+    # GPU (NVIDIA Container Toolkit), optional:
+    # deploy: { resources: { reservations: { devices: [ { driver: nvidia, count: 1, capabilities: [gpu] } ] } } }

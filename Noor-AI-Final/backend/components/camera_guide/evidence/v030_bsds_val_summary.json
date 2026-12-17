@@ -1,0 +1,14 @@
+{
+  "split": "val",
+  "n": 69,
+  "classified": 61,
+  "coverage": 0.8840579710144928,
+  "selective_accuracy": 1.0,
+  "uncertain_by_true_label": {
+    "usable": 2,
+    "blurry": 3,
+    "too_dark": 3
+  },
+  "uncertain_suggestion_correct": 7,
+  "vetoed": 0
+}

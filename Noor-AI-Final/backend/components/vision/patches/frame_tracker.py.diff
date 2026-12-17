@@ -1,0 +1,12 @@
+--- original/frame_tracker.py
++++ v1.0/frame_tracker.py
+@@ -159,7 +159,8 @@
+             bbox = obj.get("bbox")
+             best_id, best_score = None, 0.0
+             for tid, tr in self._tracks.items():
+-                if tr.label != label:
++                # one detection per track per frame (else 2 people in the same frame merge into one track)
++                if tr.label != label or tid in matched_ids:
+                     continue
+                 score = 0.0
+                 if bbox and tr.bbox:

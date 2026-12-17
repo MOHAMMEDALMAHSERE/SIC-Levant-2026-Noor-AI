@@ -1,0 +1,28 @@
+--- original/hybrid_responder.py
++++ v1.0/hybrid_responder.py
+@@ -4,6 +4,7 @@
+ import argparse
+ import gc
+ import logging
++import os
+ import re
+ import threading
+ import time
+@@ -97,10 +98,17 @@
+ _NUM_AR = {3: "ثلاثة", 4: "أربعة", 5: "خمسة", 6: "ستة", 7: "سبعة", 8: "ثمانية", 9: "تسعة", 10: "عشرة"}
+ 
+ 
++# v1.0 (independent integration fix): depth metres are NOT calibrated, so by default no exact distance is spoken.
++# NOOR_SPEAK_METRES=1 restores the original behaviour (only after a calibration study).
++SPEAK_METRES = os.environ.get("NOOR_SPEAK_METRES", "0") == "1"
++
++
+ def distance_phrase(d: Optional[float]) -> Optional[str]:
+     """مسافة منطوقة بالعربية، مقرّبة لأقرب نصف متر (دقة أعلى مضلِّلة للمستخدم)."""
+     if d is None:
+         return None
++    if not SPEAK_METRES:                     # coarse words only (thresholds match noor_vision near_m)
++        return "مسافة قريبة جداً" if d < 1.0 else ("مسافة قريبة" if d < 2.5 else "مسافة بعيدة")
+     if d < 0.4:
+         return "أقل من نصف متر"
+     h = round(d * 2) / 2

@@ -1,0 +1,204 @@
+﻿eman_sign_id,eman_arabic_meaning,video_file,mohammed_label,mohammed_label_id,mapping,note,video_resolution,video_fps,h264_profile,faststart,recognized_top1,recognized_conf,recognized_correct,in_top5
+after,بعد,after.mp4,after,1,exact,,640x480,29.97,Constrained Baseline,False,after,0.2454,yes,yes
+airplane,طائرة,airplane.mp4,airplane,2,exact,,1024x576,25.0,High,False,airplane,0.4424,yes,yes
+all,كل / الجميع,all.mp4,all,3,exact,,1024x576,25.0,High,False,dryer,0.0324,no,no
+alligator,تمساح,alligator.mp4,alligator,4,exact,,640x360,29.97,Main,True,elephant,0.314,no,yes
+animal,حيوان,animal.mp4,animal,5,exact,,640x480,29.97,Constrained Baseline,False,animal,0.6609,yes,yes
+another,اخر,another.mp4,another,6,exact,,640x480,29.97,Constrained Baseline,False,another,0.1221,yes,yes
+any,اي,any.mp4,any,7,exact,,640x480,29.97,Constrained Baseline,False,any,0.7015,yes,yes
+apple,تفاحة,apple.mp4,apple,8,exact,,640x360,30.0,Main,False,apple,0.8617,yes,yes
+arm,ذراع,arm.mp4,arm,9,exact,,640x480,29.97,Constrained Baseline,False,arm,0.1197,yes,yes
+aunt,عمة او خالة,aunt.mp4,aunt,10,exact,,640x480,29.97,Constrained Baseline,False,aunt,0.1776,yes,yes
+awake,مستيقظ,awake.mp4,awake,11,exact,,640x360,29.97,Baseline,True,wake,0.2589,no,yes
+backyard,الفناء الخلفي,backyard.mp4,backyard,12,exact,,640x360,29.97,Baseline,True,backyard,0.1669,yes,yes
+bad,سيئ,bad.mp4,bad,13,exact,,640x480,29.97,Constrained Baseline,False,bad,0.1868,yes,yes
+balloon,بالون,balloon.mp4,balloon,14,exact,,640x480,29.97,Constrained Baseline,False,balloon,0.4823,yes,yes
+bath,استحمام,bath.mp4,bath,15,exact,,640x480,29.97,Constrained Baseline,False,bath,0.858,yes,yes
+because,لان,because.mp4,because,16,exact,,640x480,29.97,Constrained Baseline,False,because,0.0827,yes,yes
+bed,سرير,bed.mp4,bed,17,exact,,640x480,29.97,Constrained Baseline,False,bed,0.6259,yes,yes
+bedroom,غرفة نوم,bedroom.mp4,bedroom,18,exact,,640x480,29.97,Constrained Baseline,False,bedroom,0.2348,yes,yes
+bee,نحلة,bee.mp4,bee,19,exact,,640x360,29.97,Main,True,loud,0.0979,no,yes
+before,قبل,before.mp4,before,20,exact,,1920x1080,30.0,Main,False,minemy,0.1487,no,no
+beside,بجانب,beside.mp4,beside,21,exact,,320x240,29.97,Constrained Baseline,False,bath,0.0535,no,yes
+better,افضل,better.mp4,better,22,exact,,640x480,29.97,Constrained Baseline,False,better,0.7048,yes,yes
+bird,طائر,bird.mp4,bird,23,exact,,640x480,29.97,Constrained Baseline,False,another,0.0718,no,no
+black,اسود,black.mp4,black,24,exact,,640x480,29.97,Constrained Baseline,False,black,0.7973,yes,yes
+blow,ينفخ,blow.mp4,blow,25,exact,,320x240,29.97,Constrained Baseline,False,blow,0.5694,yes,yes
+blue,ازرق,blue.mp4,blue,26,exact,,1920x1080,30.0,Main,False,blue,0.6286,yes,yes
+boat,قارب,boat.mp4,boat,27,exact,,640x480,29.97,Constrained Baseline,False,arm,0.0571,no,no
+book,كتاب,book.mp4,book,28,exact,,320x240,29.97,Constrained Baseline,False,book,0.3913,yes,yes
+boy,ولد,boy.mp4,boy,29,exact,,640x480,29.97,Constrained Baseline,False,boy,0.6217,yes,yes
+brother,اخ,brother.mp4,brother,30,exact,,640x480,29.97,Constrained Baseline,False,sticky,0.0291,no,no
+brown,بني,brown.mp4,brown,31,exact,,640x480,29.97,Constrained Baseline,False,finger,0.7004,no,no
+bug,حشرة,bug.mp4,bug,32,exact,,640x480,29.97,Constrained Baseline,False,bug,0.4832,yes,yes
+bye,وداعاً,bye.mp4,bye,33,exact,,640x480,29.97,Constrained Baseline,False,bye,0.0596,yes,yes
+call,يتصل,call.mp4,callonphone,34,candidate alias (owner must confirm),,320x240,29.97,Constrained Baseline,False,book,0.0874,no,no
+callonphone,مكالمة,callonphone.mp4,callonphone,34,exact,,640x480,29.97,Constrained Baseline,False,callonphone,0.6758,yes,yes
+can,يستطيع,can.mp4,can,35,exact,,640x480,29.97,Constrained Baseline,False,can,0.5818,yes,yes
+car,سيارة,car.mp4,car,36,exact,,640x480,29.97,Constrained Baseline,False,drawer,0.1674,no,yes
+carrot,جزرة,carrot.mp4,carrot,37,exact,,320x240,29.97,Constrained Baseline,False,carrot,0.4825,yes,yes
+cat,قطة,cat.mp4,cat,38,exact,,640x480,29.97,Constrained Baseline,False,kitty,0.2415,no,yes
+cereal,حبوب الافطار,cereal.mp4,cereal,39,exact,,320x240,29.97,Constrained Baseline,False,hat,0.0307,no,no
+chair,كرسي,chair.mp4,chair,40,exact,,320x240,29.97,Constrained Baseline,False,chair,0.2089,yes,yes
+cheek,خد,cheek.mp4,cheek,41,exact,,1920x1080,29.97,Main,False,cheek,0.147,yes,yes
+child,طفل,child.mp4,child,42,exact,,640x360,29.97,Baseline,True,child,0.1206,yes,yes
+chin,ذقن,chin.mp4,chin,43,exact,,640x360,29.97,Baseline,True,chin,0.3231,yes,yes
+chocolate,شوكولاتة,chocolate.mp4,chocolate,44,exact,,320x240,29.97,Constrained Baseline,False,on,0.0327,no,no
+clean,ينظف,clean.mp4,clean,45,exact,,640x360,29.97,Baseline,True,table,0.1024,no,yes
+close,يغلق,close.mp4,close,46,exact,,320x240,29.97,Constrained Baseline,False,fish,0.1818,no,yes
+closet,خزانة,closet.mp4,closet,47,exact,,640x360,29.97,Baseline,True,weus,0.1066,no,no
+cloud,سحابة,cloud.mp4,cloud,48,exact,,640x480,29.97,Constrained Baseline,False,cloud,0.1231,yes,yes
+clown,مهرج,clown.mp4,clown,49,exact,,640x480,29.97,Constrained Baseline,False,clown,0.3226,yes,yes
+cowboy,راعي بقر,cowboy.mp4,cowboy,51,exact,,640x480,29.97,Constrained Baseline,False,finger,0.0448,no,no
+cry,يبكي,cry.mp4,cry,52,exact,,1024x576,25.0,High,False,face,0.0912,no,no
+cut,يقطع,cut.mp4,cut,53,exact,,640x360,29.97,Baseline,True,zipper,0.1206,no,no
+cute,لطيف,cute.mp4,cute,54,exact,,640x480,29.97,Constrained Baseline,False,cute,0.4876,yes,yes
+dance,يرقص,dance.mp4,dance,56,exact,,640x480,29.97,Constrained Baseline,False,hungry,0.0554,no,no
+dirty,متسخ,dirty.mp4,dirty,57,exact,,640x480,29.97,Constrained Baseline,False,dirty,0.6755,yes,yes
+dog-fs,كلب,dog-fs.mp4,,,no recognition class,"fingerspelled D-O-G, not the lexical sign DOG",640x480,29.97,Constrained Baseline,False,dog,0.7602,n/a,n/a
+doll,دمية,doll.mp4,doll,59,exact,,640x480,29.97,Constrained Baseline,False,doll,0.0877,yes,yes
+donkey,حمار,donkey.mp4,donkey,60,exact,,320x240,29.97,Constrained Baseline,False,donkey,0.5829,yes,yes
+down,اسفل,down.mp4,down,61,exact,,320x240,29.97,Constrained Baseline,False,down,0.3268,yes,yes
+drawer,جارور,drawer.mp4,drawer,62,exact,,320x240,29.97,Constrained Baseline,False,drawer,0.4595,yes,yes
+drink2,يشرب,drink2.mp4,drink,63,candidate alias (owner must confirm),,640x480,29.97,Constrained Baseline,False,drink,0.7509,yes,yes
+drop,سقوط,drop.mp4,drop,64,exact,,640x360,29.97,Baseline,True,shoe,0.2615,no,no
+dry,جاف,dry.mp4,dry,65,exact,,640x480,29.97,Constrained Baseline,False,dry,0.5668,yes,yes
+dryer,مجفف,dryer.mp4,dryer,66,exact,,640x360,29.97,Main,True,dryer,0.0431,yes,yes
+duck,بطة,duck.mp4,duck,67,exact,,640x480,29.97,Constrained Baseline,False,duck,0.6406,yes,yes
+ear,اذن,ear.mp4,ear,68,exact,,1920x1080,30.02,Constrained Baseline,True,cheek,0.0291,no,no
+elephant,فيل,elephant.mp4,elephant,69,exact,,1024x576,25.0,High,False,moon,0.1177,no,no
+empty-broke,فارغ,empty-broke.mp4,empty,70,candidate alias (owner must confirm),,640x480,29.97,Constrained Baseline,False,any,0.087,no,no
+every,كل,every.mp4,every,71,exact,,640x480,29.97,Constrained Baseline,False,hide,0.1028,no,no
+eyes,عيون,eyes.mp4,eye,72,candidate alias (owner must confirm),,640x480,29.97,Constrained Baseline,False,eye,0.565,yes,yes
+face,وجه,face.mp4,face,73,exact,,640x480,29.97,Constrained Baseline,False,face,0.4854,yes,yes
+fall-down,يسقط,fall-down.mp4,fall,74,candidate alias (owner must confirm),,640x360,29.97,Baseline,True,fall,0.0796,yes,yes
+farm,مزرعة,farm.mp4,farm,75,exact,,640x480,29.97,Constrained Baseline,False,weus,0.078,no,no
+fast-quick,سريع,fast-quick.mp4,fast,76,candidate alias (owner must confirm),,640x360,29.97,Baseline,True,fast,0.418,yes,yes
+father-1_id99581610241213,اب,father-1_id99581610241213.mp4,dad,55,candidate alias (owner must confirm),,1024x576,25.0,High,False,dirty,0.0806,no,no
+feef,,feef.mp4,,,no recognition class,"unknown gloss, unreachable in Eman lookup (E10)",640x360,29.97,Main,True,feet,0.517,n/a,n/a
+find,يجد,find.mp4,find,78,exact,,320x240,29.97,Constrained Baseline,False,find,0.6124,yes,yes
+fine,بخير,fine.mp4,fine,79,exact,,640x480,29.97,Constrained Baseline,False,fine,0.7923,yes,yes
+finger,اصبع,finger.mp4,finger,80,exact,,640x480,29.97,Constrained Baseline,False,pajamas,0.0625,no,no
+finish2,ينتهي,finish2.mp4,finish,81,candidate alias (owner must confirm),,640x480,29.97,Constrained Baseline,False,finish,0.2254,yes,yes
+fire,نار,fire.mp4,,,no recognition class,no FIRE class (only fireman),640x480,29.97,Constrained Baseline,False,wait,0.336,n/a,n/a
+first,الاول,first.mp4,first,83,exact,,320x240,29.97,Constrained Baseline,False,jacket,0.0827,no,no
+fish,سمكة,fish.mp4,fish,84,exact,,640x360,30.0,Main,False,bath,0.0787,no,yes
+flag,علم,flag.mp4,flag,85,exact,,640x480,29.97,Constrained Baseline,False,police,0.0877,no,no
+flower,زهرة,flower.mp4,flower,86,exact,,640x480,29.97,Constrained Baseline,False,flower,0.6656,yes,yes
+food,طعام,food.mp4,food,87,exact,,640x480,29.97,Constrained Baseline,False,food,0.2031,yes,yes
+for,من اجل,for.mp4,for,88,exact,,640x480,29.97,Constrained Baseline,False,for,0.5099,yes,yes
+frog,ضفدع,frog.mp4,frog,90,exact,,640x480,29.97,Constrained Baseline,False,frog,0.441,yes,yes
+garbage,قمامة,garbage.mp4,garbage,91,exact,,320x240,29.97,Constrained Baseline,False,frog,0.0389,no,yes
+gift,هدية,gift.mp4,gift,92,exact,,320x240,29.97,Constrained Baseline,False,gift,0.4959,yes,yes
+giraffe,زرافة,giraffe.mp4,giraffe,93,exact,,640x480,29.97,Constrained Baseline,False,giraffe,0.1368,yes,yes
+girl,بنت,girl.mp4,girl,94,exact,,640x480,29.97,Constrained Baseline,False,girl,0.4996,yes,yes
+give,يعطي,give.mp4,give,95,exact,,1920x1080,24.0,Main,True,give,0.1046,yes,yes
+glass,كوب,glass.mp4,glasswindow,96,candidate alias (owner must confirm),,640x360,29.97,Baseline,True,eye,0.1054,no,yes
+go,يذهب,go.mp4,go,97,exact,,640x480,29.97,Constrained Baseline,False,shhh,0.192,no,no
+goose,وزة,goose.mp4,goose,98,exact,,640x360,29.97,Main,True,frog,0.0374,no,no
+grandma,جدة,grandma.mp4,grandma,99,exact,,640x480,29.97,Constrained Baseline,False,grandma,0.0939,yes,yes
+grandpa,جد,grandpa.mp4,grandpa,100,exact,,320x240,29.97,Constrained Baseline,False,arm,0.0297,no,no
+grass,عشب,grass.mp4,grass,101,exact,,320x240,29.97,Constrained Baseline,False,quiet,0.0648,no,no
+green,اخضر,green.mp4,green,102,exact,,640x480,29.97,Constrained Baseline,False,green,0.3671,yes,yes
+gum,علكة,gum.mp4,gum,103,exact,,640x480,29.97,Constrained Baseline,False,gum,0.6704,yes,yes
+hair,شعر,hair.mp4,hair,104,exact,,640x480,29.97,Constrained Baseline,False,hair,0.0461,yes,yes
+happy,سعيد,happy.mp4,happy,105,exact,,640x480,29.97,Constrained Baseline,False,happy,0.6687,yes,yes
+hat,قبعة,hat.mp4,hat,106,exact,,640x480,29.97,Constrained Baseline,False,hat,0.7266,yes,yes
+hate,يكره,hate.mp4,hate,107,exact,,320x240,29.97,Constrained Baseline,False,hate,0.1323,yes,yes
+have,يملك,have.mp4,have,108,exact,,640x480,29.97,Constrained Baseline,False,have,0.7521,yes,yes
+he,هو,he.mp4,hesheit,115,candidate alias (owner must confirm),,640x480,29.97,Constrained Baseline,False,go,0.1553,no,yes
+head,راس,head.mp4,head,110,exact,,640x480,29.97,Constrained Baseline,False,head,0.7142,yes,yes
+hear-sound,يسمع,hear-sound.mp4,hear,111,candidate alias (owner must confirm),,640x480,29.97,Constrained Baseline,False,hear,0.5369,yes,yes
+helicopter,مروحية,helicopter.mp4,helicopter,112,exact,,640x480,29.97,Constrained Baseline,False,shhh,0.2433,no,no
+hello,مرحبا,hello.mp4,hello,113,exact,,320x240,29.97,Constrained Baseline,False,hello,0.3364,yes,yes
+hen,دجاجة,hen.mp4,hen,114,exact,,1920x1080,24.0,Main,False,bird,0.0817,no,no
+heye-news,يرى,heye-news.mp4,,,no recognition class,unknown gloss,640x360,29.97,High,False,nose,0.5159,n/a,n/a
+hide,يختبئ,hide.mp4,hide,116,exact,,640x480,29.97,Constrained Baseline,False,pool,0.0763,no,no
+high,مرتفع,high.mp4,high,117,exact,,320x240,29.97,Constrained Baseline,False,high,0.7019,yes,yes
+home,منزل,home.mp4,home,118,exact,,640x480,29.97,Constrained Baseline,False,home,0.7268,yes,yes
+horse,حصان,horse.mp4,horse,119,exact,,320x240,29.97,Constrained Baseline,False,horse,0.4714,yes,yes
+hot2,حار,hot2.mp4,hot,120,candidate alias (owner must confirm),,640x480,29.97,Constrained Baseline,False,hot,0.6571,yes,yes
+hungry,جائع,hungry.mp4,hungry,121,exact,,640x480,29.97,Constrained Baseline,False,hungry,0.7249,yes,yes
+ice-cream,ايس كريم,ice-cream.mp4,icecream,122,candidate alias (owner must confirm),,320x240,29.97,Constrained Baseline,False,icecream,0.3315,yes,yes
+if-fs,اذا,if-fs.mp4,,,no recognition class,fingerspelled,1920x1080,30.0,Main,False,if,0.4158,n/a,n/a
+into-enter,يدخل الى,into-enter.mp4,into,124,candidate alias (owner must confirm),,640x480,29.97,Constrained Baseline,False,into,0.0756,yes,yes
+it-fs,هو,it-fs.mp4,,,no recognition class,fingerspelled,1920x1080,30.0,High,True,jeans,0.0956,n/a,n/a
+jacket,سترة,jacket.mp4,jacket,125,exact,,640x360,29.97,Baseline,True,another,0.0629,no,yes
+jeans-davis,بنطال جينز,jeans-davis.mp4,,,no recognition class,unknown gloss,222x284,14.99,Constrained Baseline,False,jeans,0.0485,n/a,n/a
+jump,يقفز,jump.mp4,jump,127,exact,,640x480,29.97,Constrained Baseline,False,jump,0.2331,yes,yes
+kiss,قبلة,kiss.mp4,kiss,128,exact,,640x480,29.97,Constrained Baseline,False,head,0.342,no,yes
+lamp,مصباح,lamp.mp4,lamp,130,exact,,320x240,29.97,Constrained Baseline,False,lamp,0.3194,yes,yes
+later,لاحقاً,later.mp4,later,131,exact,,640x480,29.97,Constrained Baseline,False,talk,0.0715,no,no
+like,يحب,like.mp4,like,132,exact,,640x480,29.97,Constrained Baseline,False,like,0.2443,yes,yes
+lion,اسد,lion.mp4,lion,133,exact,,320x240,29.97,Constrained Baseline,False,lion,0.6395,yes,yes
+lips,شفاه,lips.mp4,lips,134,exact,,640x360,29.97,Baseline,True,lips,0.2609,yes,yes
+listen,يستمع,listen.mp4,listen,135,exact,,640x480,29.97,Constrained Baseline,False,listen,0.2084,yes,yes
+look,ينظر,look.mp4,look,136,exact,,640x360,29.97,Baseline,True,read,0.3495,no,yes
+loud,مرتفع الصوت,loud.mp4,loud,137,exact,,320x240,29.97,Constrained Baseline,False,grandpa,0.0374,no,no
+mad,غاضب,mad.mp4,mad,138,exact,,640x480,29.97,Constrained Baseline,False,mad,0.4106,yes,yes
+make,يصنع,make.mp4,make,139,exact,,640x480,29.97,Constrained Baseline,False,vacuum,0.0236,no,no
+man,رجل,man.mp4,man,140,exact,,640x480,29.97,Constrained Baseline,False,man,0.6021,yes,yes
+many,كثير,many.mp4,many,141,exact,,640x480,29.97,Constrained Baseline,False,many,0.5473,yes,yes
+milk,حليب,milk.mp4,milk,142,exact,,320x240,29.97,Constrained Baseline,False,fast,0.1019,no,yes
+mine,لي / ملكي,mine.mp4,minemy,143,candidate alias (owner must confirm),,320x240,29.97,Constrained Baseline,False,minemy,0.7029,yes,yes
+mitten,قفاز,mitten.mp4,mitten,144,exact,,320x240,29.97,Constrained Baseline,False,happy,0.21,no,yes
+mom,ام,mom.mp4,mom,145,exact,,320x240,29.97,Constrained Baseline,False,mom,0.2569,yes,yes
+moon,قمر,moon.mp4,moon,146,exact,,320x240,29.97,Constrained Baseline,False,listen,0.2389,no,yes
+morning,صباح,morning.mp4,morning,147,exact,,320x240,29.97,Constrained Baseline,False,minemy,0.1779,no,no
+mouse,فار,mouse.mp4,mouse,148,exact,,640x480,29.97,Constrained Baseline,False,mouse,0.238,yes,yes
+mouth,فم,mouth.mp4,mouth,149,exact,,320x240,29.97,Constrained Baseline,False,lips,0.3196,no,yes
+nap-fs,قيلولة,nap-fs.mp4,,,no recognition class,fingerspelled,640x360,29.97,Baseline,True,nap,0.3374,n/a,n/a
+phone,هاتف,phone.mp4,callonphone,34,candidate alias (owner must confirm),,640x480,29.97,Constrained Baseline,False,callonphone,0.6758,yes,yes
+she,هي,she.mp4,hesheit,115,candidate alias (owner must confirm),,640x480,29.97,Constrained Baseline,False,go,0.1553,no,yes
+sleepy,نعسان,sleepy.mp4,sleepy,200,exact,,1024x576,25.0,High,False,penny,0.0443,no,no
+smile,يبتسم,smile.mp4,smile,201,exact,,1024x576,25.0,High,False,smile,0.1058,yes,yes
+snack,وجبة خفيفة,snack.mp4,snack,202,exact,,1024x576,25.0,High,False,find,0.0356,no,no
+snow,ثلج,snow.mp4,snow,203,exact,,1024x576,25.0,High,False,police,0.0332,no,no
+stairs,السلالم,stairs.mp4,stairs,204,exact,,1024x576,25.0,High,False,jump,0.1511,no,yes
+stay,يبقى,stay.mp4,stay,205,exact,,1024x576,25.0,High,False,book,0.112,no,no
+sticky,لزج,sticky.mp4,sticky,206,exact,,1024x576,59.94,High,False,frenchfries,0.0905,no,no
+store,متجر,store.mp4,store,207,exact,,1024x576,25.0,High,False,shoe,0.0498,no,no
+story,قصة,story.mp4,story,208,exact,,1024x576,25.0,High,False,please,0.1146,no,no
+stuck,عالق,stuck.mp4,stuck,209,exact,,1024x576,25.0,High,False,grandma,0.039,no,no
+sun,شمس,sun.mp4,sun,210,exact,,1024x576,25.0,High,False,drawer,0.0349,no,no
+table,طاولة,table.mp4,table,211,exact,,1024x576,25.0,High,False,jeans,0.0899,no,no
+talk,يتحدث,talk.mp4,talk,212,exact,,1024x576,25.0,High,False,say,0.0599,no,no
+taste,يتذوق,taste.mp4,taste,213,exact,,1024x576,25.0,High,False,nose,0.1981,no,no
+thankyou,شكراً,thankyou.mp4,thankyou,214,exact,,1024x576,25.0,High,False,hat,0.1379,no,no
+that,ذلك,that.mp4,that,215,exact,,1024x576,25.0,High,False,noisy,0.0287,no,no
+there,هناك,there.mp4,there,216,exact,,1024x576,25.0,High,False,down,0.597,no,no
+think,يفكر,think.mp4,think,217,exact,,1024x576,25.0,High,False,think,0.0519,yes,yes
+thirsty,عطشان,thirsty.mp4,thirsty,218,exact,,1024x576,25.0,High,False,thirsty,0.0828,yes,yes
+tiger,نمر,tiger.mp4,tiger,219,exact,,1024x576,25.0,High,False,hungry,0.0336,no,no
+time,وقت,time.mp4,time,220,exact,,1024x576,25.0,High,False,haveto,0.0715,no,yes
+tomorrow,غداً,tomorrow.mp4,tomorrow,221,exact,,1024x576,25.0,High,False,brother,0.0418,no,no
+tongue,لسان,tongue.mp4,tongue,222,exact,,1024x576,25.0,High,False,nose,0.0907,no,no
+tooth,سن,tooth.mp4,tooth,223,exact,,1024x576,25.0,High,False,eye,0.0572,no,yes
+toothbrush,فرشاة اسنان,toothbrush.mp4,toothbrush,224,exact,,1024x576,25.0,High,False,zipper,0.0556,no,yes
+touch,يلمس,touch.mp4,touch,225,exact,,1024x576,59.94,High,False,drawer,0.0435,no,no
+toy,لعبة,toy.mp4,toy,226,exact,,1024x576,25.0,High,False,all,0.0382,no,no
+tree,شجرة,tree.mp4,tree,227,exact,,1024x576,25.0,High,False,tree,0.7148,yes,yes
+TV,تلفاز,TV.mp4,TV,0,exact,,1920x1080,30.0,Main,False,TV,0.7606,yes,yes
+uncle,عم او خال,uncle.mp4,uncle,228,exact,,1024x576,25.0,High,False,nose,0.0285,no,no
+underwear,ملابس داخلية,underwear.mp4,underwear,229,exact,,1024x576,25.0,High,False,drawer,0.1925,no,no
+up,فوق,up.mp4,up,230,exact,,1024x576,25.0,High,False,lion,0.1381,no,yes
+vacuum,مكنسة كهربائية,vacuum.mp4,vacuum,231,exact,,1024x576,25.0,High,False,vacuum,0.1666,yes,yes
+wait,ينتظر,wait.mp4,wait,232,exact,,1024x576,25.0,High,False,old,0.1584,no,no
+wake,يستيقظ,wake.mp4,wake,233,exact,,1024x576,25.0,High,False,wake,0.1713,yes,yes
+water,ماء,water.mp4,water,234,exact,,1024x576,25.0,High,False,yesterday,0.2106,no,no
+wet,مبلل,wet.mp4,wet,235,exact,,1024x576,25.0,High,False,drawer,0.04,no,no
+weus,نحن,weus.mp4,weus,236,exact,,1024x576,25.0,High,False,weus,0.0856,yes,yes
+where,اين,where.mp4,where,237,exact,,1024x576,25.0,High,False,yucky,0.0446,no,no
+white,ابيض,white.mp4,white,238,exact,,1024x576,25.0,High,False,another,0.0529,no,no
+who,من,who.mp4,who,239,exact,,1024x576,25.0,High,False,find,0.1272,no,no
+why,لماذا,why.mp4,why,240,exact,,1024x576,25.0,High,False,hot,0.0373,no,no
+will,سوف,will.mp4,will,241,exact,,1024x576,25.0,High,False,yourself,0.0768,no,no
+window,نافذة,window.mp4,glasswindow,96,candidate alias (owner must confirm),,320x240,29.97,Constrained Baseline,False,minemy,0.1497,no,no
+wolf,ذئب,wolf.mp4,wolf,242,exact,,1024x576,25.0,High,False,sick,0.0217,no,no
+yellow,اصفر,yellow.mp4,yellow,243,exact,,1024x576,25.0,High,False,pretty,0.0351,no,no
+yes,نعم,yes.mp4,yes,244,exact,,1024x576,25.0,High,False,rain,0.29,no,no
+yesterday,امس,yesterday.mp4,yesterday,245,exact,,1024x576,25.0,High,False,before,0.1195,no,no
+yourself,نفسك,yourself.mp4,yourself,246,exact,,1024x576,25.0,High,False,aunt,0.0919,no,no
+yucky,مقرف,yucky.mp4,yucky,247,exact,,1024x576,25.0,High,False,red,0.0954,no,no
+zebra,حمار وحشي,zebra.mp4,zebra,248,exact,,1024x576,25.0,High,False,man,0.0638,no,no
+zipper,سحاب,zipper.mp4,zipper,249,exact,,1024x576,25.0,High,False,zipper,0.0447,yes,yes

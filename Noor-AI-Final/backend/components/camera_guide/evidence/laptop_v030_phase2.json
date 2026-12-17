@@ -1,0 +1,63 @@
+{
+  "v030_pytest": {
+    "rc": 0,
+    "seconds": 14.6,
+    "tail": [
+      "    from starlette.testclient import TestClient as TestClient  # noqa",
+      "",
+      "-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html",
+      "======================= 39 passed, 1 warning in 12.21s ========================"
+    ]
+  },
+  "v030_smoke": {
+    "rc": 0,
+    "seconds": 9.2,
+    "tail": [
+      "device=cuda load=7.45s sha256=3c05facbf451 {'usable': True, 'too_dark': True, 'corrupt->error': True}"
+    ]
+  },
+  "v030_replay_bsds_test": {
+    "rc": 0,
+    "seconds": 15.4,
+    "tail": [
+      "  },",
+      "  \"uncertain_suggestion_correct\": 15,",
+      "  \"vetoed\": 6",
+      "}"
+    ]
+  },
+  "v030_replay_bsds_val": {
+    "rc": 0,
+    "seconds": 9.4,
+    "tail": [
+      "  },",
+      "  \"uncertain_suggestion_correct\": 7,",
+      "  \"vetoed\": 0",
+      "}"
+    ]
+  },
+  "v030_timing": {
+    "rc": 0,
+    "seconds": 14.3,
+    "tail": [
+      "{\"cpu\": {\"load_s\": 3.110825499999919, \"first_s\": 0.04493660000116506, \"n\": 100, \"median_ms\": 25.989499999923282, \"p95_ms\": 28.691699999399134, \"rss_mb\": 654.180352, \"rss_delta_mb\": 116.75648}, \"cuda\": {\"load_s\": 0.6499953999991703, \"first_s\": 0.03537040000082925, \"n\": 100, \"median_ms\": 27.898099999219994, \"p95_ms\": 37.749700000858866, \"rss_mb\": 1008.82432, \"rss_delta_mb\": 354.643968}}"
+    ]
+  },
+  "v030_coldstart": {
+    "rc": 0,
+    "seconds": 7.7,
+    "tail": [
+      "cold_start_s 6.81 rss_mb 629.6"
+    ]
+  },
+  "v020_original_unittests": {
+    "rc": 1,
+    "seconds": 65.7,
+    "tail": [
+      "----------------------------------------------------------------------",
+      "Ran 37 tests in 62.617s",
+      "",
+      "FAILED (failures=1)"
+    ]
+  }
+}
